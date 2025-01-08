@@ -1,0 +1,11 @@
+
+  .main-section{
+    display: flex;               /* Usa Flexbox */
+    flex-direction: column;      /* Apila los elementos (Promotions y SearchBar) verticalmente */
+    align-items: center;         /* Centra los elementos horizontalmente */
+    justify-content: flex-start; /* Alinea los elementos desde la parte superior */
+    height: 100vh;               /* Usa el 100% de la altura visible de la ventana */
+    margin: 0; 
+    width: 100%;                 /* Asegura que ocupe todo el ancho de la ventana */
+    background-color: red;
+  }

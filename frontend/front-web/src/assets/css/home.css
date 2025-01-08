@@ -1,0 +1,40 @@
+
+  
+  /* Tu contenedor general */
+  .general-section {
+    display: flex;               /* Usa Flexbox */
+    flex-direction: column;      /* Apila los elementos (Promotions y SearchBar) verticalmente */
+    align-items: center;         /* Centra los elementos horizontalmente */
+    justify-content: flex-start; /* Alinea los elementos desde la parte superior */
+    height: 100vh;               /* Usa el 100% de la altura visible de la ventana */
+    margin: 0; 
+    width: 100%;                 /* Asegura que ocupe todo el ancho de la ventana */
+    background-color: red;
+  }
+  
+  .carousel-container {
+
+    width: 30%;                 /* Define el tamaño del carrusel */
+    max-width: 1200px;          /* Limita el ancho máximo del carrusel */
+    margin-top: 20px;           /* Espacio entre el navbar y el carrusel */
+    background-color: blue;
+
+  }
+  
+  .search-section {
+    margin-top: 40px;           /* Espacio entre el carrusel y la barra de búsqueda */
+    width: 100%;                /* Asegura que la barra de búsqueda ocupe el ancho completo */
+    display: flex;              /* Usa flexbox para centrar la barra de búsqueda */
+    justify-content: center;    /* Centra la barra de búsqueda horizontalmente */
+    background-color: aqua;
+  }
+  
+  .search-section .btn {
+    margin-left: 10px;          /* Espacio entre el campo de búsqueda y el botón */
+  }
+  
+  .search-section .form-control {
+    border-radius: 30px;
+    padding: 10px;
+  }
+  
