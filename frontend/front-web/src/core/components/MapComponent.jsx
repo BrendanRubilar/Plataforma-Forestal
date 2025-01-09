@@ -5,9 +5,9 @@ import '../../assets/css/map.css';
 
 const MapComponent = () => {
     return (
-        <div> 
+        
 
-            <MapContainer center={[51.505, -0.09]} zoom={13} scrollWheelZoom={false} className="map">
+            <MapContainer center={[51.505, -0.09]} zoom={13} scrollWheelZoom={false} className="map" style={{ flex: 1, width: '100%' }}>
                 <TileLayer
                     attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                     url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -19,7 +19,7 @@ const MapComponent = () => {
                 </Marker>
             </MapContainer>
 
-        </div>
+        
     )
 }
 

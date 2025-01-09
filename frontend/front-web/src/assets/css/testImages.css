@@ -1,0 +1,29 @@
+.image-container {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    padding: 20px;
+    
+  }
+  
+  .large-image {
+    width: 30%;     
+  }
+  
+  .small-images {
+    display: grid;
+    margin-left: 5%;
+    grid-template-columns: repeat(2, 1fr); 
+    grid-gap: 10px; 
+    width: 30%; 
+  }
+  
+  .small-image {
+    width: 100%;
+    cursor: pointer;
+  }
+  
+  .custom-image {
+    cursor: pointer;
+  }
+  

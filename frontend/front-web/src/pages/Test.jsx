@@ -1,7 +1,8 @@
 import "../assets/css/test.css";
 import "leaflet/dist/leaflet.css";
-import MapComponent from "../core/components/MapComponent.jsx"
 import 'bootstrap-icons/font/bootstrap-icons.css';
+import MapComponent from "../core/components/MapComponent.jsx"
+import TestImages from "../core/components/TestImages.jsx"
 
 const Test = () => {
   return (
@@ -24,14 +25,33 @@ const Test = () => {
         </div>
 
         <div className="information-Section">
+
+          <div className="images-section">
+
+            <TestImages />
+
+          </div>
+
           <h1>Características</h1>
 
+          
+
+          <div className="contact-info">
+
+          </div>
 
         </div>
 
         <div className="mapInfo">
 
-          <MapComponent />
+        <h1>Mapa</h1>
+
+
+          <div className="mapSize">
+
+            <MapComponent />
+
+          </div>
 
 
         </div>
