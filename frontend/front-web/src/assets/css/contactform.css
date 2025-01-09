@@ -49,14 +49,14 @@
 
 .contact-form .submit-btn {
     padding: 10px 20px;
-    background-color: #28a745;
+    background-color: #63bfae;
     color: white;
     border: none;
     border-radius: 5px;
     cursor: pointer;
-    transition: background-color 0.3s;
+    transition: background-color 0.3s;  
 }
 
 .contact-form .submit-btn:hover {
-    background-color: #218838;
+    background-color: #39ae99;
 }

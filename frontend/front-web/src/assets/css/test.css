@@ -6,7 +6,7 @@
   margin: 0;
   height: auto;
   width: 100%;
-  background-color: rgb(21, 255, 0);
+  background-color: white;
 }
 
 .publication-container {
@@ -16,7 +16,7 @@
   height: auto; 
   width: 95%;
   border-radius: 20px;
-  background-color: rgb(255, 219, 77);
+  background-color: rgb(228, 228, 228);
   margin-bottom: 20px; 
 }
 
@@ -26,9 +26,11 @@
   align-items: flex-start;
   justify-content: center;
   width: 100%;
-  padding-left: 5%;
-  padding-right: 5%; 
-  background-color: grey;
+  padding-top: 0.5%;
+  padding-left: 1%;
+  padding-right: 1%; 
+  color: black;
+
 }
 
 .title-and-share {
@@ -41,13 +43,12 @@
 .title-and-share h1 {
   margin: 0;
   font-size: 24px;
-  color: white;
+
 }
 
 .title-and-share .share-section {
   height: auto;
   width: auto;
-  background-color: orange;
   text-align: right;
   margin-left: auto;
 }
@@ -57,13 +58,13 @@
   align-items: center;
   margin: 10px 0 0;
   font-size: 16px;
-  color: lightgray;
+  color: black;
 }
 
 .title-section p i {
   font-size: 20px;
   margin-right: 8px;
-  color: lightgray;
+  color: black;
 }
 
 
@@ -72,7 +73,7 @@
   flex-direction: row;
   align-items: flex-start;
   justify-content: center;
-  background-color: cornflowerblue;
+
   height: auto;
   width: 100%;
   padding-left: 1%;
@@ -83,20 +84,20 @@
 .information-Section h1 {
   margin: 0;
   font-size: 24px;
-  color: white;
+  color: black;
 }
 
 
 .images-section {
   width: 100%;
   height: auto;
-  background-color: darkmagenta;
+
 }
 
 .text-section{
   width: 100%;
   height: auto;
-  background-color: rgb(0, 205, 103);
+
 
 }
 
@@ -104,7 +105,7 @@
   width: 40%;
   height: auto;
   margin-left: 10%; 
-  background-color: rgb(255, 16, 16);
+
 }
 
 
@@ -113,10 +114,18 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  background-color: rgb(4, 189, 115);
-  padding-left: 5%; 
+
+  padding-left: 1%;
+  padding-right: 1%; 
+
   height: 35%;
   width: 100%;
+}
+
+.mapInfo h1 {
+  margin-top: 0.1%;
+  font-size: 24px;
+  color: black;
 }
 
 
@@ -129,7 +138,7 @@
   width: 100%; 
 
 
-  background-color: rgb(103, 3, 161);
+
 }
 
 @media (max-width: 768px) {
@@ -162,7 +171,6 @@
   }
 
   .images-section {
-    background-color: darkmagenta;
     width: 100%;
   }
 
@@ -214,4 +222,11 @@
   .title-and-share h1 {
     font-size: 18px; 
   }
+}
+
+.custom-divider {
+  width: 100%;
+  height: 0.5px; /* Grosor de la línea */
+  background-color: black; /* Color de la línea */
+  margin: 10px 0; /* Espaciado superior e inferior */
 }

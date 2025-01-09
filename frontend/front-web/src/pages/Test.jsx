@@ -5,6 +5,7 @@ import MapComponent from "../core/components/MapComponent.jsx"
 import TestImages from "../core/components/TestImages.jsx"
 import ContactForm from "../core/components/ContactForm.jsx";
 import InfoCards from "../core/components/infocards.jsx";
+import BuyDocument from "../core/components/BuyDocument.jsx";
 
 const Test = () => {
   return (
@@ -17,6 +18,7 @@ const Test = () => {
 
           <div className="title-and-share">
             <h1>Terreno Forestal, Venta</h1>
+            
             <div className="share-section">
               <p> <i className="bi bi-share"></i> Compartir</p>
             </div>
@@ -24,12 +26,13 @@ const Test = () => {
           <p>
             <i className="bi bi-geo-alt"> </i> Bío-Bío, Concepción
           </p>
+
+          <div className="custom-divider"></div>
+
         </div>
 
         <div className="images-section">
-
           <TestImages />
-
         </div>
 
         <div className="information-Section">
@@ -64,13 +67,13 @@ const Test = () => {
 
           <div className="contact-info">
             <ContactForm />
+            <BuyDocument/>
           </div>
         </div>
 
         <div className="mapInfo">
 
-          <h1>Mapa</h1>
-
+          <h1>Ubicación en mapa</h1>
 
           <div className="mapSize">
 
@@ -78,19 +81,9 @@ const Test = () => {
 
           </div>
 
-
         </div>
 
-
-
       </div>
-
-
-
-
-
-
-
 
     </div>
   );
