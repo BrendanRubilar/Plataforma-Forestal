@@ -34,9 +34,16 @@ const Test = () => {
 
           <h1>Características</h1>
 
-          
+
 
           <div className="contact-info">
+            <h1>contacto</h1>
+            <h1>contacto</h1>
+            <h1>contacto</h1>
+            <h1>contacto</h1>
+            <h1>contacto</h1>
+
+
 
           </div>
 
@@ -44,7 +51,7 @@ const Test = () => {
 
         <div className="mapInfo">
 
-        <h1>Mapa</h1>
+          <h1>Mapa</h1>
 
 
           <div className="mapSize">

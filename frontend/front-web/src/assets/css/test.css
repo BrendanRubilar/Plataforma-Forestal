@@ -13,13 +13,11 @@
   display: flex;
   justify-content: space-between;
   flex-direction: column;
-  
-  height: 100vh;
-
+  height: auto; 
   width: 95%;
   border-radius: 20px;
   background-color: rgb(255, 219, 77);
-
+  margin-bottom: 20px; 
 }
 
 .title-section {
@@ -27,10 +25,9 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  height: auto;
   width: 100%;
-  padding-left: 10%;
-  padding-right: 10%;
+  padding-left: 5%;
+  padding-right: 5%; 
   background-color: grey;
 }
 
@@ -55,7 +52,6 @@
   margin-left: auto;
 }
 
-
 .title-section p {
   display: flex;
   align-items: center;
@@ -76,16 +72,12 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-
   background-color: cornflowerblue;
-
   height: auto;
   width: 100%;
-  padding-left: 10%;
-  padding-right: 10%;
-
+  padding-left: 5%;
+  padding-right: 5%;
 }
-
 
 .information-Section h1 {
   margin: 0;
@@ -93,40 +85,125 @@
   color: white;
 }
 
-.images-section{
+
+.images-section {
   width: 100%;
   height: auto;
   background-color: darkmagenta;
 }
 
-.contact-info{
-  width: 30%;
-  height: 100%;
-  margin-left: 70%;
-  background-color: rgb(174, 0, 254);
+.contact-info {
+  width: 40%;
+  height: auto;
+  margin-left: 60%; 
+  background-color: rgb(255, 16, 16);
 }
+
 
 .mapInfo {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-
   background-color: rgb(4, 189, 115);
-
-  padding-left: 10%;
+  padding-left: 5%; 
   height: 35%;
   width: 100%;
 }
+
 
 .mapSize {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-
   height: 100%;
-  width: 30%;
+  width: 100%; 
+
 
   background-color: rgb(103, 3, 161);
+}
+
+@media (max-width: 768px) {
+  .publication-container {
+    flex-direction: column;
+    width: 100%; 
+    margin: 0; 
+  }
+
+  .contact-info {
+    width: 100%; 
+    margin-left: 0; 
+  }
+
+  .mapInfo {
+    height: 40%;
+    width: 100%; 
+    padding-left: 5%;
+    padding-right: 5%; 
+  }
+
+  .mapSize {
+    height: 100%; 
+    width: 100%; 
+  }
+
+  .title-section {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .images-section {
+    background-color: darkmagenta;
+    width: 100%;
+  }
+
+  .title-and-share {
+    flex-direction: column; 
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .title-and-share h1 {
+    font-size: 20px; 
+  }
+
+  .information-Section h1 {
+    font-size: 20px; 
+  }
+}
+
+@media (max-width: 480px) {
+  .main-section {
+    align-items: flex-start; 
+  }
+
+  .publication-container {
+    width: 100%; 
+  }
+
+  .contact-info {
+    width: 100%;
+  }
+
+  .mapInfo {
+    height: 50%; 
+    width: 100%; 
+    padding-left: 5%;
+    padding-right: 5%; 
+  }
+
+  .mapSize {
+    width: 100%;
+  }
+
+  .title-and-share {
+    flex-direction: column; 
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .title-and-share h1 {
+    font-size: 18px; 
+  }
 }
