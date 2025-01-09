@@ -1,33 +1,42 @@
-  .general-section {
-    display: flex;               /* Usa Flexbox */
-    flex-direction: column;      /* Apila los elementos (Promotions y SearchBar) verticalmente */
-    align-items: center;         /* Centra los elementos horizontalmente */
-    justify-content: flex-start; /* Alinea los elementos desde la parte superior */
-    height: 100vh;               /* Usa el 100% de la altura visible de la ventana */
-    margin: 0; 
-    width: 100%;                 /* Asegura que ocupe todo el ancho de la ventana */
-  }
-  
-  .carousel-container {
+/* Carrusel */
+.carousel-inner .carousel-item img {
+  width: 100% !important;
+  height: 300px !important; /* Ajusta la altura */
+  object-fit: cover;
+  object-position: center;
+}
 
-    width: 30%;                 /* Define el tamaño del carrusel */
-    max-width: 1200px;          /* Limita el ancho máximo del carrusel */
-    margin-top: 20px;           /* Espacio entre el navbar y el carrusel */
-  }
-  
-  .search-section {
-    margin-top: 40px;           /* Espacio entre el carrusel y la barra de búsqueda */
-    width: 100%;                /* Asegura que la barra de búsqueda ocupe el ancho completo */
-    display: flex;              /* Usa flexbox para centrar la barra de búsqueda */
-    justify-content: center;    /* Centra la barra de búsqueda horizontalmente */
-  }
-  
-  .search-section .btn {
-    margin-left: 10px;          /* Espacio entre el campo de búsqueda y el botón */
-  }
-  
-  .search-section .form-control {
-    border-radius: 30px;
-    padding: 10px;
-  }
-  
+/* Estilo para la publicación */
+.post-card {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 20px;
+  background-color: #f9f9f9;
+  text-align: center;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.post-card h5 {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.post-card p {
+  font-size: 1rem;
+  color: #555;
+}
+
+/* Barra de búsqueda */
+input[type="text"] {
+  width: 85%;
+  padding: 0.5rem;
+}
+
+
+
+/* Alineación de búsqueda y botón */
+.d-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
