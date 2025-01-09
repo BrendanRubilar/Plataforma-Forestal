@@ -3,6 +3,8 @@ import "leaflet/dist/leaflet.css";
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import MapComponent from "../core/components/MapComponent.jsx"
 import TestImages from "../core/components/TestImages.jsx"
+import ContactForm from "../core/components/ContactForm.jsx";
+import InfoCards from "../core/components/infocards.jsx";
 
 const Test = () => {
   return (
@@ -24,29 +26,45 @@ const Test = () => {
           </p>
         </div>
 
+        <div className="images-section">
+
+          <TestImages />
+
+        </div>
+
         <div className="information-Section">
 
-          <div className="images-section">
+          <div className="text-section">
 
-            <TestImages />
+          <hr />
 
+            <h1>Características</h1>
+
+            <InfoCards />
+            <p>
+              <strong>¡Gran oportunidad para empresas!</strong>
+            </p>
+            <p>
+              Ponemos a disposición terrenos forestales estratégicamente ubicados en Concepción,
+              a pocos minutos del centro de la ciudad. Diseñados para satisfacer las necesidades
+              de negocios que buscan un entorno productivo y conectado, estas propiedades ofrecen
+              una ubicación inmejorable y amplias posibilidades de desarrollo.
+            </p>
+            <ul>
+              <li>Acceso rápido a rutas principales y al centro de la ciudad.</li>
+              <li>Entorno ideal para actividades industriales y logísticas.</li>
+              <li>Infraestructura disponible para personalización según tus necesidades.</li>
+              <li>Gran potencial de crecimiento en una región estratégica.</li>
+            </ul>
+            <p>
+              No pierdas esta oportunidad de adquirir terrenos forestales con un alto valor
+              estratégico y competitivo para tu empresa. Contáctanos para más información.
+            </p>
           </div>
-
-          <h1>Características</h1>
-
-
 
           <div className="contact-info">
-            <h1>contacto</h1>
-            <h1>contacto</h1>
-            <h1>contacto</h1>
-            <h1>contacto</h1>
-            <h1>contacto</h1>
-
-
-
+            <ContactForm />
           </div>
-
         </div>
 
         <div className="mapInfo">

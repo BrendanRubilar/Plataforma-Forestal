@@ -69,14 +69,15 @@
 
 .information-Section {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: flex-start;
   justify-content: center;
   background-color: cornflowerblue;
   height: auto;
   width: 100%;
-  padding-left: 5%;
-  padding-right: 5%;
+  padding-left: 1%;
+  padding-right: 1%;
+
 }
 
 .information-Section h1 {
@@ -92,10 +93,17 @@
   background-color: darkmagenta;
 }
 
+.text-section{
+  width: 100%;
+  height: auto;
+  background-color: rgb(0, 205, 103);
+
+}
+
 .contact-info {
   width: 40%;
   height: auto;
-  margin-left: 60%; 
+  margin-left: 10%; 
   background-color: rgb(255, 16, 16);
 }
 
