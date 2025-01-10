@@ -1,4 +1,8 @@
-/* Carrusel */
+html, body {
+  height: 100%; /* Asegúrate de que el html y body ocupen toda la ventana */
+  margin: 0;
+}
+
 .carousel-inner .carousel-item img {
   width: 100% !important;
   height: 300px !important; /* Ajusta la altura */

@@ -3,7 +3,8 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import AppNavbar from './core/components/navbar.jsx';
 import Home from './pages/Home.jsx';  
 import Test from './pages/Test.jsx';  
-
+import Login from './pages/Login.jsx';  
+import TestBackend from './pages/testBackend.jsx';
 
 export default function App() {
   return (
@@ -17,6 +18,10 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/test" element={<Test />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/backend" element={<TestBackend />} />
+
+
         </Routes>
       </>
     </Router>
