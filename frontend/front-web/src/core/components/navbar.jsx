@@ -21,7 +21,8 @@ export default function AppNavbar() {
           <Nav className="ms-auto">
 
           <Nav.Link href="/login">Iniciar sesión</Nav.Link>
-          <Nav.Link href="/test">Haz una publicación</Nav.Link>
+          <Nav.Link href="/publication">Haz una publicación</Nav.Link>
+      
 
           </Nav>
 

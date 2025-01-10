@@ -11,7 +11,7 @@ export default function LoginPage() {
         <div className="login-div">
           <h1>Iniciar Sesión</h1>
           <form>
-            <div className="txt_field">
+            <div className="txt_field2">
               <input
                 type="text"
                 name="username"
