@@ -1,5 +1,6 @@
-from sqlalchemy import Boolean, Column, ForeignKey, Integer, String
+from sqlalchemy import Boolean, Column, ForeignKey, Integer, String,Numeric,Text,TIMESTAMP
 from database import Base
+from datetime import datetime
 
 class Questions(Base):
     __tablename__ = 'questions'
@@ -17,3 +18,16 @@ class User(Base):
     id = Column(Integer, primary_key=True, index=True)
     username = Column(String, unique=True, nullable=False, index=True)
     password = Column(String, nullable=False)
+    
+class Publication(Base):
+    __tablename__ = "publications"
+
+    id = Column(Integer, primary_key=True, index=True)
+    title = Column(String(255), nullable=False)
+    region = Column(String(255), nullable=False)
+    street = Column(String(255), nullable=False)
+    number = Column(String(50), nullable=False)
+    description = Column(String(255), nullable=False)
+    price = Column(Numeric, nullable=False)  
+    square_meters = Column(Numeric, nullable=False)  
+    location = Column(String(255), nullable=False)

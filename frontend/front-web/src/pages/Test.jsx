@@ -7,9 +7,10 @@ import ContactForm from "../core/components/ContactForm.jsx";
 import InfoCards from "../core/components/infocards.jsx";
 import BuyDocument from "../core/components/BuyDocument.jsx";
 
+
 const Test = () => {
   return (
-
+    
     <div className="main-section">
 
       <div className="publication-container">

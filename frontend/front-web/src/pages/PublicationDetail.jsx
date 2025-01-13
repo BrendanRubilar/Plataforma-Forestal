@@ -1,0 +1,65 @@
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import "../assets/css/test.css";
+import "leaflet/dist/leaflet.css";
+import 'bootstrap-icons/font/bootstrap-icons.css';
+import MapComponent from "../core/components/MapComponent.jsx";
+import TestImages from "../core/components/TestImages.jsx";
+import ContactForm from "../core/components/ContactForm.jsx";
+import InfoCards from "../core/components/infocards.jsx";
+import BuyDocument from "../core/components/BuyDocument.jsx";
+
+function PublicationDetail() {
+  const { id } = useParams();
+  const [publication, setPublication] = useState(null);
+
+  useEffect(() => {
+    const fetchPublication = async () => {
+      try {
+        const response = await fetch(`http://localhost:8000/publications/${id}`);
+        if (!response.ok) throw new Error("Error al obtener la publicación");
+        const data = await response.json();
+        setPublication(data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    fetchPublication();
+  }, [id]);
+
+  if (!publication) return <div>Cargando...</div>;
+
+ 
+  return (
+    <div className="main-section">
+      <div className="publication-container">
+        <div className="title-section">
+          <div className="title-and-share">
+            <h1>{publication.title}</h1>
+            <div className="share-section">
+              <p><i className="bi bi-share"></i> Compartir</p>
+            </div>
+          </div>
+          <p><i className="bi bi-geo-alt"></i> {publication.region}</p>
+          <div className="custom-divider"></div>
+        </div>
+        <div className="images-section">
+          <TestImages />
+        </div>
+        <div className="information-Section">
+          <div className="text-section">
+            <hr />
+            <h1>Características</h1>
+            <InfoCards />
+            <p>Descripción: {publication.description}</p>
+          </div>
+          <BuyDocument />
+        </div>
+      </div>
+      <MapComponent />
+      <ContactForm />
+    </div>
+  );
+}
+
+export default PublicationDetail;

@@ -22,6 +22,8 @@ const chileRegions = [
     "Región de Magallanes"
 ];
 
+
+
 const PublicationPanel = () => {
     const [currentStep, setCurrentStep] = useState(1); // Maneja el paso actual
     const [formData, setFormData] = useState({
@@ -30,9 +32,9 @@ const PublicationPanel = () => {
         street: "",
         number: "",
         description: "",
-        price:"",
-        squareMeters: "",
-        location:""
+        price: "",
+        square_meters: "",
+        location: ""
 
     });
 
@@ -49,6 +51,31 @@ const PublicationPanel = () => {
         setCurrentStep((prev) => prev - 1); // Regresa al paso anterior
     };
 
+    const [message, setMessage] = useState("");
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        try {
+            const response = await fetch('http://localhost:8000/publications/', {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(formData)
+            });
+    
+            if (!response.ok) {
+                const error = await response.json();
+                console.error("Detalles del error:", error);  // Esto mostrará el error detallado en la consola
+                throw new Error(error.detail || 'Error al enviar los datos');
+            }
+    
+            const data = await response.json();
+            setMessage(data.message || 'Datos enviados exitosamente');
+        } catch (error) {
+            const errorMessage = typeof error.message === 'string' ? error.message : 'Ha ocurrido un error desconocido';
+            setMessage(`Error: ${errorMessage}`);
+        }
+    };
+    
     const renderStep = () => {
         switch (currentStep) {
             case 1:
@@ -69,6 +96,7 @@ const PublicationPanel = () => {
                         <Form.Group className="form-group region-group" controlId="region">
                             <Form.Label>Región</Form.Label>
                             <Form.Select
+                                type="text"
                                 name="region"
                                 value={formData.region}
                                 onChange={handleInputChange}
@@ -123,7 +151,7 @@ const PublicationPanel = () => {
                     <>
                         <div className="txt_field2">
                             <input
-                                type="text"
+                                type="number"
                                 name="price"
                                 value={formData.price}
                                 onChange={handleInputChange}
@@ -135,9 +163,9 @@ const PublicationPanel = () => {
 
                         <div className="txt_field2">
                             <input
-                                type="text"
-                                name="squareMeters"
-                                value={formData.squareMeters}
+                                type="number"
+                                name="square_meters "
+                                value={formData.square_meters}
                                 onChange={handleInputChange}
                                 required
                             />
@@ -168,6 +196,7 @@ const PublicationPanel = () => {
                                 placeholder="Escribe aquí una descripción detallada"
                                 className="custom-textarea"
                             />
+                            {message && <p>{message}</p>}
                         </Form.Group>
                     </>
                 );
@@ -222,14 +251,13 @@ const PublicationPanel = () => {
                                     </p>
                                 </button>
                             ) : (
-
                                 <button
                                     type="button"
-                                    className="btn btn-primary next-button"
-                                    onClick={goToNextStep}
+                                    className="btn btn-success"
+                                    onClick={handleSubmit}
                                 >
                                     <p>
-                                        Siguiente <i className="bi bi-arrow-right-circle"></i>
+                                        Enviar <i className="bi bi-check-circle"></i>
                                     </p>
                                 </button>
 
