@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
 import "../assets/css/test.css";
 import "leaflet/dist/leaflet.css";
 import 'bootstrap-icons/font/bootstrap-icons.css';
@@ -8,9 +7,10 @@ import TestImages from "../core/components/TestImages.jsx";
 import ContactForm from "../core/components/ContactForm.jsx";
 import InfoCards from "../core/components/infocards.jsx";
 import BuyDocument from "../core/components/BuyDocument.jsx";
+import PropTypes from "prop-types";
 
-function PublicationDetail() {
-  const { id } = useParams();
+
+function PublicationDetail({ id }) {
   const [publication, setPublication] = useState(null);
 
   useEffect(() => {
@@ -29,7 +29,6 @@ function PublicationDetail() {
 
   if (!publication) return <div>Cargando...</div>;
 
- 
   return (
     <div className="main-section">
       <div className="publication-container">
@@ -61,5 +60,9 @@ function PublicationDetail() {
     </div>
   );
 }
+
+PublicationDetail.propTypes = {
+  id: PropTypes.number.isRequired,
+};
 
 export default PublicationDetail;

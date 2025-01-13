@@ -6,7 +6,7 @@ import Test from './pages/Test.jsx';
 import Login from './pages/Login.jsx';  
 import TestBackend from './pages/testBackend.jsx';
 import PublicationPanel from './pages/PublicationPanel.jsx';
-import DinamicPage from './pages/dinamicPage.jsx';
+import DinamicPage from './pages/DinamicPage.jsx';
 
 export default function App() {
   return (

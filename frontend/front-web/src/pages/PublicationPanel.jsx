@@ -164,7 +164,7 @@ const PublicationPanel = () => {
                         <div className="txt_field2">
                             <input
                                 type="number"
-                                name="square_meters "
+                                name="square_meters"
                                 value={formData.square_meters}
                                 onChange={handleInputChange}
                                 required
