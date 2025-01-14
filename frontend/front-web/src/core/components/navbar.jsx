@@ -12,7 +12,7 @@ export default function AppNavbar() {
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="me-auto">
             <Nav.Link href="/">Inicio</Nav.Link>
-            <Nav.Link href="/test">Publicaciones</Nav.Link>
+            <Nav.Link href="/publications">Publicaciones</Nav.Link>
 
 
 

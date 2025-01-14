@@ -7,6 +7,8 @@ import Login from './pages/Login.jsx';
 import TestBackend from './pages/testBackend.jsx';
 import PublicationPanel from './pages/PublicationPanel.jsx';
 import DinamicPage from './pages/DinamicPage.jsx';
+import PublicationsList from './pages/PublicationsList.jsx';
+
 
 export default function App() {
   return (
@@ -24,6 +26,8 @@ export default function App() {
           <Route path="/backend" element={<TestBackend />} />
           <Route path="/publication" element={<PublicationPanel />} />
           <Route path="/dinamic" element={<DinamicPage />} />
+          <Route path="/publications" element={<PublicationsList />} />
+
 
 
 
