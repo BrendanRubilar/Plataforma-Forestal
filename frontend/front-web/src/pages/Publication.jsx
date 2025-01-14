@@ -3,14 +3,17 @@ import "leaflet/dist/leaflet.css";
 import 'bootstrap-icons/font/bootstrap-icons.css';
 
 import PublicationDetail from "./PublicationDetail";
+import { useParams } from 'react-router-dom';
 
 
-const DinamicPage = () => {
+const Publication = () => {
+  const { id } = useParams();
+
   return (
     <div>
-      <PublicationDetail id={13} />
+      <PublicationDetail id={parseInt(id, 10)}/>
     </div>
   );
 }
 
-export default DinamicPage;
+export default Publication;

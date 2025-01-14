@@ -1,11 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import '../assets/css/publicationslist.css';
 
+import { useNavigate } from 'react-router-dom';
+
+
+
 function PublicationsList() {
   const [publications, setPublications] = useState([]);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
   const limit = 6;
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchPublications = async () => {
@@ -31,13 +36,18 @@ function PublicationsList() {
 
   const handlePrev = () => setPage(prev => Math.max(prev - 1, 1));
 
+  const handleImageClick = (id) => {
+    navigate(`/publication/${id}`);
+  };
+
+
   return (
     <div className='main-section'>
       <div className='publications-container'>
         {publications.length > 0 ? (
           publications.map((pub) => (
             <div key={pub.id} className='publication-card'>
-              <div className='publication-image'>
+              <div className='publication-image' onClick={() => handleImageClick(pub.id)}>
                 <img
                   src={pub.image || '/images/publicationDemo.jpg'}
                   alt={`Publicación ${pub.id}`}
