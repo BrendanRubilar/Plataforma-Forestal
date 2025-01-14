@@ -50,8 +50,8 @@ function PublicationDetail({ id }) {
             <hr />
             <h1>Características</h1>
             <InfoCards
-              price={`UF ${publication.price}`}
-              square_meters={`${publication.square_meters} m²`}
+              price={`${publication.price}`}
+              square_meters={`${publication.square_meters}`}
               location={publication.location}
             />
             <p>Descripción: {publication.description}</p>

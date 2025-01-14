@@ -1,6 +1,5 @@
-html, body {
-  height: 100%; /* Asegúrate de que el html y body ocupen toda la ventana */
-  margin: 0;
+.home-container{
+  width: 100%;
 }
 
 .carousel-inner .carousel-item img {

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Form } from 'react-bootstrap';
 import '../assets/css/home.css'; // Asegúrate de tener el archivo CSS
+import Footer from '../core/components/Footer';
 
 const Home = () => {
     const [index, setIndex] = useState(0);  // Controla el índice del carrusel
@@ -27,7 +28,8 @@ const Home = () => {
     }, []);
 
     return (
-            <Container fluid>
+        <>
+            <Container fluid className="home-container">
                 {/* Carrusel */}
                 <div id="carouselExampleIndicators" className="carousel slide" data-bs-ride="carousel">
                     <div className="carousel-indicators">
@@ -54,6 +56,7 @@ const Home = () => {
                         <span className="carousel-control-next-icon" aria-hidden="true"></span>
                         <span className="visually-hidden">Next</span>
                     </button>
+
                 </div>
 
                 {/* Titulo */}
@@ -95,7 +98,14 @@ const Home = () => {
                         </div>
                     </Col>
                 </Row>
+
+
             </Container>
+            <Footer />
+        </>
+
+
+
     );
 };
 

@@ -1,0 +1,33 @@
+.footer {
+    background-color: #343a40;
+    color: white;
+    padding: 20px;
+    margin-top: 0;
+    width: 100%;
+  }
+  
+  .footer h5 {
+    margin-bottom: 15px;
+  }
+  
+  .footer p {
+    margin: 0;
+  }
+  
+  .footer-list {
+    list-style-type: none;
+    padding: 0;
+  }
+  
+  .footer-list li {
+    margin-bottom: 10px;
+  }
+  
+  .footer-list li a {
+    color: white;
+    text-decoration: none;
+  }
+  
+  .footer-list li a:hover {
+    text-decoration: underline;
+  }

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import '../assets/css/publicationslist.css';
 
 import { useNavigate } from 'react-router-dom';
-
+import Footer from '../core/components/Footer';
 
 
 function PublicationsList() {
@@ -69,6 +69,8 @@ function PublicationsList() {
         <span>Página {page}</span>
         <button onClick={handleNext}>Siguiente</button>
       </div>
+
+      <Footer />
     </div>
   );
 }
