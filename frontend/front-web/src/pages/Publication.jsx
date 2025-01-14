@@ -5,6 +5,8 @@ import 'bootstrap-icons/font/bootstrap-icons.css';
 import PublicationDetail from "./PublicationDetail";
 import { useParams } from 'react-router-dom';
 
+import Footer from "../core/components/Footer";
+
 
 const Publication = () => {
   const { id } = useParams();
@@ -12,6 +14,8 @@ const Publication = () => {
   return (
     <div>
       <PublicationDetail id={parseInt(id, 10)}/>
+
+      <Footer />
     </div>
   );
 }

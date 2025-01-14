@@ -10,6 +10,8 @@ import Publication from './pages/Publication.jsx';
 import PublicationsList from './pages/PublicationsList.jsx';
 import AboutUs from './pages/AboutUs.jsx';
 import Terms from './pages/Terms.jsx';
+import Register from './pages/Register.jsx';
+
 
 export default function App() {
   return (
@@ -32,6 +34,8 @@ export default function App() {
 
           <Route path="/about-us/" element={<AboutUs />} />
           <Route path="/terms/" element={<Terms />} />
+          <Route path="/register" element={<Register />} />
+
 
 
        

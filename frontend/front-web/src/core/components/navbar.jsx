@@ -2,6 +2,8 @@ import Container from 'react-bootstrap/Container';
 import Navbar from 'react-bootstrap/Navbar';
 import Nav from 'react-bootstrap/Nav';
 import '../../assets/css/navbar.css';  
+import {Dropdown } from 'react-bootstrap';
+
 
 export default function AppNavbar() {
   return (
@@ -20,7 +22,17 @@ export default function AppNavbar() {
 
           <Nav className="ms-auto">
 
-          <Nav.Link href="/login">Iniciar sesión</Nav.Link>
+          <Dropdown>
+              <Dropdown.Toggle variant="secondary" id="dropdown-basic">
+                Iniciar sesión
+              </Dropdown.Toggle>
+              <Dropdown.Menu>
+                <Dropdown.Item href="/login">Iniciar sesión</Dropdown.Item>
+                <Dropdown.Item href="/register">Registrarse</Dropdown.Item>
+              </Dropdown.Menu>
+            </Dropdown>
+          
+
           <Nav.Link href="/MakePublication">Haz una publicación</Nav.Link>
       
 
