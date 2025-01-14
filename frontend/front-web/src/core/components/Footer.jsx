@@ -10,15 +10,23 @@ const Footer = () => {
           <Col md={4}>
             <h5>Contacto</h5>
             <p>foresttrading@cdia.cl</p>
+            <p>+569 2313121</p>
+
           </Col>
           <Col md={4}>
             <h5>Dirección</h5>
-            <p>13-14 Calle Los petruchos, Irithyll del Valle Boreal</p>
+            <p>Oficina Concepción: Calle Los petruchos, Irithyll del Valle Boreal</p>
+            <p>Oficina Santiago: High bridge, Lo Mirror</p>
+
           </Col>
           <Col md={4}>
-            <h5>Políticas</h5>
+            <h5>Sobre nosotros</h5>
             <ul className="footer-list">
-              <li><a href="/politica-privacidad">Terminos y condiciones</a></li>
+              <li><a href="/terms">Terminos y condiciones</a></li>
+            </ul>
+
+            <ul className="footer-list">    
+              <li><a href="/about-us">¿Quiénes somos?</a></li>
             </ul>
           </Col>
         </Row>

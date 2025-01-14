@@ -68,6 +68,7 @@ function PublicationsList() {
         <button onClick={handlePrev}>Anterior</button>
         <span>Página {page}</span>
         <button onClick={handleNext}>Siguiente</button>
+        
       </div>
 
       <Footer />

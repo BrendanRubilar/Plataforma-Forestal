@@ -13,6 +13,10 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+.main{
+  min-height: 80vh;
+}
+
 a {
   font-weight: 500;
   color: #646cff;

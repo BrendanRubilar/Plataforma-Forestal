@@ -8,7 +8,8 @@ import TestBackend from './pages/testBackend.jsx';
 import PublicationPanel from './pages/PublicationPanel.jsx';
 import Publication from './pages/Publication.jsx';
 import PublicationsList from './pages/PublicationsList.jsx';
-
+import AboutUs from './pages/AboutUs.jsx';
+import Terms from './pages/Terms.jsx';
 
 export default function App() {
   return (
@@ -28,6 +29,11 @@ export default function App() {
 
           <Route path="/publications" element={<PublicationsList />} />
           <Route path="/publication/:id" element={<Publication />} />
+
+          <Route path="/about-us/" element={<AboutUs />} />
+          <Route path="/terms/" element={<Terms />} />
+
+
        
 
 
