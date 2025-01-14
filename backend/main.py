@@ -56,6 +56,13 @@ class PublicationCreate(BaseModel):
     square_meters: float
     location: str
     
+class PublicationResponse(PublicationCreate):
+    id: int
+
+    class Config:
+        orm_mode = True
+
+    
 db_dependency = Annotated[Session, Depends(get_db)]
 
 
@@ -107,3 +114,8 @@ def get_publication(publication_id: int, db: Session = Depends(get_db)):
     if not publication:
         raise HTTPException(status_code=404, detail="Publication not found")
     return publication
+
+@app.get("/publications", response_model=List[PublicationResponse])
+def get_publications(skip: int = 0, limit: int = 10, db: Session = Depends(get_db)):
+    publications = db.query(Publication).offset(skip).limit(limit).all()
+    return publications

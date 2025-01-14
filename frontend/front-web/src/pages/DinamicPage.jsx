@@ -7,16 +7,9 @@ import PublicationDetail from "./PublicationDetail";
 
 const DinamicPage = () => {
   return (
-
     <div>
-
-    <PublicationDetail id={11}/>
-
+      <PublicationDetail id={13} />
     </div>
-  
-
-   
- 
   );
 }
 

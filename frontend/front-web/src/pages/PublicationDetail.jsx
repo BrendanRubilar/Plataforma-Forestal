@@ -49,7 +49,11 @@ function PublicationDetail({ id }) {
           <div className="text-section">
             <hr />
             <h1>Características</h1>
-            <InfoCards />
+            <InfoCards
+              price={`UF ${publication.price}`}
+              square_meters={`${publication.square_meters} m²`}
+              location={publication.location}
+            />
             <p>Descripción: {publication.description}</p>
           </div>
           <BuyDocument />
