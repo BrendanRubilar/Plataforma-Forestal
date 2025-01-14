@@ -1,5 +1,5 @@
 import React from 'react';
-import '../assets/css/publicationsList.css';
+import '../assets/css/publicationslist.css';
 
 function PublicationsList() {
   const publications = Array.from({ length: 10 }, (_, i) => ({
