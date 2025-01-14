@@ -1,12 +1,15 @@
 import React from 'react';
 import '../assets/css/publicationslist.css';
 
+
 function PublicationsList() {
   const publications = Array.from({ length: 10 }, (_, i) => ({
     id: i + 1,
     title: `Título de la publicación ${i + 1}`,
     description: `Descripción de la publicación ${i + 1}`,
-    image: 'https://via.placeholder.com/150'
+    image: '/images/publicationDemo.jpg'
+
+
   }));
 
   return (
@@ -15,7 +18,11 @@ function PublicationsList() {
         {publications.map((pub) => (
           <div key={pub.id} className='publication-card'>
             <div className='publication-image'>
-              <img src={pub.image} alt={`Publicación ${pub.id}`} />
+              <img
+                src={pub.image}
+                alt={`Publicación ${pub.id}`}
+                style={{ width: '200px', height: 'auto' }}
+              />
             </div>
             <div className='publication-content'>
               <h3>{pub.title}</h3>

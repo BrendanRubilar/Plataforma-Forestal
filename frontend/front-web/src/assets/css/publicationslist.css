@@ -16,6 +16,31 @@
     height: auto; 
     width: 95%;
     border-radius: 20px;
-    background-color: rgb(81, 214, 185);
+    background-color: rgb(228, 228, 228);
     margin-bottom: 20px; 
   }
+
+.publication-card {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  margin: 10px;
+  border-radius: 10px;
+  padding: 10px;
+  border: 1px solid #ccc;
+}
+
+.publication-image {
+  margin-right: 15px;
+}
+
+.publication-content {
+  flex: 1;
+}
+
+.pagination-slider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0;
+}
