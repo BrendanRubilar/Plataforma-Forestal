@@ -6,6 +6,7 @@ body {
 }
 
 .notifications-container {
+    width: 50%;
     padding: 20px;
     background-color: #ffffff;
 }

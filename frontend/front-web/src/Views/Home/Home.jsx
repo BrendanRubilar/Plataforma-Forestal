@@ -4,14 +4,29 @@ import './home.css';
 import Footer from '../../core/components/NavBar_Footer/Footer.jsx';
 
 const Home = () => {
-    const [index, setIndex] = useState(0);  
+    const [index, setIndex] = useState(0);
+    const [publications, setPublications] = useState([]);
+
+    useEffect(() => {
+        const fetchPublications = async () => {
+            try {
+                const response = await fetch('http://localhost:8000/publications?limit=6');
+                if (!response.ok) throw new Error("Error al obtener");
+                const data = await response.json();
+                setPublications(data);
+            } catch (error) {
+                console.error(error);
+            }
+        };
+        fetchPublications();
+    }, []);
 
     const handleSelect = (selectedIndex) => {
         setIndex(selectedIndex);
     };
 
     const handlePrev = () => {
-        setIndex((prevIndex) => (prevIndex - 1 + 3) % 3); 
+        setIndex((prevIndex) => (prevIndex - 1 + 3) % 3);
     };
 
     const handleNext = () => {
@@ -27,7 +42,7 @@ const Home = () => {
     }, []);
 
     return (
-        <>
+        <div className='main'>
             <Container fluid className="home-container">
                 <div id="carouselExampleIndicators" className="carousel slide" data-bs-ride="carousel">
                     <div className="carousel-indicators">
@@ -74,29 +89,30 @@ const Home = () => {
                 </Row>
 
                 <Row className="my-4">
-                    <Col md={4}>
-                        <div className="post-card">
-                            <h5>Publicación 1</h5>
-                            <p>Descripción de la publicación.</p>
-                        </div>
-                    </Col>
-                    <Col md={4}>
-                        <div className="post-card">
-                            <h5>Publicación 2</h5>
-                            <p>Descripción de la publicación.</p>
-                        </div>
-                    </Col>
-                    <Col md={4}>
-                        <div className="post-card">
-                            <h5>Publicación 3</h5>
-                            <p>Descripción de la publicación.</p>
-                        </div>
-                    </Col>
+                    {publications.length > 0 ? (
+                        publications.map((pub) => (
+                            <Col key={pub.id} md={4}>
+                                <div className="post-card">
+                                    <div className="post-card-image">
+                                        <img
+                                            src={pub.image || '/images/publicationDemo.jpg'}
+                                            alt={`Publicación ${pub.id}`}
+                                            style={{ width: '100%', height: 'auto' }}
+                                        />
+                                    </div>
+                                    <h5>{pub.title}</h5>
+                                    <p>{pub.location}</p>
+                                </div>
+                            </Col>
+                        ))
+                    ) : (
+                        <p>No hay publicaciones disponibles</p>
+                    )}
                 </Row>
 
             </Container>
             <Footer />
-        </>
+        </div>
 
     );
 };

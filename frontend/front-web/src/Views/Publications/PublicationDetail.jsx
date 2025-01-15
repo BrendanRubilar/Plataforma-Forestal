@@ -55,11 +55,22 @@ function PublicationDetail({ id }) {
             />
             <p>Descripción: {publication.description}</p>
           </div>
-          <BuyDocument />
+
+          <div className="compontents-section">
+            <ContactForm />
+            <BuyDocument />
+          </div>
+
         </div>
+
+        <div className="map">
+          <h1>Mapa interactivo:</h1>
+          <MapComponent />
+
+        </div>
+
+
       </div>
-      <MapComponent />
-      <ContactForm />
     </div>
   );
 }

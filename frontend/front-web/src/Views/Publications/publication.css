@@ -81,6 +81,11 @@
 
 }
 
+.compontents-section{
+ height: auto;
+  
+}
+
 .information-Section h1 {
   margin: 0;
   font-size: 24px;
@@ -137,8 +142,16 @@
   justify-content: center;
   height: 100%;
   width: 100%; 
+}
 
+.map{
+  padding-left: 1%;
+  padding-right: 1%;
+}
 
+.map h1 {
+  margin: 0;
+  font-size: 24px;
 
 }
 

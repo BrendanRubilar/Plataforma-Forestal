@@ -1,5 +1,11 @@
+.main{
+  min-height: 100vh;
+}
 .home-container{
   width: 100%;
+  min-height: 100vh;  
+  height: auto;
+
 }
 
 .carousel-inner .carousel-item img {
@@ -11,12 +17,14 @@
 
 
 .post-card {
+  
   border: 1px solid #ccc;
   border-radius: 8px;
   padding: 20px;
   background-color: #f9f9f9;
   text-align: center;
   box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  margin: 1% 0;
 }
 
 .post-card h5 {

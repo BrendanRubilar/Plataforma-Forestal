@@ -19,7 +19,7 @@ export default function App() {
   return (
     <Router>
       <>
-        <AppNavbar />
+      <AppNavbar />
 
         <Routes>
           <Route path="/" element={<Home />} />
