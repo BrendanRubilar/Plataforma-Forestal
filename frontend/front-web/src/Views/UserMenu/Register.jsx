@@ -1,10 +1,37 @@
 import "./register.css";
-import React from "react";
+import React, { useState } from "react";
 import { Container, Row } from "react-bootstrap";
 import { BiLogIn } from "react-icons/bi";
 import { FaLock, FaUserCircle, FaEnvelope } from "react-icons/fa";
 
 export default function RegisterPage() {
+    const [username, setUsername] = useState("");
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [confirmPassword, setConfirmPassword] = useState("");
+
+    const handleRegister = async () => {
+        if (password !== confirmPassword) {
+            alert("Las contraseñas no coinciden");
+            return;
+        }
+
+        const response = await fetch("http://localhost:8000/users/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ username, email, password }),
+        });
+
+        if (response.ok) {
+            alert("Usuario registrado exitosamente");
+        } else {
+            const data = await response.json();
+            alert(`Error: ${data.detail}`);
+        }
+    };
+
     return (
         <Container className="login-background" fluid>
             <Row className="h-100 d-flex justify-content-center align-items-center">
@@ -15,6 +42,8 @@ export default function RegisterPage() {
                             <input
                                 type="text"
                                 name="username"
+                                value={username}
+                                onChange={(e) => setUsername(e.target.value)}
                                 required
                             />
                             <span></span>
@@ -26,6 +55,8 @@ export default function RegisterPage() {
                             <input
                                 type="email"
                                 name="email"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
                                 required
                             />
                             <span></span>
@@ -37,6 +68,8 @@ export default function RegisterPage() {
                             <input
                                 type="password"
                                 name="password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
                                 required
                             />
                             <span></span>
@@ -48,6 +81,8 @@ export default function RegisterPage() {
                             <input
                                 type="password"
                                 name="confirmPassword"
+                                value={confirmPassword}
+                                onChange={(e) => setConfirmPassword(e.target.value)}
                                 required
                             />
                             <span></span>
@@ -55,7 +90,7 @@ export default function RegisterPage() {
                                 <FaLock /> Confirmar Contraseña
                             </label>
                         </div>
-                        <button type="button" className="login-submit">
+                        <button type="button" className="login-submit" onClick={handleRegister}>
                             <BiLogIn style={{ marginRight: "8px" }} />
                             Registrarse
                         </button>
