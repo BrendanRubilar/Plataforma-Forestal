@@ -1,6 +1,6 @@
 import React from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
-import '../../assets/css/footer.css';
+import './footer.css';
 
 const Footer = () => {
   return (

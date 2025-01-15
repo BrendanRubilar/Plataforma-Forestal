@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Container, Row, Form } from "react-bootstrap";
-import "../assets/css/publicationPanel.css";
+import "./publicationPanel.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 
 const chileRegions = [
@@ -22,10 +22,8 @@ const chileRegions = [
     "Región de Magallanes"
 ];
 
-
-
 const PublicationPanel = () => {
-    const [currentStep, setCurrentStep] = useState(1); // Maneja el paso actual
+    const [currentStep, setCurrentStep] = useState(1);
     const [formData, setFormData] = useState({
         title: "",
         region: "",
@@ -40,15 +38,15 @@ const PublicationPanel = () => {
 
     const handleInputChange = (e) => {
         const { name, value } = e.target;
-        setFormData({ ...formData, [name]: value }); // Actualiza los datos del formulario
+        setFormData({ ...formData, [name]: value }); 
     };
 
     const goToNextStep = () => {
-        setCurrentStep((prev) => prev + 1); // Avanza al siguiente paso
+        setCurrentStep((prev) => prev + 1); 
     };
 
     const goToPreviousStep = () => {
-        setCurrentStep((prev) => prev - 1); // Regresa al paso anterior
+        setCurrentStep((prev) => prev - 1); 
     };
 
     const [message, setMessage] = useState("");
@@ -64,7 +62,7 @@ const PublicationPanel = () => {
     
             if (!response.ok) {
                 const error = await response.json();
-                console.error("Detalles del error:", error);  // Esto mostrará el error detallado en la consola
+                console.error("Detalles del error:", error);
                 throw new Error(error.detail || 'Error al enviar los datos');
             }
     

@@ -110,14 +110,14 @@ form .txt_field2 {
     outline: none;
 }
 .next-button {
-    display: flex;  /* Usamos Flexbox para alinear el contenido */
-    justify-content: center;  /* Centra el contenido horizontalmente */
-    align-items: center;  /* Centra el contenido verticalmente */
+    display: flex;  
+    justify-content: center;  
+    align-items: center;  
     font-size: 16px;
     border-radius: 25px;
     text-align: center;
     height: auto;
-    padding: 10px 20px;  /* Añadido un padding para mejor espaciado */
+    padding: 10px 20px;  
     cursor: pointer;
     border-color: #ffffff00;
     background-color: #526fedce;
@@ -126,13 +126,13 @@ form .txt_field2 {
 }
 
 .next-button p {
-    margin: 0; /* Elimina el margen de los elementos dentro del botón */
-    display: flex; /* Asegura que el texto y el icono se alineen como flex */
-    align-items: center; /* Centra el icono y el texto verticalmente */
+    margin: 0; 
+    display: flex; 
+    align-items: center;
 }
 
 .next-button i {
-    margin-left: 5px; /* Espacio entre el texto y el icono */
+    margin-left: 5px; 
 }
 
 .next-button:hover {

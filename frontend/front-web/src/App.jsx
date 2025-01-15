@@ -1,27 +1,24 @@
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import AppNavbar from './core/components/navbar.jsx';
-import Home from './pages/Home.jsx';
-import Test from './pages/Test.jsx';
-import Login from './pages/Login.jsx';
-import TestBackend from './pages/testBackend.jsx';
-import PublicationPanel from './pages/PublicationPanel.jsx';
-import Publication from './pages/Publication.jsx';
-import PublicationsList from './pages/PublicationsList.jsx';
-import AboutUs from './pages/AboutUs.jsx';
-import Terms from './pages/Terms.jsx';
-import Register from './pages/Register.jsx';
+import AppNavbar from './core/components/NavBar_Footer/navbar.jsx';
+import Home from './Views/Home/Home.jsx';
+import Test from './Views/Testing/Test.jsx';
+import Login from './Views/UserMenu/Login.jsx';
+import TestBackend from './Views/Testing/TestBackend.jsx';
+import PublicationPanel from './Views/Publications/PublicationPanel.jsx';
+import Publication from './Views/Publications/Publication.jsx';
+import PublicationsList from './Views/Publications/PublicationsList.jsx';
+import AboutUs from './Views/FooterPages/AboutUs.jsx';
+import Terms from './Views/FooterPages/Terms.jsx';
+import Register from './Views/UserMenu/Register.jsx';
 
 
 export default function App() {
   return (
     <Router>
-      {/* Usamos Fragment para no añadir un div extra */}
       <>
-        {/* Navbar visible en todas las páginas */}
         <AppNavbar />
 
-        {/* Contenido dinámico según la ruta */}
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/test" element={<Test />} />
@@ -35,13 +32,6 @@ export default function App() {
           <Route path="/about-us/" element={<AboutUs />} />
           <Route path="/terms/" element={<Terms />} />
           <Route path="/register" element={<Register />} />
-
-
-
-       
-
-
-
 
         </Routes>
       </>

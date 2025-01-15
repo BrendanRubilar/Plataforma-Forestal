@@ -1,6 +1,6 @@
 import React from 'react';
-import '../assets/css/aboutus.css';
-import Footer from '../core/components/Footer';
+import './aboutus.css';
+import Footer from '../../core/components/NavBar_Footer/Footer';
 
 const AboutUs = () => {
     return (

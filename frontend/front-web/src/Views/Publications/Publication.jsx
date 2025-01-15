@@ -1,12 +1,9 @@
-import "../assets/css/test.css";
+import "./publication.css";
 import "leaflet/dist/leaflet.css";
 import 'bootstrap-icons/font/bootstrap-icons.css';
-
-import PublicationDetail from "./PublicationDetail";
 import { useParams } from 'react-router-dom';
-
-import Footer from "../core/components/Footer";
-
+import PublicationDetail from "./PublicationDetail";
+import Footer from '../../core/components/NavBar_Footer/Footer.jsx';
 
 const Publication = () => {
   const { id } = useParams();

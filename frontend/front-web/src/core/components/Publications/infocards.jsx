@@ -1,6 +1,6 @@
 import React from "react";
 import "bootstrap-icons/font/bootstrap-icons.css";
-import "../../assets/css/infoCards.css";
+import "./infoCards.css";
 import PropTypes from "prop-types";
 
 const InfoCards = ({ price, square_meters, location }) => {
@@ -31,6 +31,5 @@ InfoCards.propTypes = {
   square_meters: PropTypes.number.isRequired,
   location: PropTypes.string.isRequired,
 };
-
 
 export default InfoCards;

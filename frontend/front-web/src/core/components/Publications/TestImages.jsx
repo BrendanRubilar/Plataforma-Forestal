@@ -1,6 +1,6 @@
 import React from "react";
 import { Modal } from "react-bootstrap";
-import '../../assets/css/testImages.css';
+import './testImages.css';
 
 const TestImages = () => {
   const [show, setShow] = React.useState(false);
@@ -14,7 +14,6 @@ const TestImages = () => {
 
   return (
     <div className="image-container">
-      {/* Imagen grande a la izquierda */}
       <div className="large-image">
         <img
           src="/images/demo1.jpg"
@@ -24,7 +23,6 @@ const TestImages = () => {
         />
       </div>
 
-      {/* Contenedor de imágenes pequeñas en formato 2x2 */}
       <div className="small-images">
         <img
           src="/images/demo2.jpg"
@@ -52,7 +50,6 @@ const TestImages = () => {
         />
       </div>
 
-      {/* Modal para imagen en pantalla completa */}
       <Modal show={show} onHide={handleClose} size="lg" centered>
         <Modal.Header closeButton>
           <Modal.Title>Imagen en Pantalla Completa</Modal.Title>

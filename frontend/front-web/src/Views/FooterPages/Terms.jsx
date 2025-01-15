@@ -1,6 +1,6 @@
 import React from 'react';
-import '../assets/css/terms.css';
-import Footer from '../core/components/Footer';
+import './terms.css';
+import Footer from '../../core/components/NavBar_Footer/Footer.jsx';
 
 const Terms = () => {
     return (

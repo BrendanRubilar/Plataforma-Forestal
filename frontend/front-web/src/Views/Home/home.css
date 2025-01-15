@@ -4,12 +4,12 @@
 
 .carousel-inner .carousel-item img {
   width: 100% !important;
-  height: 300px !important; /* Ajusta la altura */
+  height: 300px !important;
   object-fit: cover;
   object-position: center;
 }
 
-/* Estilo para la publicación */
+
 .post-card {
   border: 1px solid #ccc;
   border-radius: 8px;
@@ -29,15 +29,12 @@
   color: #555;
 }
 
-/* Barra de búsqueda */
 input[type="text"] {
   width: 85%;
   padding: 0.5rem;
 }
 
 
-
-/* Alineación de búsqueda y botón */
 .d-flex {
   display: flex;
   justify-content: space-between;

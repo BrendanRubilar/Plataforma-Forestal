@@ -1,14 +1,13 @@
 import { useEffect, useState } from "react";
-import "../assets/css/test.css";
+import "./publication.css";
 import "leaflet/dist/leaflet.css";
 import 'bootstrap-icons/font/bootstrap-icons.css';
-import MapComponent from "../core/components/MapComponent.jsx";
-import TestImages from "../core/components/TestImages.jsx";
-import ContactForm from "../core/components/ContactForm.jsx";
-import InfoCards from "../core/components/infocards.jsx";
-import BuyDocument from "../core/components/BuyDocument.jsx";
+import MapComponent from "../../core/components/Publications/MapComponent.jsx";
+import TestImages from "../../core/components/Publications/TestImages.jsx";
+import ContactForm from "../../core/components/Publications//ContactForm.jsx";
+import InfoCards from "../../core/components/Publications/infocards.jsx";
+import BuyDocument from "../../core/components/Publications/BuyDocument.jsx";
 import PropTypes from "prop-types";
-
 
 function PublicationDetail({ id }) {
   const [publication, setPublication] = useState(null);

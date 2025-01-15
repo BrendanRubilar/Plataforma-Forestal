@@ -1,27 +1,26 @@
 import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Form } from 'react-bootstrap';
-import '../assets/css/home.css'; // Asegúrate de tener el archivo CSS
-import Footer from '../core/components/Footer';
+import './home.css';
+import Footer from '../../core/components/NavBar_Footer/Footer.jsx';
 
 const Home = () => {
-    const [index, setIndex] = useState(0);  // Controla el índice del carrusel
+    const [index, setIndex] = useState(0);  
 
     const handleSelect = (selectedIndex) => {
         setIndex(selectedIndex);
     };
 
     const handlePrev = () => {
-        setIndex((prevIndex) => (prevIndex - 1 + 3) % 3); // Decrementa el índice, y usa el número total de imágenes (3 en este caso)
+        setIndex((prevIndex) => (prevIndex - 1 + 3) % 3); 
     };
 
     const handleNext = () => {
-        setIndex((prevIndex) => (prevIndex + 1) % 3); // Incrementa el índice, y usa el número total de imágenes (3 en este caso)
+        setIndex((prevIndex) => (prevIndex + 1) % 3);
     };
 
-    // Si quieres que el carrusel cambie automáticamente cada cierto tiempo
     useEffect(() => {
         const timer = setInterval(() => {
-            setIndex((prevIndex) => (prevIndex + 1) % 3); // Cambia automáticamente cada 5 segundos
+            setIndex((prevIndex) => (prevIndex + 1) % 3);
         }, 5000);
 
         return () => clearInterval(timer);
@@ -30,7 +29,6 @@ const Home = () => {
     return (
         <>
             <Container fluid className="home-container">
-                {/* Carrusel */}
                 <div id="carouselExampleIndicators" className="carousel slide" data-bs-ride="carousel">
                     <div className="carousel-indicators">
                         <button type="button" onClick={() => handleSelect(0)} className={index === 0 ? 'active' : ''} aria-current="true" aria-label="Slide 1"></button>
@@ -59,14 +57,12 @@ const Home = () => {
 
                 </div>
 
-                {/* Titulo */}
                 <Row className="my-4">
                     <Col className="text-center">
                         <h2>Terrenos Forestales Estratégicos: Un Activo Natural para un Rendimiento Sostenible 🤑</h2>
                     </Col>
                 </Row>
 
-                {/* Barra de búsqueda y botón */}
                 <Row className="my-4">
                     <Col md={8} className="mx-auto">
                         <Form inline>
@@ -77,7 +73,6 @@ const Home = () => {
                     </Col>
                 </Row>
 
-                {/* Sección de publicaciones */}
                 <Row className="my-4">
                     <Col md={4}>
                         <div className="post-card">
@@ -99,12 +94,9 @@ const Home = () => {
                     </Col>
                 </Row>
 
-
             </Container>
             <Footer />
         </>
-
-
 
     );
 };

@@ -1,9 +1,8 @@
 import Container from 'react-bootstrap/Container';
 import Navbar from 'react-bootstrap/Navbar';
 import Nav from 'react-bootstrap/Nav';
-import '../../assets/css/navbar.css';  
+import './navbar.css';  
 import {Dropdown } from 'react-bootstrap';
-
 
 export default function AppNavbar() {
   return (
@@ -15,8 +14,6 @@ export default function AppNavbar() {
           <Nav className="me-auto">
             <Nav.Link href="/">Inicio</Nav.Link>
             <Nav.Link href="/publications">Publicaciones</Nav.Link>
-
-
 
           </Nav>
 
@@ -32,10 +29,8 @@ export default function AppNavbar() {
               </Dropdown.Menu>
             </Dropdown>
           
-
           <Nav.Link href="/MakePublication">Haz una publicación</Nav.Link>
       
-
           </Nav>
 
         </Navbar.Collapse>

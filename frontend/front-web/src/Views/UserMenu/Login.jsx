@@ -1,4 +1,4 @@
-import "../assets/css/login.css";
+import "./login.css";
 import React from "react";
 import { Container, Row } from "react-bootstrap";
 import { BiLogIn } from "react-icons/bi";

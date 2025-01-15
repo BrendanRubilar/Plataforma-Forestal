@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Form, Button } from "react-bootstrap";
 import Flag from "react-world-flags"; // Importamos la librería
-import '../../assets/css/contactform.css';
+import './contactform.css';
 
 const ContactForm = () => {
   const [selectedCountry, setSelectedCountry] = useState('CL');

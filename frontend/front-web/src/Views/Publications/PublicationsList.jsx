@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import '../assets/css/publicationslist.css';
-
+import './publicationslist.css';
 import { useNavigate } from 'react-router-dom';
-import Footer from '../core/components/Footer';
-
+import Footer from '../../core/components/NavBar_Footer/Footer.jsx';
 
 function PublicationsList() {
   const [publications, setPublications] = useState([]);
@@ -18,9 +16,9 @@ function PublicationsList() {
         const response = await fetch(`http://localhost:8000/publications?skip=${(page - 1) * limit}&limit=${limit}`);
         if (!response.ok) throw new Error("Error al obtener");
         const data = await response.json();
-        console.log(data); // Añade esta línea para depurar
+        console.log(data); 
         setPublications(data);
-        setHasMore(data.length === limit); // Si el número de publicaciones es menor que el límite, no hay más publicaciones
+        setHasMore(data.length === limit); 
       } catch (error) {
         console.error(error);
       }
@@ -39,7 +37,6 @@ function PublicationsList() {
   const handleImageClick = (id) => {
     navigate(`/publication/${id}`);
   };
-
 
   return (
     <div className='main-section'>

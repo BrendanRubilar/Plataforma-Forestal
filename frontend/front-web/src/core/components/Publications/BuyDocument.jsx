@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { Form, Button } from "react-bootstrap";
-import '../../assets/css/buydocument.css';
-
+import './buydocument.css';
 
 const BuyDocument = () => {
 
@@ -13,11 +12,8 @@ const BuyDocument = () => {
         <Button type="submit" className="submit-btn">Comprar información técnica</Button>
         </Form>
 
-
     )
 
 };
-
-
 
 export default BuyDocument;
