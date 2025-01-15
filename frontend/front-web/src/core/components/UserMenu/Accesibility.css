@@ -1,0 +1,54 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.accesibility-container {
+    padding: 20px;
+    background-color: #ffffff;
+}
+
+.accesibility-container h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.accesibility-container form {
+    display: flex;
+    flex-direction: column;
+}
+
+.accesibility-container form div {
+    margin-bottom: 15px;
+}
+
+.accesibility-container form label {
+    font-size: 16px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.accesibility-container form select {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.accesibility-container form button {
+    padding: 10px 20px;
+    font-size: 16px;
+    color: #fff;
+    background-color: #3178d4;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.accesibility-container form button:hover {
+    background-color: #255a9e;
+}

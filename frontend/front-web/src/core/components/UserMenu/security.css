@@ -1,0 +1,65 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.security-container {
+    padding: 20px;
+    background-color: #ffffff;
+}
+
+.security-container h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.security-container form {
+    display: flex;
+    flex-direction: column;
+}
+
+.security-container .form-group {
+    margin-bottom: 15px;
+}
+
+.security-container .form-group label {
+    font-size: 16px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.security-container .form-group input[type="checkbox"] {
+    margin-left: 10px;
+}
+
+.security-container .change-password-button {
+    padding: 10px 20px;
+    font-size: 16px;
+    color: #fff;
+    background-color: #3178d4;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.security-container .change-password-button:hover {
+    background-color: #255a9e;
+}
+
+.security-container form button[type="submit"] {
+    padding: 10px 20px;
+    font-size: 16px;
+    color: #fff;
+    background-color: #3178d4;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.security-container form button[type="submit"]:hover {
+    background-color: #255a9e;
+}

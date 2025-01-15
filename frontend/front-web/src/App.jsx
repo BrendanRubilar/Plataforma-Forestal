@@ -11,6 +11,8 @@ import PublicationsList from './Views/Publications/PublicationsList.jsx';
 import AboutUs from './Views/FooterPages/AboutUs.jsx';
 import Terms from './Views/FooterPages/Terms.jsx';
 import Register from './Views/UserMenu/Register.jsx';
+import UserMenu from './Views/UserMenu/UserMenu.jsx';
+
 
 
 export default function App() {
@@ -32,6 +34,8 @@ export default function App() {
           <Route path="/about-us/" element={<AboutUs />} />
           <Route path="/terms/" element={<Terms />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/user-menu" element={<UserMenu />} />
+
 
         </Routes>
       </>

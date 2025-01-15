@@ -1,0 +1,55 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.account-container {
+    padding: 20px;
+    background-color: #ffffff;
+}
+
+.account-container h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.account-container form {
+    display: flex;
+    flex-direction: column;
+}
+
+.account-container form div {
+    margin-bottom: 15px;
+}
+
+.account-container form label {
+    font-size: 16px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.account-container form input,
+.account-container form textarea {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.account-container form button {
+    padding: 10px 20px;
+    font-size: 16px;
+    color: #fff;
+    background-color: #3178d4;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.account-container form button:hover {
+    background-color: #255a9e;
+}
