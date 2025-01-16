@@ -1,19 +1,29 @@
 import React, { useEffect, useState } from 'react';
 import './publicationslist.css';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import Footer from '../../core/components/NavBar_Footer/Footer.jsx';
+import 'bootstrap-icons/font/bootstrap-icons.css';
 
 function PublicationsList() {
   const [publications, setPublications] = useState([]);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
+  const [searchQuery, setSearchQuery] = useState("");
+
   const limit = 6;
   const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const search = params.get("search") || "";
+    setSearchQuery(search);
+  }, [location.search]);
 
   useEffect(() => {
     const fetchPublications = async () => {
       try {
-        const response = await fetch(`http://localhost:8000/publications?skip=${(page - 1) * limit}&limit=${limit}`);
+        const response = await fetch(`http://localhost:8000/publications?skip=${(page - 1) * limit}&limit=${limit}&search=${searchQuery}`);
         if (!response.ok) throw new Error("Error al obtener");
         const data = await response.json();
         console.log(data); 
@@ -24,7 +34,7 @@ function PublicationsList() {
       }
     };
     fetchPublications();
-  }, [page]);
+  }, [page, searchQuery]);
 
   const handleNext = () => {
     if (hasMore) {
@@ -38,8 +48,21 @@ function PublicationsList() {
     navigate(`/publication/${id}`);
   };
 
+  const handleSearchChange = (e) => {
+    setSearchQuery(e.target.value);
+    setPage(1); // Reset page to 1 when a new search is made
+  };
+
   return (
     <div className='main-section'>
+      <div className='search-bar'>
+        <input
+          type="text"
+          placeholder="Buscar por región..."
+          value={searchQuery}
+          onChange={handleSearchChange}
+        />
+      </div>
       <div className='publications-container'>
         {publications.length > 0 ? (
           publications.map((pub) => (
@@ -53,6 +76,7 @@ function PublicationsList() {
               </div>
               <div className='publication-content'>
                 <h3>{pub.title}</h3>
+                <p><i className="bi bi-geo-alt"></i> {pub.region}</p>
                 <p>{pub.description}</p>
               </div>
             </div>
@@ -65,7 +89,6 @@ function PublicationsList() {
         <button onClick={handlePrev}>Anterior</button>
         <span>Página {page}</span>
         <button onClick={handleNext}>Siguiente</button>
-        
       </div>
 
       <Footer />

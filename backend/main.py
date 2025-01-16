@@ -48,6 +48,15 @@ class UserCreate(UserBase):
     company_fc: Optional[str] = None
     company_tk: Optional[str] = None
 
+class UserUpdate(BaseModel):
+    public_mail: Optional[str] = None
+    company_name: Optional[str] = None
+    company_description: Optional[str] = None
+    company_url: Optional[str] = None
+    company_ig: Optional[str] = None
+    company_fc: Optional[str] = None
+    company_tk: Optional[str] = None
+
 class UserResponse(BaseModel):
     id: int
     username: str
@@ -194,10 +203,27 @@ def get_publication(publication_id: int, db: Session = Depends(get_db)):
     return publication
 
 @app.get("/publications", response_model=List[PublicationResponse])
-def get_publications(skip: int = 0, limit: int = 10, db: Session = Depends(get_db)):
-    publications = db.query(models.Publication).offset(skip).limit(limit).all()
+def get_publications(skip: int = 0, limit: int = 10, search: Optional[str] = None, db: Session = Depends(get_db)):
+    query = db.query(models.Publication)
+    if search:
+        query = query.filter(models.Publication.region.ilike(f"%{search}%"))
+    publications = query.offset(skip).limit(limit).all()
     return publications
 
 @app.get("/users/me", response_model=UserResponse)
 async def read_users_me(current_user: User = Depends(get_current_user)):
+    return current_user
+
+@app.put("/users/me", response_model=UserResponse)
+async def update_user_me(user_update: UserUpdate, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    current_user.public_mail = user_update.public_mail
+    current_user.company_name = user_update.company_name
+    current_user.company_description = user_update.company_description
+    current_user.company_url = user_update.company_url
+    current_user.company_ig = user_update.company_ig
+    current_user.company_fc = user_update.company_fc
+    current_user.company_tk = user_update.company_tk
+
+    db.commit()
+    db.refresh(current_user)
     return current_user

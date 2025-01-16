@@ -2,10 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Form } from 'react-bootstrap';
 import './home.css';
 import Footer from '../../core/components/NavBar_Footer/Footer.jsx';
+import { useNavigate } from 'react-router-dom';
 
 const Home = () => {
     const [index, setIndex] = useState(0);
     const [publications, setPublications] = useState([]);
+    const [searchQuery, setSearchQuery] = useState("");
 
     useEffect(() => {
         const fetchPublications = async () => {
@@ -41,6 +43,21 @@ const Home = () => {
         return () => clearInterval(timer);
     }, []);
 
+    const navigate = useNavigate();
+
+    const handleImageClick = (id) => {
+        navigate(`/publication/${id}`);
+    };
+
+    const handleSearchChange = (e) => {
+        setSearchQuery(e.target.value);
+    };
+
+    const handleSearchSubmit = (e) => {
+        e.preventDefault();
+        navigate(`/publications?search=${searchQuery}`);
+    };
+
     return (
         <div className='main'>
             <Container fluid className="home-container">
@@ -69,7 +86,6 @@ const Home = () => {
                         <span className="carousel-control-next-icon" aria-hidden="true"></span>
                         <span className="visually-hidden">Next</span>
                     </button>
-
                 </div>
 
                 <Row className="my-4">
@@ -80,9 +96,16 @@ const Home = () => {
 
                 <Row className="my-4">
                     <Col md={8} className="mx-auto">
-                        <Form inline>
+                        <Form inline onSubmit={handleSearchSubmit}>
                             <div className="d-flex">
-                                <Form.Control type="text" placeholder="Buscar..." className="me-2" />
+                                <Form.Control
+                                    type="text"
+                                    placeholder="Buscar por región..."
+                                    className="me-2"
+                                    value={searchQuery}
+                                    onChange={handleSearchChange}
+                                />
+                                <button type="submit" className="search-button">Buscar</button>
                             </div>
                         </Form>
                     </Col>
@@ -93,7 +116,7 @@ const Home = () => {
                         publications.map((pub) => (
                             <Col key={pub.id} md={4}>
                                 <div className="post-card">
-                                    <div className="post-card-image">
+                                    <div className="post-card-image" onClick={() => handleImageClick(pub.id)}>
                                         <img
                                             src={pub.image || '/images/publicationDemo.jpg'}
                                             alt={`Publicación ${pub.id}`}
@@ -101,7 +124,12 @@ const Home = () => {
                                         />
                                     </div>
                                     <h5>{pub.title}</h5>
-                                    <p>{pub.location}</p>
+                                    <div className='card-text'>
+                                    
+                                    <p><i className="bi bi-geo-alt"></i> {pub.region}</p>
+                                    <p><i className="bi bi-currency-dollar icon"></i> {pub.price}</p>
+                                    </div>
+
                                 </div>
                             </Col>
                         ))
@@ -109,11 +137,9 @@ const Home = () => {
                         <p>No hay publicaciones disponibles</p>
                     )}
                 </Row>
-
             </Container>
             <Footer />
         </div>
-
     );
 };
 

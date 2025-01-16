@@ -14,7 +14,7 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 
 const UserMenu = () => {
     const [selectedMenu, setSelectedMenu] = useState('Bienvenido');
-
+    
     const renderContent = () => {
         switch (selectedMenu) {
             case 'Perfil':

@@ -22,7 +22,7 @@
     backdrop-filter: blur(20px);
 }
 
-.customRow{
+.customRow {
     width: 70%;
 }
 
@@ -52,7 +52,7 @@ form .txt_field2 {
 .panel-div p i {
     font-size: 20px;
     color: rgb(255, 255, 255);
-  }
+}
 
 .txt_field2 label {
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 2);
@@ -77,14 +77,14 @@ form .txt_field2 {
     transition: 0.5s;
 }
 
-.txt_field2 input:focus ~ label,
-.txt_field2 input:valid ~ label {
+.txt_field2 input:focus~label,
+.txt_field2 input:valid~label {
     top: -5px;
     color: #b2d7fc;
 }
 
-.txt_field2 input:focus ~ span::before,
-.txt_field2 input:valid ~ span::before {
+.txt_field2 input:focus~span::before,
+.txt_field2 input:valid~span::before {
     width: 100%;
 }
 
@@ -109,15 +109,16 @@ form .txt_field2 {
 .login-submit:focus {
     outline: none;
 }
+
 .next-button {
-    display: flex;  
-    justify-content: center;  
-    align-items: center;  
+    display: flex;
+    justify-content: center;
+    align-items: center;
     font-size: 16px;
     border-radius: 25px;
     text-align: center;
     height: auto;
-    padding: 10px 20px;  
+    padding: 10px 20px;
     cursor: pointer;
     border-color: #ffffff00;
     background-color: #526fedce;
@@ -126,13 +127,13 @@ form .txt_field2 {
 }
 
 .next-button p {
-    margin: 0; 
-    display: flex; 
+    margin: 0;
+    display: flex;
     align-items: center;
 }
 
 .next-button i {
-    margin-left: 5px; 
+    margin-left: 5px;
 }
 
 .next-button:hover {
@@ -144,9 +145,10 @@ form .txt_field2 {
     outline: none;
 }
 
-.street_number{
+.street_number {
     display: flex;
     flex-direction: row;
     align-items: center;
     gap: 10px;
 }
+
