@@ -1,8 +1,28 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './account.css';
 
 const Account = () => {
     const [socialLinks, setSocialLinks] = useState(['', '']);
+    const [username, setUsername] = useState("");
+    const [privateEmail, setPrivateEmail] = useState("");
+
+    useEffect(() => {
+        const token = localStorage.getItem("token");
+        if (token) {
+            fetch("http://localhost:8000/users/me", {
+                method: "GET",
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            })
+                .then((res) => res.json())
+                .then((data) => {
+                    setUsername(data.username);
+                    setPrivateEmail(data.email);
+                })
+                .catch((error) => console.error(error));
+        }
+    }, []);
 
     const addSocialLink = () => {
         setSocialLinks([...socialLinks, '']);
@@ -24,8 +44,8 @@ const Account = () => {
 
                 <form className='form-container'>
                     <div>
-                        <label>Nombre:</label>
-                        <input type="text" name="name" />
+                        <label>Nombre de Usuario:</label>
+                        <input type="text" value={username} readOnly />
                     </div>
                     <div>
                         <label>Correo Público:</label>
@@ -33,7 +53,7 @@ const Account = () => {
                     </div>
                     <div>
                         <label>Correo Personal:</label>
-                        <input type="email" name="privateEmail" />
+                        <input type="email" value={privateEmail} readOnly />
                     </div>
                     <div>
                         <label>Nombre de Empresa (Opcional):</label>

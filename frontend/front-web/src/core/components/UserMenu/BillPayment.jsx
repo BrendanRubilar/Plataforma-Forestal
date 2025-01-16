@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import './billpayment.css';
+
 
 const BillPayment = () => {
     const [cardNumber, setCardNumber] = useState('');

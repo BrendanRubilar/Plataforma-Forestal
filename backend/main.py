@@ -11,6 +11,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from passlib.context import CryptContext
 from jose import JWTError, jwt
 from datetime import datetime, timedelta
+from fastapi.security import OAuth2PasswordBearer
+from typing import Optional
+
 
 SECRET_KEY = "your_secret_key"
 ALGORITHM = "HS256"
@@ -29,6 +32,8 @@ app.add_middleware(
 )
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")  
+
 
 def get_password_hash(password):
     return pwd_context.hash(password)
@@ -45,6 +50,8 @@ def create_access_token(data: dict, expires_delta: timedelta | None = None):
     to_encode.update({"exp": expire})
     encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
     return encoded_jwt
+
+
 
 
 @app.get('/')
@@ -67,12 +74,44 @@ def get_db():
     finally:
         db.close()
         
+def get_current_user(db: Session = Depends(get_db), token: str = Depends(oauth2_scheme)):
+    # Intenta decodificar el token
+    try:
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        username: str = payload.get("sub")
+        if username is None:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Credenciales inválidas",
+                headers={"WWW-Authenticate": "Bearer"},
+            )
+    except JWTError:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="No se pudo validar la autenticación",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    # Busca al usuario en la base de datos
+    user = db.query(models.User).filter(models.User.username == username).first()
+    if user is None:
+        raise HTTPException(status_code=404, detail="Usuario no encontrado")
+    return user
+        
 class UserBase(BaseModel):
     username: str
     password: str
     
+
+    
 class UserCreate(UserBase):
-    email: str
+    email: str  
+    public_mail: Optional[str] = None
+    company_name: Optional[str] = None
+    company_description: Optional[str] = None
+    company_url: Optional[str] = None
+    company_ig: Optional[str] = None
+    company_fc: Optional[str] = None
+    company_tk: Optional[str] = None
 
 class UserResponse(BaseModel):
     id: int
@@ -180,3 +219,7 @@ def get_publications(skip: int = 0, limit: int = 10, db: Session = Depends(get_d
     publications = db.query(Publication).offset(skip).limit(limit).all()
     return publications
 
+
+@app.get("/users/me", response_model=UserResponse)
+async def read_users_me(current_user: User = Depends(get_current_user)):
+    return current_user

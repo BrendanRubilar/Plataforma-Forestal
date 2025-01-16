@@ -9,6 +9,9 @@ import Sessions from '../../core/components/UserMenu/Sessions.jsx';
 import BillPayment from '../../core/components/UserMenu/billPayment.jsx';
 import PublicationsManager from '../../core/components/UserMenu/PublicationsManager.jsx';
 
+import "bootstrap-icons/font/bootstrap-icons.css";
+
+
 const UserMenu = () => {
     const [selectedMenu, setSelectedMenu] = useState('Bienvenido');
 
@@ -32,6 +35,7 @@ const UserMenu = () => {
                 return <p>Selecciona una opción del menú para ver más detalles.</p>;
         }
     };
+    
 
     return (
         <div className='main-section'>
@@ -42,23 +46,23 @@ const UserMenu = () => {
                     <div>
                         <h3>Perfil</h3>
                         <ul>
-                            <li onClick={() => setSelectedMenu('Perfil')}>Cuenta</li>
-                            <li onClick={() => setSelectedMenu('Accesibilidad')}>Accesibilidad</li>
-                            <li onClick={() => setSelectedMenu('Contacto y notificación')}>Contacto y notificación</li>
+                            <li onClick={() => setSelectedMenu('Perfil')}> <i className="bi bi-person-circle"></i> Cuenta</li>
+                            <li onClick={() => setSelectedMenu('Accesibilidad')}> <i className="bi bi-universal-access-circle"></i> Accesibilidad</li>
+                            <li onClick={() => setSelectedMenu('Contacto y notificación')}> <i className="bi bi-envelope"></i> Contacto y notificación</li>
                         </ul>
                     </div>
                     <div>
                         <h3>Pagos y Seguridad</h3>
                         <ul>
-                            <li onClick={() => setSelectedMenu('Seguridad y autentificación')}>Seguridad y autentificación</li>
-                            <li onClick={() => setSelectedMenu('Sesiones')}>Sesiones</li>
-                            <li onClick={() => setSelectedMenu('Pagos y datos bancarios')}>Pagos y datos bancarios</li>
+                            <li onClick={() => setSelectedMenu('Seguridad y autentificación')}> <i className="bi bi-shield-lock"></i> Seguridad y autentificación</li>
+                            <li onClick={() => setSelectedMenu('Sesiones')}> <i className="bi bi-laptop"></i> Sesiones</li>
+                            <li onClick={() => setSelectedMenu('Pagos y datos bancarios')}>  <i className="bi bi-credit-card"></i> Pagos y datos bancarios</li>
                         </ul>
                     </div>
                     <div>
                         <h3>Publicaciones</h3>
                         <ul>
-                            <li onClick={() => setSelectedMenu('Publicaciones creadas')}>Publicaciones creadas</li>
+                            <li onClick={() => setSelectedMenu('Publicaciones creadas')}> <i className="bi bi-file-earmark"></i> Publicaciones creadas</li>
                         </ul>
                     </div>
                 </aside>

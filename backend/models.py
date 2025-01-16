@@ -19,7 +19,16 @@ class User(Base):
     username = Column(String, unique=True, nullable=False, index=True)
     email = Column(String, unique=True, nullable=False, index=True)
     password = Column(String, nullable=False)
-
+    public_mail = Column(String, nullable=True)
+    company_name = Column(String, nullable=True)
+    company_description = Column(String, nullable=True)
+    company_url = Column(String, nullable=True)
+    company_ig = Column(String, nullable=True)
+    company_fc = Column(String, nullable=True)
+    company_tk = Column(String, nullable=True)
+    
+    
+    
 class Publication(Base):
     __tablename__ = "publications"
 

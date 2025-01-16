@@ -22,6 +22,7 @@ export default function LoginPage() {
       alert("Inicio de sesión exitoso");
       // Guarda el token en el almacenamiento local o en el estado de la aplicación
       localStorage.setItem("token", data.access_token);
+      window.location.href = "/user-menu";
     } else {
       alert("Nombre de usuario o contraseña incorrectos");
     }
