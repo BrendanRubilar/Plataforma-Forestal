@@ -1,20 +1,18 @@
 from fastapi import FastAPI, HTTPException, Depends, status
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.security import OAuth2PasswordBearer
 from pydantic import BaseModel
-from typing import List, Annotated
+from typing import List, Optional
+from sqlalchemy.orm import Session
+from datetime import datetime, timedelta
+from jose import JWTError, jwt
+from passlib.context import CryptContext
+
 import models
 from models import Publication, User
-
 from database import engine, SessionLocal
-from sqlalchemy.orm import Session  
-from fastapi.middleware.cors import CORSMiddleware
 
-from passlib.context import CryptContext
-from jose import JWTError, jwt
-from datetime import datetime, timedelta
-from fastapi.security import OAuth2PasswordBearer
-from typing import Optional
-
-
+# Configuración de la aplicación
 SECRET_KEY = "your_secret_key"
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
@@ -31,17 +29,68 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Configuración de seguridad
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")  
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
 
+# Modelos Pydantic
+class UserBase(BaseModel):
+    username: str
+    password: str
 
-def get_password_hash(password):
+class UserCreate(UserBase):
+    email: str
+    public_mail: Optional[str] = None
+    company_name: Optional[str] = None
+    company_description: Optional[str] = None
+    company_url: Optional[str] = None
+    company_ig: Optional[str] = None
+    company_fc: Optional[str] = None
+    company_tk: Optional[str] = None
+
+class UserResponse(BaseModel):
+    id: int
+    username: str
+    email: str
+    publications: List["PublicationResponse"] = []
+
+    class Config:
+        orm_mode = True
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str
+
+class TokenData(BaseModel):
+    username: Optional[str] = None
+
+class PublicationCreate(BaseModel):
+    title: str
+    region: str
+    street: str
+    number: str
+    description: str
+    price: float
+    square_meters: float
+    location: str
+
+class PublicationResponse(PublicationCreate):
+    id: int
+    user_id: int
+
+    class Config:
+        orm_mode = True
+
+UserResponse.update_forward_refs()
+
+# Funciones de utilidad
+def get_password_hash(password: str) -> str:
     return pwd_context.hash(password)
 
-def verify_password(plain_password, hashed_password):
+def verify_password(plain_password: str, hashed_password: str) -> bool:
     return pwd_context.verify(plain_password, hashed_password)
 
-def create_access_token(data: dict, expires_delta: timedelta | None = None):
+def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -> str:
     to_encode = data.copy()
     if expires_delta:
         expire = datetime.utcnow() + expires_delta
@@ -51,31 +100,14 @@ def create_access_token(data: dict, expires_delta: timedelta | None = None):
     encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
     return encoded_jwt
 
-
-
-
-@app.get('/')
-def home():
-    return "Api conectada!"
- 
-
-class ChoiceBase(BaseModel):
-    choice_text: str
-    is_correct: bool
-
-class QuestionBase(BaseModel):
-    question_text: str
-    choices: List[ChoiceBase]
-    
 def get_db():
     db = SessionLocal()
     try:
         yield db
     finally:
         db.close()
-        
-def get_current_user(db: Session = Depends(get_db), token: str = Depends(oauth2_scheme)):
-    # Intenta decodificar el token
+
+def get_current_user(db: Session = Depends(get_db), token: str = Depends(oauth2_scheme)) -> User:
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
         username: str = payload.get("sub")
@@ -91,66 +123,12 @@ def get_current_user(db: Session = Depends(get_db), token: str = Depends(oauth2_
             detail="No se pudo validar la autenticación",
             headers={"WWW-Authenticate": "Bearer"},
         )
-    # Busca al usuario en la base de datos
     user = db.query(models.User).filter(models.User.username == username).first()
     if user is None:
         raise HTTPException(status_code=404, detail="Usuario no encontrado")
     return user
-        
-class UserBase(BaseModel):
-    username: str
-    password: str
-    
-class UserCreate(UserBase):
-    email: str  
-    public_mail: Optional[str] = None
-    company_name: Optional[str] = None
-    company_description: Optional[str] = None
-    company_url: Optional[str] = None
-    company_ig: Optional[str] = None
-    company_fc: Optional[str] = None
-    company_tk: Optional[str] = None
 
-class UserResponse(BaseModel):
-    id: int
-    username: str
-    email: str
-    publications: List["PublicationResponse"] = []
-
-
-    class Config:
-        orm_mode = True
-        
-class Token(BaseModel):
-    access_token: str
-    token_type: str
-
-class TokenData(BaseModel):
-    username: str | None = None
-
-class PublicationCreate(BaseModel):
-    title: str
-    region: str
-    street: str
-    number: str
-    description: str
-    price: float
-    square_meters: float
-    location: str
-    
-class PublicationResponse(PublicationCreate):
-    id: int
-    user_id: int
-
-
-    class Config:
-        orm_mode = True
-        
-UserResponse.update_forward_refs()
-    
-db_dependency = Annotated[Session, Depends(get_db)]
-
-
+# Endpoints
 @app.post("/users/", response_model=UserResponse)
 async def create_user(user: UserCreate, db: Session = Depends(get_db)):
     existing_user = db.query(models.User).filter(models.User.username == user.username).first()
@@ -175,7 +153,6 @@ async def create_user(user: UserCreate, db: Session = Depends(get_db)):
     db.refresh(db_user)
     return db_user
 
-
 @app.post("/login", response_model=Token)
 async def login_for_access_token(form_data: UserBase, db: Session = Depends(get_db)):
     user = db.query(models.User).filter(models.User.username == form_data.username).first()
@@ -191,19 +168,8 @@ async def login_for_access_token(form_data: UserBase, db: Session = Depends(get_
     )
     return {"access_token": access_token, "token_type": "bearer"}
 
-@app.post("/questions/")
-async def create_questions(question: QuestionBase, db: db_dependency):
-    db_question = models.Questions(question_text=question.question_text)
-    db.add(db_question)
-    db.commit()
-    db.refresh(db_question)
-    for choice in question.choices:
-        db_choice = models.Choices(choice_text=choice.choice_text, is_correct=choice.is_correct, question_id=db_question.id)
-        db.add(db_choice)
-    db.commit() 
-    
 @app.post("/publications/", response_model=PublicationResponse)
-async def create_publication(publication: PublicationCreate, db: Session = Depends(get_db), current_user: models.User = Depends(get_current_user)):
+async def create_publication(publication: PublicationCreate, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
     new_publication = models.Publication(
         title=publication.title,
         region=publication.region,
@@ -232,7 +198,6 @@ def get_publications(skip: int = 0, limit: int = 10, db: Session = Depends(get_d
     publications = db.query(models.Publication).offset(skip).limit(limit).all()
     return publications
 
-
 @app.get("/users/me", response_model=UserResponse)
-async def read_users_me(current_user: models.User = Depends(get_current_user)):
+async def read_users_me(current_user: User = Depends(get_current_user)):
     return current_user
