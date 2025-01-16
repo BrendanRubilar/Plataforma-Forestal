@@ -101,8 +101,6 @@ class UserBase(BaseModel):
     username: str
     password: str
     
-
-    
 class UserCreate(UserBase):
     email: str  
     public_mail: Optional[str] = None
@@ -117,6 +115,8 @@ class UserResponse(BaseModel):
     id: int
     username: str
     email: str
+    publications: List["PublicationResponse"] = []
+
 
     class Config:
         orm_mode = True
@@ -140,24 +140,36 @@ class PublicationCreate(BaseModel):
     
 class PublicationResponse(PublicationCreate):
     id: int
+    user_id: int
+
 
     class Config:
         orm_mode = True
-
+        
+UserResponse.update_forward_refs()
     
 db_dependency = Annotated[Session, Depends(get_db)]
 
 
 @app.post("/users/", response_model=UserResponse)
 async def create_user(user: UserCreate, db: Session = Depends(get_db)):
-    # Verifica si el usuario ya existe
     existing_user = db.query(models.User).filter(models.User.username == user.username).first()
     if existing_user:
         raise HTTPException(status_code=400, detail="El usuario ya existe")
 
-    # Crea el nuevo usuario
     hashed_password = get_password_hash(user.password)
-    db_user = models.User(username=user.username, email=user.email, password=hashed_password)
+    db_user = models.User(
+        username=user.username,
+        email=user.email,
+        password=hashed_password,
+        public_mail=user.public_mail,
+        company_name=user.company_name,
+        company_description=user.company_description,
+        company_url=user.company_url,
+        company_ig=user.company_ig,
+        company_fc=user.company_fc,
+        company_tk=user.company_tk
+    )
     db.add(db_user)
     db.commit()
     db.refresh(db_user)
@@ -190,9 +202,9 @@ async def create_questions(question: QuestionBase, db: db_dependency):
         db.add(db_choice)
     db.commit() 
     
-@app.post("/publications/")
-async def create_publication(publication: PublicationCreate, db: Session = Depends(get_db)):
-    new_publication = Publication(
+@app.post("/publications/", response_model=PublicationResponse)
+async def create_publication(publication: PublicationCreate, db: Session = Depends(get_db), current_user: models.User = Depends(get_current_user)):
+    new_publication = models.Publication(
         title=publication.title,
         region=publication.region,
         street=publication.street,
@@ -201,25 +213,26 @@ async def create_publication(publication: PublicationCreate, db: Session = Depen
         price=publication.price,
         square_meters=publication.square_meters,
         location=publication.location,
+        user_id=current_user.id
     )
     db.add(new_publication)
     db.commit()
     db.refresh(new_publication)
-    return {"message": "Publicación creada exitosamente", "id": new_publication.id}
+    return new_publication
 
-@app.get("/publications/{publication_id}")
+@app.get("/publications/{publication_id}", response_model=PublicationResponse)
 def get_publication(publication_id: int, db: Session = Depends(get_db)):
-    publication = db.query(Publication).filter(Publication.id == publication_id).first()
+    publication = db.query(models.Publication).filter(models.Publication.id == publication_id).first()
     if not publication:
         raise HTTPException(status_code=404, detail="Publication not found")
     return publication
 
 @app.get("/publications", response_model=List[PublicationResponse])
 def get_publications(skip: int = 0, limit: int = 10, db: Session = Depends(get_db)):
-    publications = db.query(Publication).offset(skip).limit(limit).all()
+    publications = db.query(models.Publication).offset(skip).limit(limit).all()
     return publications
 
 
 @app.get("/users/me", response_model=UserResponse)
-async def read_users_me(current_user: User = Depends(get_current_user)):
+async def read_users_me(current_user: models.User = Depends(get_current_user)):
     return current_user

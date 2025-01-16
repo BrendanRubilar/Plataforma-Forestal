@@ -1,6 +1,7 @@
 from sqlalchemy import Boolean, Column, ForeignKey, Integer, String,Numeric,Text,TIMESTAMP
 from database import Base
 from datetime import datetime
+from sqlalchemy.orm import relationship
 
 class Questions(Base):
     __tablename__ = 'questions'
@@ -26,9 +27,9 @@ class User(Base):
     company_ig = Column(String, nullable=True)
     company_fc = Column(String, nullable=True)
     company_tk = Column(String, nullable=True)
-    
-    
-    
+
+    publications = relationship("Publication", back_populates="user")
+
 class Publication(Base):
     __tablename__ = "publications"
 
@@ -41,3 +42,7 @@ class Publication(Base):
     price = Column(Numeric, nullable=False)  
     square_meters = Column(Numeric, nullable=False)  
     location = Column(String(255), nullable=False)
+    user_id = Column(Integer, ForeignKey('users.id'), nullable=False)
+
+    
+    user = relationship("User", back_populates="publications")
