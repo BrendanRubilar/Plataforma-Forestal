@@ -67,3 +67,16 @@
 .search-bar input::placeholder {
   color: rgb(65, 65, 65);
 }
+
+.button{
+  padding: 10px 20px; 
+  background-color: #428f7a;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: #2c6a5a;
+}  

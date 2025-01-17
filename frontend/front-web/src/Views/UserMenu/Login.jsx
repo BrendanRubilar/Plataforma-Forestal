@@ -34,7 +34,7 @@ export default function LoginPage() {
         <div className="login-div">
           <h1>Iniciar Sesión</h1>
           <form>
-            <div className="txt_field2">
+            <div className="txt_field">
               <input
                 type="text"
                 name="username"
@@ -61,7 +61,7 @@ export default function LoginPage() {
               </label>
             </div>
             <div className="d-flex justify-content-end mb-3">
-              <a href="/forgot-password" style={{ fontSize: "14px", color: "#ffffff" }}>
+              <a href="/password-recovery" style={{ fontSize: "14px", color: "#ffffff" }}>
                 ¿Olvidaste tu contraseña?
               </a>
             </div>

@@ -50,7 +50,7 @@ function PublicationsList() {
 
   const handleSearchChange = (e) => {
     setSearchQuery(e.target.value);
-    setPage(1); // Reset page to 1 when a new search is made
+    setPage(1);
   };
 
   return (
@@ -86,9 +86,9 @@ function PublicationsList() {
         )}
       </div>
       <div className='pagination-slider'>
-        <button onClick={handlePrev}>Anterior</button>
+        <button onClick={handlePrev} className='button'>Anterior</button>
         <span>Página {page}</span>
-        <button onClick={handleNext}>Siguiente</button>
+        <button onClick={handleNext} className='button'>Siguiente</button>
       </div>
 
       <Footer />

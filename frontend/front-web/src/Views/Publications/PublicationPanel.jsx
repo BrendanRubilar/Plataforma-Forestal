@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import { Container, Row, Form } from "react-bootstrap";
 import "./publicationPanel.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
+import { useNavigate } from 'react-router-dom';
 
 const chileRegions = [
     "Región de Arica y Parinacota",
@@ -23,6 +24,37 @@ const chileRegions = [
 ];
 
 const PublicationPanel = () => {
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        const token = localStorage.getItem("token");
+        if (token) {
+            fetch("http://localhost:8000/users/me", {
+                method: "GET",
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            })
+                .then((response) => {
+                    if (response.ok) {
+                        return response.json();
+                    } else {
+                        throw new Error("No autorizado");
+                    }
+                })
+                .then((data) => {
+                    console.log("Usuario autenticado:", data);
+                })
+                .catch((error) => {
+                    console.error(error);
+                    localStorage.removeItem("token");
+                    navigate("/");
+                });
+        } else {
+            navigate("/");
+        }
+    }, [navigate]);
+
     const [currentStep, setCurrentStep] = useState(1);
     const [formData, setFormData] = useState({
         title: "",

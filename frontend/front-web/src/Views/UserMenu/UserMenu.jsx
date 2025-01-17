@@ -1,20 +1,49 @@
-import React, { useState } from 'react';
+import React, { useState,useEffect } from 'react';
 import './usermenu.css';
 import Footer from '../../core/components/NavBar_Footer/Footer.jsx';
 import Account from '../../core/components/UserMenu/Account.jsx';
 import Accesibility from '../../core/components/UserMenu/Accesibility.jsx';
 import Notifications from '../../core/components/UserMenu/Notifications.jsx';
 import Security from '../../core/components/UserMenu/Security.jsx';
-import Sessions from '../../core/components/UserMenu/Sessions.jsx';
+import Sessions from '../../core/components/UserMenu/Sessions.jsx'; 
 import BillPayment from '../../core/components/UserMenu/billPayment.jsx';
 import PublicationsManager from '../../core/components/UserMenu/PublicationsManager.jsx';
-
+import { useNavigate } from 'react-router-dom';
 import "bootstrap-icons/font/bootstrap-icons.css";
-
 
 const UserMenu = () => {
     const [selectedMenu, setSelectedMenu] = useState('Bienvenido');
-    
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        const token = localStorage.getItem("token");
+        if (token) {
+            fetch("http://localhost:8000/users/me", {
+                method: "GET",
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            })
+                .then((response) => {
+                    if (response.ok) {
+                        return response.json();
+                    } else {
+                        throw new Error("No autorizado");
+                    }
+                })
+                .then((data) => {
+                    console.log("Usuario autenticado:", data);
+                })
+                .catch((error) => {
+                    console.error(error);
+                    localStorage.removeItem("token");
+                    navigate("/");
+                });
+        } else {
+            navigate("/");
+        }
+    }, [navigate]);
+
     const renderContent = () => {
         switch (selectedMenu) {
             case 'Perfil':
