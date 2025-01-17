@@ -64,7 +64,6 @@ const UserMenu = () => {
                 return <p>Selecciona una opción del menú para ver más detalles.</p>;
         }
     };
-    
 
     return (
         <div className='main-section'>

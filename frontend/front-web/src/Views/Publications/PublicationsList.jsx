@@ -76,7 +76,7 @@ function PublicationsList() {
               </div>
               <div className='publication-content'>
                 <h3>{pub.title}</h3>
-                <p><i className="bi bi-geo-alt"></i> {pub.region}</p>
+                <p><i className="bi bi-geo-alt"></i> {pub.region}, {pub.street}, {pub.number}</p>
                 <p>{pub.description}</p>
               </div>
             </div>

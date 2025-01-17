@@ -14,7 +14,6 @@ import Register from './Views/UserMenu/Register.jsx';
 import UserMenu from './Views/UserMenu/UserMenu.jsx';
 import PasswordRecoveryPage from './Views/UserMenu/PasswordRecovery.jsx';
 
-
 export default function App() {
   return (
     <Router>
@@ -27,17 +26,13 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/backend" element={<TestBackend />} />
           <Route path="/MakePublication" element={<PublicationPanel />} />
-
           <Route path="/publications" element={<PublicationsList />} />
           <Route path="/publication/:id" element={<Publication />} />
-
           <Route path="/about-us/" element={<AboutUs />} />
           <Route path="/terms/" element={<Terms />} />
           <Route path="/register" element={<Register />} />
           <Route path="/user-menu" element={<UserMenu />} />
           <Route path="/password-recovery" element={<PasswordRecoveryPage />} />
-
-
 
         </Routes>
       </>

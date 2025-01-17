@@ -33,3 +33,26 @@
     margin: 5px 0;
     color: #666;
 }
+
+.clickable-title {
+    cursor: pointer;
+    color: blue;
+    text-decoration: underline;
+}
+
+.clickable-title:hover {
+    color: darkblue;
+}
+
+.delete-button {
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.delete-button:hover {
+    background-color: darkred;
+}

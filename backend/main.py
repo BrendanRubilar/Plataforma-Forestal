@@ -86,6 +86,7 @@ class PublicationCreate(BaseModel):
 class PublicationResponse(PublicationCreate):
     id: int
     user_id: int
+    created_at: datetime
 
     class Config:
         orm_mode = True
@@ -214,6 +215,11 @@ def get_publications(skip: int = 0, limit: int = 10, search: Optional[str] = Non
 async def read_users_me(current_user: User = Depends(get_current_user)):
     return current_user
 
+@app.get("/users/me/publications", response_model=List[PublicationResponse])
+async def get_my_publications(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    publications = db.query(models.Publication).filter(models.Publication.user_id == current_user.id).all()
+    return publications
+
 @app.put("/users/me", response_model=UserResponse)
 async def update_user_me(user_update: UserUpdate, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
     current_user.public_mail = user_update.public_mail
@@ -227,3 +233,13 @@ async def update_user_me(user_update: UserUpdate, db: Session = Depends(get_db),
     db.commit()
     db.refresh(current_user)
     return current_user
+
+@app.delete("/publications/{publication_id}", response_model=PublicationResponse)
+async def delete_publication(publication_id: int, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    publication = db.query(models.Publication).filter(models.Publication.id == publication_id, models.Publication.user_id == current_user.id).first()
+    if not publication:
+        raise HTTPException(status_code=404, detail="Publication not found")
+    db.delete(publication)
+    db.commit()
+    return publication
+

@@ -1,4 +1,4 @@
-import React, { useState,useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { Container, Row, Form } from "react-bootstrap";
 import "./publicationPanel.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
@@ -70,15 +70,15 @@ const PublicationPanel = () => {
 
     const handleInputChange = (e) => {
         const { name, value } = e.target;
-        setFormData({ ...formData, [name]: value }); 
+        setFormData({ ...formData, [name]: value });
     };
 
     const goToNextStep = () => {
-        setCurrentStep((prev) => prev + 1); 
+        setCurrentStep((prev) => prev + 1);
     };
 
     const goToPreviousStep = () => {
-        setCurrentStep((prev) => prev - 1); 
+        setCurrentStep((prev) => prev - 1);
     };
 
     const [message, setMessage] = useState("");
@@ -95,21 +95,23 @@ const PublicationPanel = () => {
                 },
                 body: JSON.stringify(formData)
             });
-    
+
             if (!response.ok) {
                 const error = await response.json();
                 console.error("Detalles del error:", error);
                 throw new Error(error.detail || 'Error al enviar los datos');
             }
-    
+
             const data = await response.json();
             setMessage(data.message || 'Datos enviados exitosamente');
+            alert("Publicación registrada");
+
         } catch (error) {
             const errorMessage = typeof error.message === 'string' ? error.message : 'Ha ocurrido un error desconocido';
             setMessage(`Error: ${errorMessage}`);
         }
     };
-    
+
     const renderStep = () => {
         switch (currentStep) {
             case 1:
