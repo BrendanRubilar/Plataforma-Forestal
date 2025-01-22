@@ -1,0 +1,74 @@
+import React, { useRef, useEffect } from "react";
+import { MapContainer, TileLayer, GeoJSON } from "react-leaflet";
+import chileData from "./map.json";
+import "leaflet/dist/leaflet.css";
+import "./map.css";
+
+const regionCoordinates = {
+  "Arica y Parinacota": [-18.4783, -70.3126],
+  "Tarapacá": [-20.2133, -70.1482],
+  "Antofagasta": [-23.6500, -70.4000],
+  "Atacama": [-27.3700, -70.3300],
+  "Coquimbo": [-29.9500, -71.3300],
+  "Valparaíso": [-33.0458, -71.6197],
+  "Metropolitana": [-33.4489, -70.6693],
+  "O'Higgins": [-34.1654, -70.7399],
+  "Maule": [-35.4267, -71.6554],
+  "Ñuble": [-36.7226, -72.2400],
+  "Biobío": [-36.8201, -73.0444],
+  "Araucanía": [-38.7359, -72.5904],
+  "Los Ríos": [-39.8196, -73.2452],
+  "Los Lagos": [-41.4717, -72.9361],
+  "Aysén": [-45.5752, -72.0662],
+  "Magallanes": [-53.1638, -70.9171],
+};
+
+function removeDiacritics(str) {
+  return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+const SearchByMap = ({ region }) => {
+  const mapRef = useRef(null);
+
+  useEffect(() => {
+    if (mapRef.current) {
+      // Si region está vacío, toma "Biobío" como valor por defecto
+      const finalRegion = region || "Biobío";
+
+      const foundKey = Object.keys(regionCoordinates).find((key) =>
+        removeDiacritics(key).toLowerCase().includes(removeDiacritics(finalRegion).toLowerCase())
+      );
+
+      if (foundKey) {
+        mapRef.current.setView(regionCoordinates[foundKey], 7, { animate: true });
+      }
+    }
+  }, [region]);
+
+  const onEachFeature = (feature, layer) => {
+    layer.setStyle({
+      color: "black",
+      weight: 0.5,
+      fillColor: "rgba(175, 225, 38, 0.46)",
+      fillOpacity: 0.5,
+    });
+  };
+
+  return (
+    <MapContainer
+      center={[-35.6751, -71.5430]}
+      zoom={5}
+      scrollWheelZoom={true}
+      style={{ height: "600px", width: "100%" }}
+      ref={mapRef}
+    >
+      <TileLayer
+        attribution='&copy; OpenStreetMap contributors'
+        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+      />
+      <GeoJSON data={chileData} onEachFeature={onEachFeature} />
+    </MapContainer>
+  );
+};
+
+export default SearchByMap;

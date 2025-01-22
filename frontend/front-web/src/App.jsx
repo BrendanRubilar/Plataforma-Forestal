@@ -13,6 +13,7 @@ import Terms from './Views/FooterPages/Terms.jsx';
 import Register from './Views/UserMenu/Register.jsx';
 import UserMenu from './Views/UserMenu/UserMenu.jsx';
 import PasswordRecoveryPage from './Views/UserMenu/PasswordRecovery.jsx';
+import MapSearch from './Views/Publications/MapSearch.jsx';
 
 export default function App() {
   return (
@@ -33,6 +34,8 @@ export default function App() {
           <Route path="/register" element={<Register />} />
           <Route path="/user-menu" element={<UserMenu />} />
           <Route path="/password-recovery" element={<PasswordRecoveryPage />} />
+          <Route path="/search-map" element={<MapSearch />} />
+
 
         </Routes>
       </>

@@ -106,6 +106,9 @@ const Home = () => {
                                     onChange={handleSearchChange}
                                 />
                                 <button type="submit" className="search-button">Buscar</button>
+                                <button type="button" className="search-button" onClick={() => navigate('/search-map')}>Mapa</button>
+        
+
                             </div>
                         </Form>
                     </Col>
