@@ -65,7 +65,7 @@ function PublicationDetail({ id }) {
 
         <div className="map">
           <h1>Mapa interactivo:</h1>
-          <MapComponent />
+          <MapComponent map_coords={publication.map_coords}/>
 
         </div>
 

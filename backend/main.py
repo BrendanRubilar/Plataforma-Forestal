@@ -82,11 +82,14 @@ class PublicationCreate(BaseModel):
     price: float
     square_meters: float
     location: str
+    map_coords: str
+    
 
 class PublicationResponse(PublicationCreate):
     id: int
     user_id: int
     created_at: datetime
+    map_coords: str
 
     class Config:
         orm_mode = True
@@ -189,6 +192,7 @@ async def create_publication(publication: PublicationCreate, db: Session = Depen
         price=publication.price,
         square_meters=publication.square_meters,
         location=publication.location,
+        map_coords=publication.map_coords,
         user_id=current_user.id
     )
     db.add(new_publication)

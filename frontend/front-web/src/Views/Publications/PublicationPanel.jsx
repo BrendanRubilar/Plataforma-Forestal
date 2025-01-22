@@ -64,7 +64,9 @@ const PublicationPanel = () => {
         description: "",
         price: "",
         square_meters: "",
-        location: ""
+        location: "",
+        map_coords: ""
+
 
     });
 
@@ -221,6 +223,21 @@ const PublicationPanel = () => {
                             <label>Ubicación</label>
                         </div>
 
+
+                        <div className="txt_field2">
+                            <input
+                                type="text"
+                                name="map_coords"
+                                value={formData.map_coords}
+                                onChange={handleInputChange}
+                                required
+                            />
+                            <span></span>
+                            <label>Coordenadas de mapa</label>
+                        </div>
+
+                        
+
                         <Form.Group className="mb-3" controlId="description">
                             <Form.Label>Descripción</Form.Label>
                             <Form.Control
@@ -246,6 +263,8 @@ const PublicationPanel = () => {
                         <p><strong>Dirección:</strong> {formData.street}, <strong></strong> {formData.number}</p>
                         <p><strong>Características principales: </strong> {formData.price} , {formData.squareMeters} m², {formData.location}</p>
                         <p><strong>Descripción:</strong> {formData.description}</p>
+                        <p><strong>Coordenadas de mapa:</strong> {formData.map_coords}</p>
+
 
                         <p>Puedes confirmar o regresar para editar tus datos.</p>
                     </div>

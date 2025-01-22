@@ -1,5 +1,5 @@
-import React, { useRef, useEffect } from "react";
-import { MapContainer, TileLayer, GeoJSON } from "react-leaflet";
+import React, { useRef, useEffect, useState } from "react";
+import { MapContainer, TileLayer, Marker, Popup, GeoJSON } from "react-leaflet";
 import chileData from "./map.json";
 import "leaflet/dist/leaflet.css";
 import "./map.css";
@@ -29,21 +29,36 @@ function removeDiacritics(str) {
 
 const SearchByMap = ({ region }) => {
   const mapRef = useRef(null);
+  const [publications, setPublications] = useState([]);
 
   useEffect(() => {
     if (mapRef.current) {
-      // Si region está vacío, toma "Biobío" como valor por defecto
       const finalRegion = region || "Biobío";
-
       const foundKey = Object.keys(regionCoordinates).find((key) =>
         removeDiacritics(key).toLowerCase().includes(removeDiacritics(finalRegion).toLowerCase())
       );
-
       if (foundKey) {
         mapRef.current.setView(regionCoordinates[foundKey], 7, { animate: true });
       }
     }
   }, [region]);
+
+  useEffect(() => {
+    console.log("Fetching publications...");
+    fetch("http://localhost:8000/publications") // Asegúrate de que esta URL es correcta
+      .then((response) => {
+        console.log("Response received:", response);
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((data) => {
+        console.log("Fetched publications:", data);
+        setPublications(data);
+      })
+      .catch((error) => console.error("Error fetching publications:", error));
+  }, []);
 
   const onEachFeature = (feature, layer) => {
     layer.setStyle({
@@ -67,6 +82,20 @@ const SearchByMap = ({ region }) => {
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
       <GeoJSON data={chileData} onEachFeature={onEachFeature} />
+      
+      {publications.map((publication) => {
+        const [lat, lng] = publication.map_coords.split(',').map(Number);
+                console.log(`Publication ID: ${publication.id}, Title: ${publication.title}, Coordinates: [${lat}, ${lng}]`);
+
+        return (
+          <Marker key={publication.id} position={[lat, lng]}>
+            <Popup>
+              <strong>{publication.title}</strong><br />
+              {publication.description}
+            </Popup>
+          </Marker>
+        );
+      })}
     </MapContainer>
   );
 };

@@ -43,5 +43,6 @@ class Publication(Base):
     location = Column(String(255), nullable=False)
     user_id = Column(Integer, ForeignKey('users.id'), nullable=False)
     created_at = Column(TIMESTAMP, server_default=func.now(), nullable=False)
+    map_coords = Column(String(255), nullable=False)
 
     user = relationship("User", back_populates="publications")
