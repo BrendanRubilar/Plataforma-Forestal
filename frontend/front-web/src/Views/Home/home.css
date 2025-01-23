@@ -65,3 +65,7 @@ input[type="text"] {
   justify-content: space-between;
 
 }
+
+.map-button {
+  margin-left: 1%; /* Ajusta el valor según la separación deseada */
+}

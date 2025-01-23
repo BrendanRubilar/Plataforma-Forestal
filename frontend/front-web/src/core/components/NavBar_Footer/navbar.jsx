@@ -4,7 +4,7 @@ import Nav from 'react-bootstrap/Nav';
 import './navbar.css';
 import { Dropdown } from 'react-bootstrap';
 import React, { useEffect, useState } from "react";
-
+import logo from './logo.png';
 export default function AppNavbar() {
 
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -27,7 +27,17 @@ export default function AppNavbar() {
   return (
     <Navbar bg="dark" variant="dark" expand="lg">
       <Container>
-        <Navbar.Brand href="/">Forest Trading</Navbar.Brand>
+        <Navbar.Brand href="/">
+          <img
+            src={logo}
+            width="30"
+            height="30"
+            className="d-inline-block align-top"
+            alt="Logo"
+          />
+          {' '}
+          Forest Trading
+        </Navbar.Brand>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="me-auto">

@@ -28,7 +28,6 @@ const MapSearch = () => {
     }, []);
 
     const handleBoundsChange = (bounds) => {
-        console.log("Map bounds changed:", bounds);
         const publicationsInBounds = publications.filter((pub) => {
             const [lat, lng] = pub.map_coords.split(',').map(Number);
             return bounds.contains([lat, lng]);

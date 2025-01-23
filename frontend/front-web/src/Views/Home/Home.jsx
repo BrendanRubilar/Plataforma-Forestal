@@ -90,7 +90,7 @@ const Home = () => {
 
                 <Row className="my-4">
                     <Col className="text-center">
-                        <h2>Terrenos Forestales Estratégicos: Un Activo Natural para un Rendimiento Sostenible 🤑</h2>
+                        <h2>Terrenos Forestales Estratégicos, Un Activo Natural</h2>
                     </Col>
                 </Row>
 
@@ -106,7 +106,7 @@ const Home = () => {
                                     onChange={handleSearchChange}
                                 />
                                 <button type="submit" className="search-button">Buscar</button>
-                                <button type="button" className="search-button" onClick={() => navigate('/search-map')}>Mapa</button>
+                                <button type="button" className="search-button map-button" onClick={() => navigate('/search-map')}>Mapa</button>
         
 
                             </div>

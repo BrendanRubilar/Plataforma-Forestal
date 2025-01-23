@@ -66,7 +66,7 @@ const UserMenu = () => {
     };
 
     return (
-        <div className='main-section'>
+        <div className='main-section-menu'>
 
             <div className="user-menu-container">
                 <aside>
