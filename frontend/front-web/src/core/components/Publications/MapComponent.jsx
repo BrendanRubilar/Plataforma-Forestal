@@ -16,7 +16,7 @@ const MapComponent = ({ map_coords }) => {
             <MapContainer
                 center={[latitude, longitude]}
                 zoom={13}
-                scrollWheelZoom={false}
+                scrollWheelZoom={true}
                 className="map"
                 style={{ height: '100%', width: '100%' }}
             >
@@ -42,7 +42,7 @@ const MapComponent = ({ map_coords }) => {
                 </LayersControl>
                 <Marker position={[latitude, longitude]}>
                     <Popup>
-                        A pretty CSS3 popup. <br /> Easily customizable.
+                        Marcador.
                     </Popup>
                 </Marker>
             </MapContainer>
