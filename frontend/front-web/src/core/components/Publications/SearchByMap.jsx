@@ -1,8 +1,9 @@
 import React, { useRef, useEffect, useState } from "react";
-import { MapContainer, TileLayer, Marker, Popup, GeoJSON } from "react-leaflet";
+import { MapContainer, TileLayer, Marker, Popup, GeoJSON, Tooltip, useMapEvents } from "react-leaflet";
 import chileData from "./map.json";
 import "leaflet/dist/leaflet.css";
 import "./map.css";
+import './searchbymap.css';
 
 const regionCoordinates = {
   "Arica y Parinacota": [-18.4783, -70.3126],
@@ -27,7 +28,24 @@ function removeDiacritics(str) {
   return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 
-const SearchByMap = ({ region }) => {
+const MapEvents = ({ onBoundsChange }) => {
+  useMapEvents({
+    moveend: (e) => {
+      const map = e.target;
+      const bounds = map.getBounds();
+      onBoundsChange(bounds);
+    },
+    zoomend: (e) => {
+      const map = e.target;
+      const bounds = map.getBounds();
+      onBoundsChange(bounds);
+    },
+  });
+
+  return null;
+};
+
+const SearchByMap = ({ region, onBoundsChange }) => {
   const mapRef = useRef(null);
   const [publications, setPublications] = useState([]);
 
@@ -77,24 +95,45 @@ const SearchByMap = ({ region }) => {
       style={{ height: "600px", width: "100%" }}
       ref={mapRef}
     >
+      <MapEvents onBoundsChange={onBoundsChange} />
       <TileLayer
         attribution='&copy; OpenStreetMap contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
       <GeoJSON data={chileData} onEachFeature={onEachFeature} />
-      
-      {publications.map((publication) => {
-        const [lat, lng] = publication.map_coords.split(',').map(Number);
-                console.log(`Publication ID: ${publication.id}, Title: ${publication.title}, Coordinates: [${lat}, ${lng}]`);
 
-        return (
-          <Marker key={publication.id} position={[lat, lng]}>
-            <Popup>
-              <strong>{publication.title}</strong><br />
-              {publication.description}
-            </Popup>
-          </Marker>
-        );
+      {publications.map((publication) => {
+        try {
+          const [lat, lng] = publication.map_coords.split(',').map(Number);
+          if (!isNaN(lat) && !isNaN(lng)) {
+            console.log(`Publication ID: ${publication.id}, Title: ${publication.title}, Coordinates: [${lat}, ${lng}]`);
+            return (
+              <Marker key={publication.id} position={[lat, lng]}>
+                <Tooltip direction="top" offset={[0, -20]} opacity={1} permanent={false}>
+                  <div className="preview-card">
+                    <img
+                      src={publication.image || '/images/publicationDemo.jpg'}
+                      alt={`Publicación ${publication.id}`}
+                      className="preview-image"
+                    />
+                    <h5 className="preview-title">{publication.title}</h5>
+                    <div className="preview-text">
+                      <p><i className="bi bi-geo-alt"></i> {publication.region}</p>
+                      <p><i className="bi bi-currency-dollar icon"></i> {publication.price}</p>
+                    </div>
+                  </div>
+                </Tooltip>
+                <Popup>
+                  <strong>{publication.title}</strong><br />
+                  {publication.description}
+                </Popup>
+              </Marker>
+            );
+          }
+        } catch (error) {
+          console.error("Invalid coordinates:", publication.map_coords);
+        }
+        return null;
       })}
     </MapContainer>
   );
