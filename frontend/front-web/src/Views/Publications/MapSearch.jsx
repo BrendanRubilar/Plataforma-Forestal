@@ -10,9 +10,31 @@ const MapSearch = () => {
     const [publications, setPublications] = useState([]);
     const [filteredPublications, setFilteredPublications] = useState([]);
 
+    const handleDraggableMarkerChange = (center, radius) => {
+        // Ejemplo de cálculo de distancia Haversine
+        const toRad = (v) => (v * Math.PI) / 180;
+        const R = 6371e3; // Radio de la Tierra en metros
+
+        const filtered = publications.filter((pub) => {
+            const [lat, lng] = pub.map_coords.split(',').map(Number);
+            const dLat = toRad(lat - center[0]);
+            const dLng = toRad(lng - center[1]);
+            const a =
+                Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(toRad(center[0])) *
+                Math.cos(toRad(lat)) *
+                Math.sin(dLng / 2) *
+                Math.sin(dLng / 2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            const distance = R * c;
+            return distance <= radius;
+        });
+        setFilteredPublications(filtered);
+    };
+
     useEffect(() => {
         console.log("Fetching all publications...");
-        fetch("http://localhost:8000/publications") 
+        fetch("http://localhost:8000/publications")
             .then((response) => {
                 console.log("Response received:", response);
                 if (!response.ok) {
@@ -61,8 +83,11 @@ const MapSearch = () => {
                     </div>
 
                     <div className='map-container'>
-                        <SearchMap region={region} onBoundsChange={handleBoundsChange} />
-                    </div>
+                        <SearchMap
+                            region={region}
+                            onBoundsChange={handleBoundsChange}
+                            onDraggableMarkerChange={handleDraggableMarkerChange}
+                        />                    </div>
                 </div>
             </div>
 

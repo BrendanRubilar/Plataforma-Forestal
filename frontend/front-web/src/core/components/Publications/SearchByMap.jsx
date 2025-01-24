@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState } from "react";
-import { MapContainer, TileLayer, Marker, Popup, GeoJSON, Tooltip, useMapEvents } from "react-leaflet";
+import { MapContainer, TileLayer, Marker, Popup, GeoJSON, Tooltip, useMapEvents, Circle } from "react-leaflet";
 import chileData from "./map.json";
 import "leaflet/dist/leaflet.css";
 import "./map.css";
@@ -45,9 +45,27 @@ const MapEvents = ({ onBoundsChange }) => {
   return null;
 };
 
-const SearchByMap = ({ region, onBoundsChange }) => {
+const SearchByMap = ({ region, onBoundsChange, onDraggableMarkerChange }) => {
   const mapRef = useRef(null);
   const [publications, setPublications] = useState([]);
+  const [showSearchMarker, setShowSearchMarker] = useState(false);
+
+
+  const [markerPosition, setMarkerPosition] = useState([-35.6751, -71.5430]);
+  const [searchRadius] = useState(50000); // Radio en metros (ej. 50 km)
+
+  const toggleSearchMarker = () => {
+    setShowSearchMarker((prev) => !prev);
+  };
+
+
+  const handleDragEnd = (e) => {
+    const newPos = e.target.getLatLng();
+    setMarkerPosition([newPos.lat, newPos.lng]);
+    if (onDraggableMarkerChange) {
+      onDraggableMarkerChange([newPos.lat, newPos.lng], searchRadius);
+    }
+  };
 
   useEffect(() => {
     if (mapRef.current) {
@@ -95,6 +113,14 @@ const SearchByMap = ({ region, onBoundsChange }) => {
       style={{ height: "600px", width: "100%" }}
       ref={mapRef}
     >
+
+      {/* Botón en esquina superior derecha */}
+      <div style={{ position: "absolute", top: 10, right: 10, zIndex: 1000 }}>
+        <button onClick={toggleSearchMarker}>
+          {showSearchMarker ? "Quitar radio" : "Crear radio"}
+        </button>
+      </div>
+
       <MapEvents onBoundsChange={onBoundsChange} />
       <TileLayer
         attribution='&copy; OpenStreetMap contributors'
@@ -102,11 +128,23 @@ const SearchByMap = ({ region, onBoundsChange }) => {
       />
       <GeoJSON data={chileData} onEachFeature={onEachFeature} />
 
-      {publications.map((publication) => {
+      {/* Marcador y círculo de búsqueda (solo si está activo) */}
+      {showSearchMarker && (
+        <>
+          <Marker
+            position={markerPosition}
+            draggable={true}
+            eventHandlers={{ dragend: handleDragEnd }}
+          />
+          <Circle center={markerPosition} radius={searchRadius} />
+        </>
+      )}
+
+      {/* Marcadores de publicaciones (solo si el marcador de búsqueda está inactivo) */}
+      {!showSearchMarker && publications.map((publication) => {
         try {
           const [lat, lng] = publication.map_coords.split(',').map(Number);
           if (!isNaN(lat) && !isNaN(lng)) {
-            console.log(`Publication ID: ${publication.id}, Title: ${publication.title}, Coordinates: [${lat}, ${lng}]`);
             return (
               <Marker key={publication.id} position={[lat, lng]}>
                 <Tooltip direction="top" offset={[0, -20]} opacity={1} permanent={false}>

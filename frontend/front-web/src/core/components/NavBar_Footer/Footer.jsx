@@ -15,7 +15,7 @@ const Footer = () => {
           </Col>
           <Col md={4}>
             <h5>Dirección</h5>
-            <p>Oficina Concepción: Calle Los petruchos, Irithyll del Valle Boreal</p>
+            <p>Oficina Concepción: Edmundo Larenas 410, Concepción</p>
             <p>Oficina Santiago: High bridge, Lo Mirror</p>
 
           </Col>
