@@ -1,15 +1,105 @@
-import { useEffect,useState } from 'react';
+import { useEffect } from 'react';
 import { useMap } from 'react-leaflet';
 import 'leaflet.vectorgrid';
+import L from 'leaflet';
 
 const VectorGridLayer = ({ url }) => {
   const map = useMap();
-  const [layer, setLayer] = useState(null);
 
   useEffect(() => {
     const vectorGrid = L.vectorGrid.protobuf(url, {
       vectorTileLayerStyles: {
-        default: {
+        Maule: {
+          weight: 2,
+          color: 'blue',
+          opacity: 1,
+          fillColor: 'blue',
+          fillOpacity: 1,
+          fill: true,
+          stroke: true,
+        },
+        Metropolitana: {
+          weight: 2,
+          color: 'blue',
+          opacity: 1,
+          fillColor: 'blue',
+          fillOpacity: 1,
+          fill: true,
+          stroke: true,
+        },
+        LosRios: {
+          weight: 2,
+          color: 'blue',
+          opacity: 1,
+          fillColor: 'blue',
+          fillOpacity: 1,
+          fill: true,
+          stroke: true,
+        },
+        Araucania: {
+          weight: 2,
+          color: 'blue',
+          opacity: 1,
+          fillColor: 'blue',
+          fillOpacity: 1,
+          fill: true,
+          stroke: true,
+        },
+        Aysen: {
+          weight: 2,
+          color: 'blue',
+          opacity: 1,
+          fillColor: 'blue',
+          fillOpacity: 1,
+          fill: true,
+          stroke: true,
+        },
+        BioBio: {
+          weight: 2,
+          color: 'blue',
+          opacity: 1,
+          fillColor: 'blue',
+          fillOpacity: 1,
+          fill: true,
+          stroke: true,
+        },
+        Coquimbo: {
+          weight: 2,
+          color: 'blue',
+          opacity: 1,
+          fillColor: 'blue',
+          fillOpacity: 1,
+          fill: true,
+          stroke: true,
+        },
+        LosLagos: {
+          weight: 2,
+          color: 'blue',
+          opacity: 1,
+          fillColor: 'blue',
+          fillOpacity: 1,
+          fill: true,
+          stroke: true,
+        },
+        Ñuble: {
+          weight: 2,
+          color: 'blue',
+          opacity: 1,
+          fillColor: 'blue',
+          fillOpacity: 1,
+          fill: true,
+          stroke: true,
+        },
+        Ohiggins: {
+          weight: 2,
+          color: 'blue',
+          opacity: 1,
+          fillColor: 'blue',
+          fillOpacity: 1,
+          fill: true,
+          stroke: true,
+        },
+        Valparaiso: {
           weight: 2,
           color: 'blue',
           opacity: 1,
@@ -19,14 +109,13 @@ const VectorGridLayer = ({ url }) => {
           stroke: true,
         },
       },
+
       interactive: true,
     });
 
-    vectorGrid.on('load', () => {
-      onLoad();
-    });
-
     vectorGrid.on('click', (e) => {
+      console.log(e.layer);
+
       alert(`Propiedades: ${JSON.stringify(e.layer.properties)}`);
     });
 
