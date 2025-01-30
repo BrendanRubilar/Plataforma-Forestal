@@ -1,0 +1,42 @@
+{
+  "options": {
+    "paths": {
+      "root": "/data"
+    }
+  },
+  "data": {
+    "Araucania": {
+      "mbtiles": "Araucania.mbtiles"
+    },
+    "Aysen": {
+      "mbtiles": "Aysen.mbtiles"
+    },
+    "BioBio": {
+      "mbtiles": "BioBio.mbtiles"
+    },
+    "Coquimbo": {
+      "mbtiles": "Coquimbo.mbtiles"
+    },
+    "LosLagos": {
+      "mbtiles": "LosLagos.mbtiles"
+    },
+    "LosRios": {
+      "mbtiles": "LosRios.mbtiles"
+    },
+    "Maule": {
+      "mbtiles": "Maule.mbtiles"
+    },
+    "Metropolitana": {
+      "mbtiles": "Metropolitana.mbtiles"
+    },
+    "Ñuble": {
+      "mbtiles": "Ñuble.mbtiles"
+    },
+    "Ohiggins": {
+      "mbtiles": "Ohiggins.mbtiles"
+    },
+    "Valparaiso": {
+      "mbtiles": "Valparaiso.mbtiles"
+    }
+  }
+}

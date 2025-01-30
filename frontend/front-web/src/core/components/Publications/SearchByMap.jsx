@@ -1,8 +1,6 @@
-import React, { useRef, useEffect, useState } from "react";
-import { MapContainer, TileLayer, Marker, Popup, GeoJSON, Tooltip, useMapEvents, Circle } from "react-leaflet";
-import chileData from "./map.json";
-import "leaflet/dist/leaflet.css";
-import "./map.css";
+import { useRef, useState,useEffect } from 'react';
+import { MapContainer, TileLayer } from 'react-leaflet';
+import VectorGridLayer from './VectorGridLayer';
 import './searchbymap.css';
 
 const regionCoordinates = {
@@ -24,48 +22,26 @@ const regionCoordinates = {
   "Magallanes": [-53.1638, -70.9171],
 };
 
+const regions = [
+  { name: 'Araucania', url: 'http://localhost:8080/data/Araucania/{z}/{x}/{y}.pbf' },
+  { name: 'Aysen', url: 'http://localhost:8080/data/Aysen/{z}/{x}/{y}.pbf' },
+  { name: 'BioBio', url: 'http://localhost:8080/data/BioBio/{z}/{x}/{y}.pbf' },
+  { name: 'Coquimbo', url: 'http://localhost:8080/data/Coquimbo/{z}/{x}/{y}.pbf' },
+  { name: 'LosLagos', url: 'http://localhost:8080/data/LosLagos/{z}/{x}/{y}.pbf' },
+  { name: 'LosRios', url: 'http://localhost:8080/data/LosRios/{z}/{x}/{y}.pbf' },
+  { name: 'Maule', url: 'http://localhost:8080/data/Maule/{z}/{x}/{y}.pbf' },
+  { name: 'Metropolitana', url: 'http://localhost:8080/data/Metropolitana/{z}/{x}/{y}.pbf' },
+  { name: 'Ñuble', url: 'http://localhost:8080/data/Ñuble/{z}/{x}/{y}.pbf' },
+  { name: 'Ohiggins', url: 'http://localhost:8080/data/Ohiggins/{z}/{x}/{y}.pbf' },
+  { name: 'Valparaiso', url: 'http://localhost:8080/data/Valparaiso/{z}/{x}/{y}.pbf' },
+];
+
 function removeDiacritics(str) {
   return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 
-const MapEvents = ({ onBoundsChange }) => {
-  useMapEvents({
-    moveend: (e) => {
-      const map = e.target;
-      const bounds = map.getBounds();
-      onBoundsChange(bounds);
-    },
-    zoomend: (e) => {
-      const map = e.target;
-      const bounds = map.getBounds();
-      onBoundsChange(bounds);
-    },
-  });
-
-  return null;
-};
-
-const SearchByMap = ({ region, onBoundsChange, onDraggableMarkerChange }) => {
+const SearchByMap = ({region}) => {
   const mapRef = useRef(null);
-  const [publications, setPublications] = useState([]);
-  const [showSearchMarker, setShowSearchMarker] = useState(false);
-
-
-  const [markerPosition, setMarkerPosition] = useState([-35.6751, -71.5430]);
-  const [searchRadius] = useState(50000); // Radio en metros (ej. 50 km)
-
-  const toggleSearchMarker = () => {
-    setShowSearchMarker((prev) => !prev);
-  };
-
-
-  const handleDragEnd = (e) => {
-    const newPos = e.target.getLatLng();
-    setMarkerPosition([newPos.lat, newPos.lng]);
-    if (onDraggableMarkerChange) {
-      onDraggableMarkerChange([newPos.lat, newPos.lng], searchRadius);
-    }
-  };
 
   useEffect(() => {
     if (mapRef.current) {
@@ -79,101 +55,40 @@ const SearchByMap = ({ region, onBoundsChange, onDraggableMarkerChange }) => {
     }
   }, [region]);
 
-  useEffect(() => {
-    console.log("Fetching publications...");
-    fetch("http://localhost:8000/publications") // Asegúrate de que esta URL es correcta
-      .then((response) => {
-        console.log("Response received:", response);
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        return response.json();
-      })
-      .then((data) => {
-        console.log("Fetched publications:", data);
-        setPublications(data);
-      })
-      .catch((error) => console.error("Error fetching publications:", error));
-  }, []);
+  const [selectedRegions, setSelectedRegions] = useState([]);
 
-  const onEachFeature = (feature, layer) => {
-    layer.setStyle({
-      color: "black",
-      weight: 0.5,
-      fillColor: "rgba(175, 225, 38, 0.46)",
-      fillOpacity: 0.5,
-    });
+  const handleRegionToggle = (region) => {
+    setSelectedRegions((prevSelected) =>
+      prevSelected.includes(region)
+        ? prevSelected.filter((r) => r !== region)
+        : [...prevSelected, region]
+    );
   };
 
   return (
-    <MapContainer
-      center={[-35.6751, -71.5430]}
-      zoom={5}
-      scrollWheelZoom={true}
-      style={{ height: "600px", width: "100%" }}
-      ref={mapRef}
-    >
-
-      {/* Botón en esquina superior derecha */}
-      <div style={{ position: "absolute", top: 10, right: 10, zIndex: 1000 }}>
-        <button onClick={toggleSearchMarker}>
-          {showSearchMarker ? "Quitar radio" : "Crear radio"}
-        </button>
+    <div className="map-container-2">
+      <div className="region-checkbox-container">
+        {regions.map((region) => (
+          <label key={region.name} className="region-checkbox-label">
+            <input
+              type="checkbox"
+              checked={selectedRegions.includes(region.url)}
+              onChange={() => handleRegionToggle(region.url)}
+            />
+            <span>{region.name}</span>
+          </label>
+        ))}
       </div>
 
-      <MapEvents onBoundsChange={onBoundsChange} />
-      <TileLayer
-        attribution='&copy; OpenStreetMap contributors'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
-      <GeoJSON data={chileData} onEachFeature={onEachFeature} />
+        <MapContainer center={[-35.6751, -71.5430]} ref={mapRef} zoom={14} minZoom={3} maxZoom={14} style={{ height: "500px", width: "70%" }}>        <TileLayer
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        />
+          {selectedRegions.map((url) => (
+            <VectorGridLayer key={url} url={url} />
+          ))}
+        </MapContainer>
 
-      {/* Marcador y círculo de búsqueda (solo si está activo) */}
-      {showSearchMarker && (
-        <>
-          <Marker
-            position={markerPosition}
-            draggable={true}
-            eventHandlers={{ dragend: handleDragEnd }}
-          />
-          <Circle center={markerPosition} radius={searchRadius} />
-        </>
-      )}
-
-      {/* Marcadores de publicaciones (solo si el marcador de búsqueda está inactivo) */}
-      {!showSearchMarker && publications.map((publication) => {
-        try {
-          const [lat, lng] = publication.map_coords.split(',').map(Number);
-          if (!isNaN(lat) && !isNaN(lng)) {
-            return (
-              <Marker key={publication.id} position={[lat, lng]}>
-                <Tooltip direction="top" offset={[0, -20]} opacity={1} permanent={false}>
-                  <div className="preview-card">
-                    <img
-                      src={publication.image || '/images/publicationDemo.jpg'}
-                      alt={`Publicación ${publication.id}`}
-                      className="preview-image"
-                    />
-                    <h5 className="preview-title">{publication.title}</h5>
-                    <div className="preview-text">
-                      <p><i className="bi bi-geo-alt"></i> {publication.region}</p>
-                      <p><i className="bi bi-currency-dollar icon"></i> {publication.price}</p>
-                    </div>
-                  </div>
-                </Tooltip>
-                <Popup>
-                  <strong>{publication.title}</strong><br />
-                  {publication.description}
-                </Popup>
-              </Marker>
-            );
-          }
-        } catch (error) {
-          console.error("Invalid coordinates:", publication.map_coords);
-        }
-        return null;
-      })}
-    </MapContainer>
+    </div>
   );
 };
 

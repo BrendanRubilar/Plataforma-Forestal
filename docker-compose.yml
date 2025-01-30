@@ -38,6 +38,13 @@ services:
     command: >
       sh -c "npm install --legacy-peer-deps && npm run dev"
 
+  tileserver:
+    image: maptiler/tileserver-gl
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/data
+
 volumes:
   postgres_data: {}
   node_modules: {}

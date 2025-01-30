@@ -78,9 +78,6 @@ const MapSearch = () => {
                 </div>
 
                 <div className='map_list-container'>
-                    <div className='publications-list-container'>
-                        <PublicationsList publications={filteredPublications} handleImageClick={handleImageClick} />
-                    </div>
 
                     <div className='map-container'>
                         <SearchMap
