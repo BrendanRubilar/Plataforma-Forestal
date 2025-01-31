@@ -111,11 +111,12 @@ const VectorGridLayer = ({ url }) => {
       },
 
       interactive: true,
+      
+
     });
 
     vectorGrid.on('click', (e) => {
       console.log(e.layer);
-
       alert(`Propiedades: ${JSON.stringify(e.layer.properties)}`);
     });
 

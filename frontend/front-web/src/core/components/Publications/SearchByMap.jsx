@@ -1,4 +1,4 @@
-import { useRef, useState,useEffect } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { MapContainer, TileLayer } from 'react-leaflet';
 import VectorGridLayer from './VectorGridLayer';
 import './searchbymap.css';
@@ -40,8 +40,9 @@ function removeDiacritics(str) {
   return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 
-const SearchByMap = ({region}) => {
+const SearchByMap = ({ region }) => {
   const mapRef = useRef(null);
+  const [selectedRegions, setSelectedRegions] = useState([]);
 
   useEffect(() => {
     if (mapRef.current) {
@@ -55,8 +56,6 @@ const SearchByMap = ({region}) => {
     }
   }, [region]);
 
-  const [selectedRegions, setSelectedRegions] = useState([]);
-
   const handleRegionToggle = (region) => {
     setSelectedRegions((prevSelected) =>
       prevSelected.includes(region)
@@ -65,9 +64,28 @@ const SearchByMap = ({region}) => {
     );
   };
 
+  const handleSelectAll = () => {
+    if (selectedRegions.length === regions.length) {
+      setSelectedRegions([]);
+    } else {
+      setSelectedRegions(regions.map(region => region.url));
+    }
+  };
+
   return (
     <div className="map-container-2">
+      <MapContainer center={[-35.6751, -71.5430]} ref={mapRef} zoom={14} minZoom={3} maxZoom={14} style={{ height: "100vh", width: "100%" }}>
+        <TileLayer
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        />
+        {selectedRegions.map((url) => (
+          <VectorGridLayer key={url} url={url} />
+        ))}
+      </MapContainer>
       <div className="region-checkbox-container">
+        <button className="" onClick={handleSelectAll}>
+          {selectedRegions.length === regions.length ? 'Desactivar todas las regiones' : 'Activar todas las regiones'}
+        </button>
         {regions.map((region) => (
           <label key={region.name} className="region-checkbox-label">
             <input
@@ -79,15 +97,6 @@ const SearchByMap = ({region}) => {
           </label>
         ))}
       </div>
-
-        <MapContainer center={[-35.6751, -71.5430]} ref={mapRef} zoom={14} minZoom={3} maxZoom={14} style={{ height: "500px", width: "70%" }}>        <TileLayer
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        />
-          {selectedRegions.map((url) => (
-            <VectorGridLayer key={url} url={url} />
-          ))}
-        </MapContainer>
-
     </div>
   );
 };
