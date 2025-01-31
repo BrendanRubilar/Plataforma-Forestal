@@ -15,30 +15,38 @@ import UserMenu from './Views/UserMenu/UserMenu.jsx';
 import PasswordRecoveryPage from './Views/UserMenu/PasswordRecovery.jsx';
 import MapSearch from './Views/Publications/MapSearch.jsx';
 
+import { useLocation } from 'react-router-dom';
+
+function AppContent() {
+  const location = useLocation();
+  const noNavbarRoutes = ['/search-map'];
+
+return (
+  <>
+    {!noNavbarRoutes.includes(location.pathname) && <AppNavbar />}
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/test" element={<Test />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/backend" element={<TestBackend />} />
+      <Route path="/MakePublication" element={<PublicationPanel />} />
+      <Route path="/publications" element={<PublicationsList />} />
+      <Route path="/publication/:id" element={<Publication />} />
+      <Route path="/about-us/" element={<AboutUs />} />
+      <Route path="/terms/" element={<Terms />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/user-menu" element={<UserMenu />} />
+      <Route path="/password-recovery" element={<PasswordRecoveryPage />} />
+      <Route path="/search-map" element={<MapSearch />} />
+    </Routes>
+  </>
+);
+}
+
 export default function App() {
-  return (
-    <Router>
-      <>
-      <AppNavbar />
-
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/test" element={<Test />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/backend" element={<TestBackend />} />
-          <Route path="/MakePublication" element={<PublicationPanel />} />
-          <Route path="/publications" element={<PublicationsList />} />
-          <Route path="/publication/:id" element={<Publication />} />
-          <Route path="/about-us/" element={<AboutUs />} />
-          <Route path="/terms/" element={<Terms />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/user-menu" element={<UserMenu />} />
-          <Route path="/password-recovery" element={<PasswordRecoveryPage />} />
-          <Route path="/search-map" element={<MapSearch />} />
-
-
-        </Routes>
-      </>
-    </Router>
-  );
+return (
+  <Router>
+    <AppContent />
+  </Router>
+);
 }

@@ -3,7 +3,7 @@ import { useMap } from 'react-leaflet';
 import 'leaflet.vectorgrid';
 import L from 'leaflet';
 
-const VectorGridLayer = ({ url }) => {
+const VectorGridLayer = ({ url, onPolygonClick }) => {
   const map = useMap();
 
   useEffect(() => {
@@ -117,7 +117,8 @@ const VectorGridLayer = ({ url }) => {
 
     vectorGrid.on('click', (e) => {
       console.log(e.layer);
-      alert(`Propiedades: ${JSON.stringify(e.layer.properties)}`);
+      onPolygonClick(e.layer.properties, e.latlng);
+
     });
 
     vectorGrid.on('mouseover', (e) => {
@@ -133,7 +134,7 @@ const VectorGridLayer = ({ url }) => {
     return () => {
       map.removeLayer(vectorGrid);
     };
-  }, [map, url]);
+  }, [map, url,onPolygonClick]);
 
   return null;
 };

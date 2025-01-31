@@ -3,7 +3,7 @@ import Navbar from 'react-bootstrap/Navbar';
 import Nav from 'react-bootstrap/Nav';
 import './navbar.css';
 import { Dropdown } from 'react-bootstrap';
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import logo from './logo.png';
 export default function AppNavbar() {
 
