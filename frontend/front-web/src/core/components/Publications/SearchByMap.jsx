@@ -1,11 +1,10 @@
 import { useRef, useState, useEffect } from 'react';
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+import { MapContainer, TileLayer, useMapEvents } from 'react-leaflet';
 import VectorGridLayer from './VectorGridLayer';
 import './searchbymap.css';
-import MarkerClusterGroup from 'react-leaflet-markercluster';
 import Papa from 'papaparse';
-
 import { useMap } from 'react-leaflet';
+import MemoizedMarkerClusterGroup from './MemoizedMarkerClusterGroup';
 
 const regionCoordinates = {
   "Arica y Parinacota": [-18.4783, -70.3126],
@@ -27,17 +26,17 @@ const regionCoordinates = {
 };
 
 const regions = [
-  { name: 'Araucania', url: 'http://localhost:8080/data/Araucania/{z}/{x}/{y}.pbf' },
-  { name: 'Aysen', url: 'http://localhost:8080/data/Aysen/{z}/{x}/{y}.pbf' },
-  { name: 'BioBio2', url: 'http://localhost:8080/data/BioBio2/{z}/{x}/{y}.pbf' },
-  { name: 'Coquimbo', url: 'http://localhost:8080/data/Coquimbo/{z}/{x}/{y}.pbf' },
-  { name: 'LosLagos', url: 'http://localhost:8080/data/LosLagos/{z}/{x}/{y}.pbf' },
-  { name: 'LosRios', url: 'http://localhost:8080/data/LosRios/{z}/{x}/{y}.pbf' },
-  { name: 'Maule', url: 'http://localhost:8080/data/Maule/{z}/{x}/{y}.pbf' },
-  { name: 'Metropolitana', url: 'http://localhost:8080/data/Metropolitana/{z}/{x}/{y}.pbf' },
-  { name: 'Ñuble', url: 'http://localhost:8080/data/Ñuble/{z}/{x}/{y}.pbf' },
-  { name: 'Ohiggins', url: 'http://localhost:8080/data/Ohiggins/{z}/{x}/{y}.pbf' },
-  { name: 'Valparaiso', url: 'http://localhost:8080/data/Valparaiso/{z}/{x}/{y}.pbf' },
+  { name: 'Araucania', url: 'http://localhost:8080/data/Araucania/{z}/{x}/{y}.pbf', csv: '/AraucaniaMarcadores.csv' },
+  { name: 'Aysen', url: 'http://localhost:8080/data/Aysen/{z}/{x}/{y}.pbf', csv: '/AysenMarcadores.csv' },
+  { name: 'BioBio2', url: 'http://localhost:8080/data/BioBio2/{z}/{x}/{y}.pbf', csv: '/BioBioMarcadores.csv' },
+  { name: 'Coquimbo', url: 'http://localhost:8080/data/Coquimbo/{z}/{x}/{y}.pbf', csv: '/CoquimboMarcadores.csv' },
+  { name: 'LosLagos', url: 'http://localhost:8080/data/LosLagos/{z}/{x}/{y}.pbf', csv: '/LosLagosMarcadores.csv' },
+  { name: 'LosRios', url: 'http://localhost:8080/data/LosRios/{z}/{x}/{y}.pbf', csv: '/LosRiosMarcadores.csv' },
+  { name: 'Maule', url: 'http://localhost:8080/data/Maule/{z}/{x}/{y}.pbf', csv: '/MauleMarcadores.csv' },
+  { name: 'Metropolitana', url: 'http://localhost:8080/data/Metropolitana/{z}/{x}/{y}.pbf', csv: '/MetropolitanaMarcadores.csv' },
+  { name: 'Ñuble', url: 'http://localhost:8080/data/Ñuble/{z}/{x}/{y}.pbf', csv: '/ÑubleMarcadores.csv' },
+  { name: 'Ohiggins', url: 'http://localhost:8080/data/Ohiggins/{z}/{x}/{y}.pbf', csv: '/OhigginsMarcadores.csv' },
+  { name: 'Valparaiso', url: 'http://localhost:8080/data/Valparaiso/{z}/{x}/{y}.pbf', csv: '/ValparaisoMarcadores.csv' },
 ];
 
 function removeDiacritics(str) {
@@ -66,7 +65,8 @@ const SearchByMap = ({ region, setRegion }) => {
   const [selectedRegions, setSelectedRegions] = useState([]);
   const [selectedPolygon, setSelectedPolygon] = useState(null);
   const [polygonPosition, setPolygonPosition] = useState(null);
-  const [markers, setMarkers] = useState([]);
+  const [markers, setMarkers] = useState({});
+  const [zoomLevel, setZoomLevel] = useState(14);
 
   useEffect(() => {
     if (mapRef.current) {
@@ -80,13 +80,12 @@ const SearchByMap = ({ region, setRegion }) => {
     }
   }, [region]);
 
-
-  useEffect(() => {
-    Papa.parse('/BioBioMarcadores.csv', {
+  const loadMarkers = (region) => {
+    Papa.parse(region.csv, {
       download: true,
       header: true,
       complete: (results) => {
-        const markers = results.data.map((row) => {
+        const regionMarkers = results.data.map((row) => {
           const lat = parseFloat(row.yCoords);
           const lng = parseFloat(row.xCoords);
           if (!isNaN(lat) && !isNaN(lng)) {
@@ -98,20 +97,26 @@ const SearchByMap = ({ region, setRegion }) => {
           }
           return null;
         }).filter(marker => marker !== null);
-        setMarkers(markers);
+        setMarkers((prevMarkers) => ({
+          ...prevMarkers,
+          [region.name]: regionMarkers,
+        }));
       },
       error: (error) => {
         console.error('Error loading CSV:', error);
       }
     });
-  }, []);
+  };
 
   const handleRegionToggle = (region) => {
     setSelectedRegions((prevSelected) =>
-      prevSelected.includes(region)
-        ? prevSelected.filter((r) => r !== region)
-        : [...prevSelected, region]
+      prevSelected.includes(region.url)
+        ? prevSelected.filter((r) => r !== region.url)
+        : [...prevSelected, region.url]
     );
+    if (!markers[region.name]) {
+      loadMarkers(region);
+    }
   };
 
   const handleSelectAll = () => {
@@ -119,6 +124,11 @@ const SearchByMap = ({ region, setRegion }) => {
       setSelectedRegions([]);
     } else {
       setSelectedRegions(regions.map(region => region.url));
+      regions.forEach(region => {
+        if (!markers[region.name]) {
+          loadMarkers(region);
+        }
+      });
     }
   };
 
@@ -134,6 +144,14 @@ const SearchByMap = ({ region, setRegion }) => {
     setPolygonPosition(null);
   };
 
+  const ZoomHandler = () => {
+    useMapEvents({
+      zoomend: (e) => {
+        setZoomLevel(e.target.getZoom());
+      },
+    });
+    return null;
+  };
 
   return (
     <div className="map-container-2">
@@ -152,22 +170,20 @@ const SearchByMap = ({ region, setRegion }) => {
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         <CustomZoomControl />
-        {selectedRegions.map((url) => (
+
+        <ZoomHandler />
+        {zoomLevel === 14 && selectedRegions.map((url) => (
           <VectorGridLayer key={url} url={url} onPolygonClick={handlePolygonClick} />
         ))}
 
-        <MarkerClusterGroup>
-          {markers.map((marker, index) => (
-            <Marker key={index} position={[marker.lat, marker.lng]}>
-              <Popup>{marker.info}</Popup>
-            </Marker>
-          ))}
-        </MarkerClusterGroup>
-
+        {regions.map((region) => (
+          selectedRegions.includes(region.url) && markers[region.name] && zoomLevel !== 14 && (
+            <MemoizedMarkerClusterGroup key={region.name} markers={markers[region.name]} />
+          )
+        ))}
       </MapContainer>
 
       <div className="sidebar">
-
         <div className='title-bar'>
           <img src="/logo.png" alt="Logo" className="logo" />
           <h1>Forest Trading</h1>
@@ -182,7 +198,7 @@ const SearchByMap = ({ region, setRegion }) => {
               <input
                 type="checkbox"
                 checked={selectedRegions.includes(region.url)}
-                onChange={() => handleRegionToggle(region.url)}
+                onChange={() => handleRegionToggle(region)}
               />
               <span>{region.name}</span>
             </label>
@@ -201,7 +217,6 @@ const SearchByMap = ({ region, setRegion }) => {
           <p><strong>Año de plantación:</strong> {selectedPolygon.Anio_plant}</p>
           <p><strong>Superficie:</strong> {selectedPolygon.Superficie}</p>
           <p><strong>Comuna:</strong> {selectedPolygon.Comuna}</p>
-
         </div>
       )}
     </div>
