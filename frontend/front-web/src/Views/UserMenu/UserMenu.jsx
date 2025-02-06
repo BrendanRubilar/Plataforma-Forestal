@@ -6,7 +6,7 @@ import Accesibility from '../../core/components/UserMenu/Accesibility.jsx';
 import Notifications from '../../core/components/UserMenu/Notifications.jsx';
 import Security from '../../core/components/UserMenu/Security.jsx';
 import Sessions from '../../core/components/UserMenu/Sessions.jsx'; 
-import BillPayment from '../../core/components/UserMenu/billPayment.jsx';
+import BillPayment from '../../core/components/UserMenu/BillPayment.jsx';
 import PublicationsManager from '../../core/components/UserMenu/PublicationsManager.jsx';
 import { useNavigate } from 'react-router-dom';
 import "bootstrap-icons/font/bootstrap-icons.css";

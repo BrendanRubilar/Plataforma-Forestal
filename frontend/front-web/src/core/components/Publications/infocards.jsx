@@ -1,6 +1,6 @@
 import React from "react";
 import "bootstrap-icons/font/bootstrap-icons.css";
-import "./infoCards.css";
+import "./infocards.css";
 import PropTypes from "prop-types";
 
 const InfoCards = ({ price, square_meters, location }) => {

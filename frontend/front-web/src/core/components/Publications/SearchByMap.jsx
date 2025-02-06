@@ -1,10 +1,11 @@
 import { useRef, useState, useEffect } from 'react';
-import { MapContainer, TileLayer } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import VectorGridLayer from './VectorGridLayer';
 import './searchbymap.css';
+import MarkerClusterGroup from 'react-leaflet-markercluster';
+import Papa from 'papaparse';
 
 import { useMap } from 'react-leaflet';
-
 
 const regionCoordinates = {
   "Arica y Parinacota": [-18.4783, -70.3126],
@@ -28,7 +29,7 @@ const regionCoordinates = {
 const regions = [
   { name: 'Araucania', url: 'http://localhost:8080/data/Araucania/{z}/{x}/{y}.pbf' },
   { name: 'Aysen', url: 'http://localhost:8080/data/Aysen/{z}/{x}/{y}.pbf' },
-  { name: 'BioBio', url: 'http://localhost:8080/data/BioBio/{z}/{x}/{y}.pbf' },
+  { name: 'BioBio2', url: 'http://localhost:8080/data/BioBio2/{z}/{x}/{y}.pbf' },
   { name: 'Coquimbo', url: 'http://localhost:8080/data/Coquimbo/{z}/{x}/{y}.pbf' },
   { name: 'LosLagos', url: 'http://localhost:8080/data/LosLagos/{z}/{x}/{y}.pbf' },
   { name: 'LosRios', url: 'http://localhost:8080/data/LosRios/{z}/{x}/{y}.pbf' },
@@ -65,6 +66,7 @@ const SearchByMap = ({ region, setRegion }) => {
   const [selectedRegions, setSelectedRegions] = useState([]);
   const [selectedPolygon, setSelectedPolygon] = useState(null);
   const [polygonPosition, setPolygonPosition] = useState(null);
+  const [markers, setMarkers] = useState([]);
 
   useEffect(() => {
     if (mapRef.current) {
@@ -77,6 +79,32 @@ const SearchByMap = ({ region, setRegion }) => {
       }
     }
   }, [region]);
+
+
+  useEffect(() => {
+    Papa.parse('/BioBioMarcadores.csv', {
+      download: true,
+      header: true,
+      complete: (results) => {
+        const markers = results.data.map((row) => {
+          const lat = parseFloat(row.yCoords);
+          const lng = parseFloat(row.xCoords);
+          if (!isNaN(lat) && !isNaN(lng)) {
+            return {
+              lat,
+              lng,
+              info: row.Especie1,
+            };
+          }
+          return null;
+        }).filter(marker => marker !== null);
+        setMarkers(markers);
+      },
+      error: (error) => {
+        console.error('Error loading CSV:', error);
+      }
+    });
+  }, []);
 
   const handleRegionToggle = (region) => {
     setSelectedRegions((prevSelected) =>
@@ -127,6 +155,15 @@ const SearchByMap = ({ region, setRegion }) => {
         {selectedRegions.map((url) => (
           <VectorGridLayer key={url} url={url} onPolygonClick={handlePolygonClick} />
         ))}
+
+        <MarkerClusterGroup>
+          {markers.map((marker, index) => (
+            <Marker key={index} position={[marker.lat, marker.lng]}>
+              <Popup>{marker.info}</Popup>
+            </Marker>
+          ))}
+        </MarkerClusterGroup>
+
       </MapContainer>
 
       <div className="sidebar">

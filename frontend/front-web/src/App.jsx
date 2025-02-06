@@ -14,6 +14,7 @@ import Register from './Views/UserMenu/Register.jsx';
 import UserMenu from './Views/UserMenu/UserMenu.jsx';
 import PasswordRecoveryPage from './Views/UserMenu/PasswordRecovery.jsx';
 import MapSearch from './Views/Publications/MapSearch.jsx';
+import SentinelMap from './Views/Sentinel2/SentinelMap.jsx';
 
 import { useLocation } from 'react-router-dom';
 
@@ -38,6 +39,8 @@ return (
       <Route path="/user-menu" element={<UserMenu />} />
       <Route path="/password-recovery" element={<PasswordRecoveryPage />} />
       <Route path="/search-map" element={<MapSearch />} />
+      <Route path="/sentinel2" element={<SentinelMap />} />
+
     </Routes>
   </>
 );
