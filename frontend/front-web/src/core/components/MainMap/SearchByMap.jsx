@@ -1,10 +1,12 @@
 import { useRef, useState, useEffect } from 'react';
-import { MapContainer, TileLayer, useMapEvents } from 'react-leaflet';
+import { MapContainer, TileLayer, FeatureGroup, useMapEvents } from 'react-leaflet';
+import { EditControl } from 'react-leaflet-draw';
 import VectorGridLayer from './VectorGridLayer';
 import './searchbymap.css';
 import Papa from 'papaparse';
 import { useMap } from 'react-leaflet';
 import MemoizedMarkerClusterGroup from './MemoizedMarkerClusterGroup';
+import 'leaflet-draw/dist/leaflet.draw.css';
 
 const regionCoordinates = {
   "Arica y Parinacota": [-18.4783, -70.3126],
@@ -62,11 +64,13 @@ function CustomZoomControl() {
 
 const SearchByMap = ({ region, setRegion }) => {
   const mapRef = useRef(null);
+  const featureGroupRef = useRef(null);
   const [selectedRegions, setSelectedRegions] = useState([]);
   const [selectedPolygon, setSelectedPolygon] = useState(null);
   const [polygonPosition, setPolygonPosition] = useState(null);
   const [markers, setMarkers] = useState({});
   const [zoomLevel, setZoomLevel] = useState(14);
+  const [drawnPolygon, setDrawnPolygon] = useState(null);
 
   useEffect(() => {
     if (mapRef.current) {
@@ -153,6 +157,35 @@ const SearchByMap = ({ region, setRegion }) => {
     return null;
   };
 
+  const handleCreated = (e) => {
+    const layer = e.layer;
+    const geoJson = layer.toGeoJSON();
+    setDrawnPolygon(geoJson);
+  };
+
+  const handleConfirm = () => {
+    if (drawnPolygon) {
+      fetch('/api/solicitudes', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          userId: 'user-id', // Reemplaza con el ID del usuario
+          geoJson: drawnPolygon,
+        }),
+      })
+      .then(response => response.json())
+      .then(data => {
+        console.log('Solicitud enviada:', data);
+        setDrawnPolygon(null); // Limpiar el polígono después de enviarlo
+      })
+      .catch(error => {
+        console.error('Error al enviar la solicitud:', error);
+      });
+    }
+  };
+
   return (
     <div className="map-container-2">
       <div className='bar-container'>
@@ -181,7 +214,31 @@ const SearchByMap = ({ region, setRegion }) => {
             <MemoizedMarkerClusterGroup key={region.name} markers={markers[region.name]} />
           )
         ))}
+
+        <FeatureGroup ref={featureGroupRef}>
+          <EditControl
+            position="topright"
+            onCreated={handleCreated}
+            draw={{
+              rectangle: false,
+              circle: false,
+              circlemarker: false,
+              marker: false,
+              polyline: false,
+              polygon: true,
+            }}
+            edit={{
+              featureGroup: featureGroupRef.current,
+            }}
+          />
+        </FeatureGroup>
       </MapContainer>
+
+      {drawnPolygon && (
+        <div className="confirmation-container">
+          <button onClick={handleConfirm}>Enviar Polígono</button>
+        </div>
+      )}
 
       <div className="sidebar">
         <div className='title-bar'>

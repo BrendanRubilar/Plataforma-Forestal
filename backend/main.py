@@ -9,7 +9,7 @@ from jose import JWTError, jwt
 from passlib.context import CryptContext
 
 import models
-from models import Publication, User
+from models import User
 from database import engine, SessionLocal
 
 # Configuración de la aplicación
@@ -53,15 +53,11 @@ class UserUpdate(BaseModel):
     company_name: Optional[str] = None
     company_description: Optional[str] = None
     company_url: Optional[str] = None
-    company_ig: Optional[str] = None
-    company_fc: Optional[str] = None
-    company_tk: Optional[str] = None
 
 class UserResponse(BaseModel):
     id: int
     username: str
     email: str
-    publications: List["PublicationResponse"] = []
 
     class Config:
         orm_mode = True
@@ -72,29 +68,6 @@ class Token(BaseModel):
 
 class TokenData(BaseModel):
     username: Optional[str] = None
-
-class PublicationCreate(BaseModel):
-    title: str
-    region: str
-    street: str
-    number: str
-    description: str
-    price: float
-    square_meters: float
-    location: str
-    map_coords: str
-    
-
-class PublicationResponse(PublicationCreate):
-    id: int
-    user_id: int
-    created_at: datetime
-    map_coords: str
-
-    class Config:
-        orm_mode = True
-
-UserResponse.update_forward_refs()
 
 # Funciones de utilidad
 def get_password_hash(password: str) -> str:
@@ -157,9 +130,6 @@ async def create_user(user: UserCreate, db: Session = Depends(get_db)):
         company_name=user.company_name,
         company_description=user.company_description,
         company_url=user.company_url,
-        company_ig=user.company_ig,
-        company_fc=user.company_fc,
-        company_tk=user.company_tk
     )
     db.add(db_user)
     db.commit()
@@ -181,48 +151,10 @@ async def login_for_access_token(form_data: UserBase, db: Session = Depends(get_
     )
     return {"access_token": access_token, "token_type": "bearer"}
 
-@app.post("/publications/", response_model=PublicationResponse)
-async def create_publication(publication: PublicationCreate, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
-    new_publication = models.Publication(
-        title=publication.title,
-        region=publication.region,
-        street=publication.street,
-        number=publication.number,
-        description=publication.description,
-        price=publication.price,
-        square_meters=publication.square_meters,
-        location=publication.location,
-        map_coords=publication.map_coords,
-        user_id=current_user.id
-    )
-    db.add(new_publication)
-    db.commit()
-    db.refresh(new_publication)
-    return new_publication
-
-@app.get("/publications/{publication_id}", response_model=PublicationResponse)
-def get_publication(publication_id: int, db: Session = Depends(get_db)):
-    publication = db.query(models.Publication).filter(models.Publication.id == publication_id).first()
-    if not publication:
-        raise HTTPException(status_code=404, detail="Publication not found")
-    return publication
-
-@app.get("/publications", response_model=List[PublicationResponse])
-def get_publications(skip: int = 0, limit: int = 10, search: Optional[str] = None, db: Session = Depends(get_db)):
-    query = db.query(models.Publication)
-    if search:
-        query = query.filter(models.Publication.region.ilike(f"%{search}%"))
-    publications = query.offset(skip).limit(limit).all()
-    return publications
 
 @app.get("/users/me", response_model=UserResponse)
 async def read_users_me(current_user: User = Depends(get_current_user)):
     return current_user
-
-@app.get("/users/me/publications", response_model=List[PublicationResponse])
-async def get_my_publications(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    publications = db.query(models.Publication).filter(models.Publication.user_id == current_user.id).all()
-    return publications
 
 @app.put("/users/me", response_model=UserResponse)
 async def update_user_me(user_update: UserUpdate, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
@@ -230,20 +162,7 @@ async def update_user_me(user_update: UserUpdate, db: Session = Depends(get_db),
     current_user.company_name = user_update.company_name
     current_user.company_description = user_update.company_description
     current_user.company_url = user_update.company_url
-    current_user.company_ig = user_update.company_ig
-    current_user.company_fc = user_update.company_fc
-    current_user.company_tk = user_update.company_tk
 
     db.commit()
     db.refresh(current_user)
     return current_user
-
-@app.delete("/publications/{publication_id}", response_model=PublicationResponse)
-async def delete_publication(publication_id: int, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
-    publication = db.query(models.Publication).filter(models.Publication.id == publication_id, models.Publication.user_id == current_user.id).first()
-    if not publication:
-        raise HTTPException(status_code=404, detail="Publication not found")
-    db.delete(publication)
-    db.commit()
-    return publication
-

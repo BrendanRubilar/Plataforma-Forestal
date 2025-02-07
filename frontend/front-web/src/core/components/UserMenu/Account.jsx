@@ -8,9 +8,6 @@ const Account = () => {
     const [companyName, setCompanyName] = useState("");
     const [companyDescription, setCompanyDescription] = useState("");
     const [companyUrl, setCompanyUrl] = useState("");
-    const [companyIg, setCompanyIg] = useState("");
-    const [companyFc, setCompanyFc] = useState("");
-    const [companyTk, setCompanyTk] = useState("");
 
     useEffect(() => {
         const token = localStorage.getItem("token");
@@ -46,9 +43,6 @@ const Account = () => {
         if (companyName.trim()) updatedUser.company_name = companyName;
         if (companyDescription.trim()) updatedUser.company_description = companyDescription;
         if (companyUrl.trim()) updatedUser.company_url = companyUrl;
-        if (companyIg.trim()) updatedUser.company_ig = companyIg;
-        if (companyFc.trim()) updatedUser.company_fc = companyFc;
-        if (companyTk.trim()) updatedUser.company_tk = companyTk;
 
         try {
             const response = await fetch("http://localhost:8000/users/me", {
@@ -118,33 +112,6 @@ const Account = () => {
                             name="companyUrl"
                             value={companyUrl}
                             onChange={(e) => setCompanyUrl(e.target.value)}
-                        />
-                    </div>
-                    <div>
-                        <label>Instagram:</label>
-                        <input
-                            type="url"
-                            name="companyIg"
-                            value={companyIg}
-                            onChange={(e) => setCompanyIg(e.target.value)}
-                        />
-                    </div>
-                    <div>
-                        <label>Facebook:</label>
-                        <input
-                            type="url"
-                            name="companyFc"
-                            value={companyFc}
-                            onChange={(e) => setCompanyFc(e.target.value)}
-                        />
-                    </div>
-                    <div>
-                        <label>TikTok:</label>
-                        <input
-                            type="url"
-                            name="companyTk"
-                            value={companyTk}
-                            onChange={(e) => setCompanyTk(e.target.value)}
                         />
                     </div>
                     <button type="submit" className='submit-button'>Guardar Cambios</button>

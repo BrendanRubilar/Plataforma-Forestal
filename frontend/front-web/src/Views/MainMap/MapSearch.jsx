@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
-import Footer from '../../core/components/NavBar_Footer/Footer.jsx';
 import "./mapsearch.css";
-import SearchMap from '../../core/components/Publications/SearchByMap.jsx';
+import SearchMap from '../../core/components/MainMap/SearchByMap.jsx';
 
 const MapSearch = () => {
     const [region, setRegion] = useState("");

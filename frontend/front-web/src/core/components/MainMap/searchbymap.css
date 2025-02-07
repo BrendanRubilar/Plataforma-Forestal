@@ -126,3 +126,28 @@
   width: 12%;
   height: 12%;
 }
+
+.confirmation-container {
+  position: absolute;
+  z-index: 1000;
+  top:0;  
+  right: 0; 
+  margin-top: 10%;
+  padding: 10px;
+
+  
+}
+
+.confirmation-container button {
+  background-color: #428f7a;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  padding: 10px 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.confirmation-container button:hover {
+  background-color: #2c6a5a;
+}
