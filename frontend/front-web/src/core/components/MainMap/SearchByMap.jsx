@@ -163,7 +163,32 @@ const SearchByMap = ({ region, setRegion }) => {
     const layer = e.layer;
     const geoJson = layer.toGeoJSON();
     setDrawnPolygon(geoJson);
+
+    layer.on('click', (e) => {
+      const clickedLayer = e.target;
+      const clickedGeoJson = clickedLayer.toGeoJSON();
+      L.popup()
+        .setLatLng(e.latlng)
+        .setContent(`<button class="btn btn-primary" id="detailsButton">Enviar solicitud</button>`)
+        .openOn(clickedLayer._map);
+    });
+
+    const changeColor = (layer) => {
+      let colorIndex = 0;
+      const colors = ['#0000FF', '#3300FF', '#6600FF', '#9900FF', '#CC00FF', '#FF00FF', '#FF00CC', '#FF0099', '#FF0066', '#FF0033', '#FF0000'];
+      const interval = setInterval(() => {
+        layer.setStyle({ color: colors[colorIndex] });
+        colorIndex = (colorIndex + 1) % colors.length; // Reset colorIndex when it reaches the end
+      }, 70); // Change color every 500ms
+    };
+  
+    // Start changing color
+    changeColor(layer);
+    changeColor(layer);
+
+
   };
+
 
   const handleConfirm = () => {
     if (drawnPolygon) {
@@ -246,12 +271,6 @@ const SearchByMap = ({ region, setRegion }) => {
           />
         </FeatureGroup>
       </MapContainer>
-
-      {drawnPolygon && (
-        <div className="confirmation-container">
-          <button onClick={handleConfirm}>Enviar Polígono</button>
-        </div>
-      )}
 
       <div className="sidebar">
 
