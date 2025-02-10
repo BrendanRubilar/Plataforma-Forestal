@@ -111,13 +111,29 @@ const VectorGridLayer = ({ url, onPolygonClick }) => {
       },
 
       interactive: true,
+      clipTiles: false,
+      buffer: 256,
       
 
     });
 
     vectorGrid.on('click', (e) => {
       console.log(e.layer);
-      onPolygonClick(e.layer.properties, e.latlng);
+      onPolygonClick(e.layer.properties);
+      const { properties } = e.layer;
+      const popupContent = `
+        <div>
+          <h3>Información de plantación</h3>
+          <p><strong>Especie:</strong> ${properties.Especie1}</p>
+          <p><strong>Año de plantación:</strong> ${properties.Anio_plant}</p>
+          <p><strong>Superficie:</strong> ${properties.Superficie}</p>
+          <p><strong>Comuna:</strong> ${properties.Comuna}</p>
+        </div>
+      `;
+      L.popup()
+        .setLatLng(e.latlng)
+        .setContent(popupContent)
+        .openOn(map);
 
     });
 

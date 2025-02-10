@@ -22,3 +22,9 @@ class User(Base):
     company_name = Column(String, nullable=True)
     company_description = Column(String, nullable=True)
     company_url = Column(String, nullable=True)
+
+class Plantacion(Base):
+    __tablename__ = "plantaciones"
+
+    id = Column(Integer, primary_key=True, index=True)
+    especie = Column(String, index=True)

@@ -9,8 +9,11 @@ from jose import JWTError, jwt
 from passlib.context import CryptContext
 
 import models
-from models import User
+from models import User, Plantacion
 from database import engine, SessionLocal
+#import importThings
+
+#importThings.import_csv_to_db('./BioBioMarcadores.csv')
 
 # Configuración de la aplicación
 SECRET_KEY = "your_secret_key"
@@ -68,6 +71,18 @@ class Token(BaseModel):
 
 class TokenData(BaseModel):
     username: Optional[str] = None
+
+class PlantacionBase(BaseModel):
+    especie: str
+
+class PlantacionCreate(PlantacionBase):
+    pass
+
+class PlantacionResponse(PlantacionBase):
+    id: int
+
+    class Config:
+        orm_mode = True
 
 # Funciones de utilidad
 def get_password_hash(password: str) -> str:
@@ -151,7 +166,6 @@ async def login_for_access_token(form_data: UserBase, db: Session = Depends(get_
     )
     return {"access_token": access_token, "token_type": "bearer"}
 
-
 @app.get("/users/me", response_model=UserResponse)
 async def read_users_me(current_user: User = Depends(get_current_user)):
     return current_user
@@ -166,3 +180,23 @@ async def update_user_me(user_update: UserUpdate, db: Session = Depends(get_db),
     db.commit()
     db.refresh(current_user)
     return current_user
+
+@app.post("/plantaciones/", response_model=PlantacionResponse)
+async def create_plantacion(plantacion: PlantacionCreate, db: Session = Depends(get_db)):
+    db_plantacion = Plantacion(especie=plantacion.especie)
+    db.add(db_plantacion)
+    db.commit()
+    db.refresh(db_plantacion)
+    return db_plantacion
+
+@app.get("/plantaciones/", response_model=List[PlantacionResponse])
+async def read_plantaciones(skip: int = 0, limit: int = 10, db: Session = Depends(get_db)):
+    plantaciones = db.query(Plantacion).offset(skip).limit(limit).all()
+    return plantaciones
+
+@app.get("/plantaciones/{id}", response_model=PlantacionResponse)
+async def read_plantacion(id: int, db: Session = Depends(get_db)):
+    plantacion = db.query(Plantacion).filter(Plantacion.id == id).first()
+    if plantacion is None:
+        raise HTTPException(status_code=404, detail="Plantación no encontrada")
+    return plantacion

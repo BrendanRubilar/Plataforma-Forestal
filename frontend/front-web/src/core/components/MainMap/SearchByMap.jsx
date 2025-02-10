@@ -8,6 +8,10 @@ import { useMap } from 'react-leaflet';
 import MemoizedMarkerClusterGroup from './MemoizedMarkerClusterGroup';
 import 'leaflet-draw/dist/leaflet.draw.css';
 
+
+import { useNavigate } from 'react-router-dom';
+
+
 const regionCoordinates = {
   "Arica y Parinacota": [-18.4783, -70.3126],
   "Tarapacá": [-20.2133, -70.1482],
@@ -71,6 +75,11 @@ const SearchByMap = ({ region, setRegion }) => {
   const [markers, setMarkers] = useState({});
   const [zoomLevel, setZoomLevel] = useState(14);
   const [drawnPolygon, setDrawnPolygon] = useState(null);
+
+  const navigate = useNavigate();
+  const handleNavigate = (id) => {
+    navigate(`/plantaciones/${id}`);
+  };
 
   useEffect(() => {
     if (mapRef.current) {
@@ -136,11 +145,10 @@ const SearchByMap = ({ region, setRegion }) => {
     }
   };
 
-  const handlePolygonClick = (properties, latlng) => {
+  const handlePolygonClick = (properties) => {
     setSelectedPolygon(properties);
-    const map = mapRef.current;
-    const point = map.latLngToContainerPoint(latlng);
-    setPolygonPosition(point);
+    console.log(properties)
+    //handleNavigate(properties.Id)
   };
 
   const handleCloseInfoCard = () => {
@@ -198,7 +206,7 @@ const SearchByMap = ({ region, setRegion }) => {
         <button className='button'>Filtros</button>
       </div>
 
-      <MapContainer center={[-35.6751, -71.5430]} ref={mapRef} zoom={14} minZoom={3} maxZoom={14} style={{ height: "100vh", width: "100%" }}>
+      <MapContainer center={[-36.8201, -73.0444]} ref={mapRef} zoom={14} minZoom={3} maxZoom={14} style={{ height: "100vh", width: "100%" }}>
         <TileLayer
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
