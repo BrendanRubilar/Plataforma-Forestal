@@ -35,10 +35,7 @@ return (
       <Route path="/search-map" element={<MapSearch />} />
       <Route path="/sentinel2" element={<SentinelMap />} />
       <Route path="/admin" element={<AdminPanel />} />
-      
       <Route path="/plantaciones/:id" element={<IdInDetail/>} />
-
-
     </Routes>
   </>
 );

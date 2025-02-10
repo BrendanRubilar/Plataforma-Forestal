@@ -2,15 +2,13 @@ import { useRef, useState, useEffect } from 'react';
 import { MapContainer, TileLayer, FeatureGroup, useMapEvents } from 'react-leaflet';
 import { EditControl } from 'react-leaflet-draw';
 import VectorGridLayer from './VectorGridLayer';
-import './searchbymap.css';
 import Papa from 'papaparse';
 import { useMap } from 'react-leaflet';
 import MemoizedMarkerClusterGroup from './MemoizedMarkerClusterGroup';
-import 'leaflet-draw/dist/leaflet.draw.css';
-
-
 import { useNavigate } from 'react-router-dom';
 
+import 'leaflet-draw/dist/leaflet.draw.css';
+import './searchbymap.css';
 
 const regionCoordinates = {
   "Arica y Parinacota": [-18.4783, -70.3126],
@@ -45,41 +43,43 @@ const regions = [
   { name: 'Valparaiso', url: 'http://localhost:8080/data/Valparaiso/{z}/{x}/{y}.pbf', csv: '/ValparaisoMarcadores.csv' },
 ];
 
-function removeDiacritics(str) {
-  return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-}
-
-function CustomZoomControl() {
-  const map = useMap();
-
-  useEffect(() => {
-    const zoomControl = L.control.zoom({
-      position: 'bottomright'
-    });
-    map.addControl(zoomControl);
-
-    return () => {
-      map.removeControl(zoomControl);
-    };
-  }, [map]);
-
-  return null;
-}
-
 const SearchByMap = ({ region, setRegion }) => {
   const mapRef = useRef(null);
   const featureGroupRef = useRef(null);
   const [selectedRegions, setSelectedRegions] = useState([]);
   const [selectedPolygon, setSelectedPolygon] = useState(null);
-  const [polygonPosition, setPolygonPosition] = useState(null);
   const [markers, setMarkers] = useState({});
   const [zoomLevel, setZoomLevel] = useState(14);
   const [drawnPolygon, setDrawnPolygon] = useState(null);
-
   const navigate = useNavigate();
-  const handleNavigate = (id) => {
-    navigate(`/plantaciones/${id}`);
-  };
+
+  function removeDiacritics(str) {
+    return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function CustomZoomControl() {
+    const map = useMap();
+
+    useEffect(() => {
+      const zoomControl = L.control.zoom({
+        position: 'bottomright'
+      });
+      map.addControl(zoomControl);
+
+      return () => {
+        map.removeControl(zoomControl);
+      };
+    }, [map]);
+
+    return null;
+  }
+
+  useEffect(() => {
+    const token = localStorage.getItem('token');
+    if (!token) {
+      navigate('/login');
+    }
+  }, [navigate]);
 
   useEffect(() => {
     if (mapRef.current) {
@@ -148,12 +148,6 @@ const SearchByMap = ({ region, setRegion }) => {
   const handlePolygonClick = (properties) => {
     setSelectedPolygon(properties);
     console.log(properties)
-    //handleNavigate(properties.Id)
-  };
-
-  const handleCloseInfoCard = () => {
-    setSelectedPolygon(null);
-    setPolygonPosition(null);
   };
 
   const ZoomHandler = () => {
@@ -196,6 +190,7 @@ const SearchByMap = ({ region, setRegion }) => {
 
   return (
     <div className="map-container-2">
+
       <div className='bar-container'>
         <input
           type="text"
@@ -206,7 +201,14 @@ const SearchByMap = ({ region, setRegion }) => {
         <button className='button'>Filtros</button>
       </div>
 
-      <MapContainer center={[-36.8201, -73.0444]} ref={mapRef} zoom={14} minZoom={3} maxZoom={14} style={{ height: "100vh", width: "100%" }}>
+      <MapContainer 
+        center={[-36.8201, -73.0444]} 
+        ref={mapRef} 
+        zoom={14} 
+        minZoom={3} 
+        maxZoom={14} 
+        style={{ height: "100vh", width: "100%" }}>
+
         <TileLayer
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
@@ -214,7 +216,10 @@ const SearchByMap = ({ region, setRegion }) => {
 
         <ZoomHandler />
         {zoomLevel === 14 && selectedRegions.map((url) => (
-          <VectorGridLayer key={url} url={url} onPolygonClick={handlePolygonClick} />
+          <VectorGridLayer 
+          key={url} 
+          url={url} 
+          onPolygonClick={handlePolygonClick} />
         ))}
 
         {regions.map((region) => (
@@ -249,6 +254,7 @@ const SearchByMap = ({ region, setRegion }) => {
       )}
 
       <div className="sidebar">
+
         <div className='title-bar'>
           <img src="/logo.png" alt="Logo" className="logo" />
           <h1>Forest Trading</h1>
@@ -256,7 +262,8 @@ const SearchByMap = ({ region, setRegion }) => {
 
         <div className="region-checkbox-container">
           <button className="" onClick={handleSelectAll}>
-            {selectedRegions.length === regions.length ? 'Desactivar todas las regiones' : 'Activar todas las regiones'}
+            {selectedRegions.length === regions.length ? 
+            'Desactivar todas las regiones' : 'Activar todas las regiones'}
           </button>
           {regions.map((region) => (
             <label key={region.name} className="region-checkbox-label">
@@ -269,21 +276,9 @@ const SearchByMap = ({ region, setRegion }) => {
             </label>
           ))}
         </div>
-      </div>
 
-      {selectedPolygon && polygonPosition && (
-        <div
-          className="polygon-info-card"
-          style={{ top: polygonPosition.y + 10, left: polygonPosition.x }}
-        >
-          <button className="close-button" onClick={handleCloseInfoCard}>X</button>
-          <h3>Información de plantación</h3>
-          <p><strong>Especie:</strong> {selectedPolygon.Especie1}</p>
-          <p><strong>Año de plantación:</strong> {selectedPolygon.Anio_plant}</p>
-          <p><strong>Superficie:</strong> {selectedPolygon.Superficie}</p>
-          <p><strong>Comuna:</strong> {selectedPolygon.Comuna}</p>
-        </div>
-      )}
+      </div>
+      
     </div>
   );
 };

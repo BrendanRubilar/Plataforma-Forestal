@@ -2,9 +2,15 @@ import { useEffect } from 'react';
 import { useMap } from 'react-leaflet';
 import 'leaflet.vectorgrid';
 import L from 'leaflet';
+import { useNavigate } from 'react-router-dom';
 
 const VectorGridLayer = ({ url, onPolygonClick }) => {
   const map = useMap();
+  const navigate = useNavigate();
+
+  const handleNavigate = (id) => {
+    navigate(`/plantaciones/${id}`);
+  };
 
   useEffect(() => {
     const vectorGrid = L.vectorGrid.protobuf(url, {
@@ -128,6 +134,8 @@ const VectorGridLayer = ({ url, onPolygonClick }) => {
           <p><strong>Año de plantación:</strong> ${properties.Anio_plant}</p>
           <p><strong>Superficie:</strong> ${properties.Superficie}</p>
           <p><strong>Comuna:</strong> ${properties.Comuna}</p>
+          <button class="btn btn-primary" id="detailsButton">Detalles Técnicos</button>
+          <button class="btn btn-primary" onclick="handleButtonClick()">Solicitar estudio</button>
         </div>
       `;
       L.popup()
@@ -135,6 +143,9 @@ const VectorGridLayer = ({ url, onPolygonClick }) => {
         .setContent(popupContent)
         .openOn(map);
 
+      document.getElementById('detailsButton').addEventListener('click', () => {
+        handleNavigate(properties.Id);
+      });
     });
 
     vectorGrid.on('mouseover', (e) => {
