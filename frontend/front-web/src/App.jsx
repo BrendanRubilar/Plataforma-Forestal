@@ -13,6 +13,7 @@ import MapSearch from './Views/MainMap/MapSearch.jsx';
 import SentinelMap from './Views/Sentinel2/SentinelMap.jsx';
 import AdminPanel from './Views/AdminPanel/RequestList.jsx';
 import IdInDetail from './Views/IdDetail/IdInDetail.jsx';
+import TerrainDetail from './Views/AdminPanel/TerrainView.jsx';
 
 import { useLocation } from 'react-router-dom';
 
@@ -36,6 +37,8 @@ return (
       <Route path="/sentinel2" element={<SentinelMap />} />
       <Route path="/admin" element={<AdminPanel />} />
       <Route path="/plantaciones/:id" element={<IdInDetail/>} />
+      <Route path="/terrain/:id" element={<TerrainDetail/>} />
+
     </Routes>
   </>
 );

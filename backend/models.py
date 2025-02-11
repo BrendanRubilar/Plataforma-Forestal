@@ -28,3 +28,11 @@ class Plantacion(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     especie = Column(String, index=True)
+
+class PolygonSubmission(Base):
+    __tablename__ = "polygon_submissions"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"))
+    polygon = Column(Text)  # Aquí se almacenará el GeoJSON como cadena
+    submitted_at = Column(TIMESTAMP, server_default=func.now())

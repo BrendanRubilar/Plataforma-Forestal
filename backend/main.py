@@ -84,6 +84,18 @@ class PlantacionResponse(PlantacionBase):
     class Config:
         orm_mode = True
 
+class PolygonSubmissionCreate(BaseModel):
+    polygon: str
+
+class PolygonSubmissionResponse(BaseModel):
+    id: int
+    user_id: int
+    polygon: str
+    submitted_at: datetime
+
+    class Config:
+        orm_mode = True
+
 # Funciones de utilidad
 def get_password_hash(password: str) -> str:
     return pwd_context.hash(password)
@@ -200,3 +212,30 @@ async def read_plantacion(id: int, db: Session = Depends(get_db)):
     if plantacion is None:
         raise HTTPException(status_code=404, detail="Plantación no encontrada")
     return plantacion
+
+@app.post("/submit_polygon")
+async def submit_polygon(
+    submission: PolygonSubmissionCreate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    new_submission = models.PolygonSubmission(
+        user_id=current_user.id,
+        polygon=submission.polygon
+    )
+    db.add(new_submission)
+    db.commit()
+    db.refresh(new_submission)
+    return {"id": new_submission.id, "submitted_at": new_submission.submitted_at}
+
+@app.get("/polygon_submissions/", response_model=List[PolygonSubmissionResponse])
+async def list_polygon_submissions(db: Session = Depends(get_db)):
+    submissions = db.query(models.PolygonSubmission).all()
+    return submissions
+
+@app.get("/polygon_submissions/{id}", response_model=PolygonSubmissionResponse)
+async def get_polygon_submission(id: int, db: Session = Depends(get_db)):
+    submission = db.query(models.PolygonSubmission).filter(models.PolygonSubmission.id == id).first()
+    if submission is None:
+        raise HTTPException(status_code=404, detail="Polygon submission not found")
+    return submission

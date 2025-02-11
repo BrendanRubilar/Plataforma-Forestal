@@ -1,54 +1,71 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import RequestCard from '../../core/components/AdminPanel/RequestCard.jsx';
 import "./listview.css";
 
 const RequestList = () => {
-    const [requests, setRequests] = useState([
-        { id: 1, user: 'User1', type: 'Estudio' },
-        { id: 2, user: 'User2', type: 'Consulta terreno' },
-        // Add more requests here
-    ]);
-    const [currentPage, setCurrentPage] = useState(1);
-    const [searchTerm, setSearchTerm] = useState('');
+  const [requests, setRequests] = useState([]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [searchTerm, setSearchTerm] = useState('');
+  const navigate = useNavigate();
 
-    const requestsPerPage = 5;
-    const filteredRequests = requests.filter(request =>
-        request.user.toLowerCase().includes(searchTerm.toLowerCase())
-    );
-    const indexOfLastRequest = currentPage * requestsPerPage;
-    const indexOfFirstRequest = indexOfLastRequest - requestsPerPage;
-    const currentRequests = filteredRequests.slice(indexOfFirstRequest, indexOfLastRequest);
+  const requestsPerPage = 5;
 
-    const handleSearch = (e) => {
-        setSearchTerm(e.target.value);
-    };
+  useEffect(() => {
+    fetch('http://localhost:8000/polygon_submissions/')
+      .then(response => response.json())
+      .then(data => setRequests(data))
+      .catch(error => console.error('Error fetching polygon submissions:', error));
+  }, []);
 
-    const handleNextPage = () => {
-        setCurrentPage(prevPage => prevPage + 1);
-    };
+  const filteredRequests = requests.filter(request =>
+    request.user_id.toString().includes(searchTerm)
+  );
 
-    const handlePrevPage = () => {
-        setCurrentPage(prevPage => prevPage - 1);
-    };
+  const indexOfLastRequest = currentPage * requestsPerPage;
+  const indexOfFirstRequest = indexOfLastRequest - requestsPerPage;
+  const currentRequests = filteredRequests.slice(indexOfFirstRequest, indexOfLastRequest);
 
-    return (
-        <div className='Page-Container'>
-            <h1>Lista de solicitudes</h1>
-            <div className="search-bar">
-                <input type="text" placeholder="Buscar..." value={searchTerm} onChange={handleSearch} />
-                <button>Filtros</button>
-            </div>
-            <div className="request-list">
-                {currentRequests.map(request => (
-                    <RequestCard key={request.id} {...request} />
-                ))}
-            </div>
-            <div className="pagination">
-                <button onClick={handlePrevPage} disabled={currentPage === 1}>Anterior</button>
-                <button onClick={handleNextPage} disabled={indexOfLastRequest >= filteredRequests.length}>Siguiente</button>
-            </div>
-        </div>
-    );
+  const handleSearch = (e) => {
+    setSearchTerm(e.target.value);
+  };
+
+  const handleNextPage = () => setCurrentPage(prev => prev + 1);
+  const handlePrevPage = () => setCurrentPage(prev => prev - 1);
+
+  const handleCardClick = (id) => {
+    navigate(`/terrain/${id}`);
+  };
+
+  return (
+    <div className="request-list">
+      <input 
+        type="text" 
+        placeholder="Buscar por usuario..." 
+        value={searchTerm}
+        onChange={handleSearch}
+      />
+      <div className="cards-container">
+        {currentRequests.map(request => (
+          <div key={request.id} onClick={() => handleCardClick(request.id)} style={{cursor: 'pointer'}}>
+            <RequestCard
+              id={request.id}
+              user={request.user_id}
+              type="Consulta terreno"
+            />
+          </div>
+        ))}
+      </div>
+      <div className="pagination">
+        <button onClick={handlePrevPage} disabled={currentPage === 1}>
+          Anterior
+        </button>
+        <button onClick={handleNextPage} disabled={indexOfLastRequest >= filteredRequests.length}>
+          Siguiente
+        </button>
+      </div>
+    </div>
+  );
 };
 
 export default RequestList;

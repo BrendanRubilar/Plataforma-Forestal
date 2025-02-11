@@ -162,62 +162,71 @@ const SearchByMap = ({ region, setRegion }) => {
   const handleCreated = (e) => {
     const layer = e.layer;
     const geoJson = layer.toGeoJSON();
-    setDrawnPolygon(geoJson);
-
+    // Usamos una variable local para asegurar que tenemos el GeoJSON correcto
+    const currentGeoJson = geoJson;
+    setDrawnPolygon(currentGeoJson);
+  
     layer.on('click', (e) => {
       const clickedLayer = e.target;
-      const clickedGeoJson = clickedLayer.toGeoJSON();
       L.popup()
         .setLatLng(e.latlng)
-        .setContent(`<button class="btn btn-primary" id="detailsButton">Enviar solicitud</button>`)
+        .setContent(
+          `<button class="btn btn-primary" id="detailsButton">Enviar solicitud</button>`
+        )
         .openOn(clickedLayer._map);
+  
+      // Asignar el evento al botón después de renderizar el popup
+      setTimeout(() => {
+        const button = document.getElementById('detailsButton');
+        if (button) {
+          button.addEventListener('click', () => {
+            const token = localStorage.getItem('token');
+            // Usamos currentGeoJson para asegurarnos de enviar el objeto correcto
+            fetch('http://localhost:8000/submit_polygon', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+              },
+              body: JSON.stringify({ polygon: JSON.stringify(currentGeoJson) })
+            })
+              .then(response => response.json())
+              .then(data => {
+                console.log('Envío exitoso:', data);
+              })
+              .catch(error => {
+                console.error('Error al enviar el polígono:', error);
+              });
+          });
+        }
+      }, 0);
     });
-
+  
     const changeColor = (layer) => {
       let colorIndex = 0;
-      const colors = 
-      ['#0000FF', 
-        '#3300FF', 
-        '#6600FF', 
-        '#9900FF', 
-        '#CC00FF', 
-        '#FF00FF', 
-        '#FF00CC', 
-        '#FF0099', 
-        '#FF0066', 
-        '#FF0033', 
-        '#FF0000'];
+      const colors = [
+        '#0000FF',
+        '#3300FF',
+        '#6600FF',
+        '#9900FF',
+        '#CC00FF',
+        '#FF00FF',
+        '#FF00CC',
+        '#FF0099',
+        '#FF0066',
+        '#FF0033',
+        '#FF0000'
+      ];
       const interval = setInterval(() => {
         layer.setStyle({ color: colors[colorIndex] });
         colorIndex = (colorIndex + 1) % colors.length;
-      }, 70); 
+      }, 70);
+      setTimeout(() => clearInterval(interval), 700);
     };
-    
+  
     changeColor(layer);
   };
 
-  const handleConfirm = () => {
-    if (drawnPolygon) {
-      fetch('/api/solicitudes', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          userId: 'user-id', // Reemplaza con el ID del usuario
-          geoJson: drawnPolygon,
-        }),
-      })
-      .then(response => response.json())
-      .then(data => {
-        console.log('Solicitud enviada:', data);
-        setDrawnPolygon(null); // Limpiar el polígono después de enviarlo
-      })
-      .catch(error => {
-        console.error('Error al enviar la solicitud:', error);
-      });
-    }
-  };
 
   return (
     <div className="map-container-2">
