@@ -36,3 +36,10 @@ class PolygonSubmission(Base):
     user_id = Column(Integer, ForeignKey("users.id"))
     polygon = Column(Text)  # Aquí se almacenará el GeoJSON como cadena
     submitted_at = Column(TIMESTAMP, server_default=func.now())
+
+class PolygonStudyRequest(Base):
+    __tablename__ = "polygon_study_requests"
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"))
+    polygon = Column(Text)  # Se almacena el GeoJSON como cadena
+    submitted_at = Column(TIMESTAMP, server_default=func.now())

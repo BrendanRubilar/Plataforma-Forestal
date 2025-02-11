@@ -96,6 +96,18 @@ class PolygonSubmissionResponse(BaseModel):
     class Config:
         orm_mode = True
 
+class PolygonStudyRequestCreate(BaseModel):
+    polygon: str
+
+class PolygonStudyRequestResponse(BaseModel):
+    id: int
+    user_id: int
+    polygon: str
+    submitted_at: datetime
+
+    class Config:
+        orm_mode = True
+
 # Funciones de utilidad
 def get_password_hash(password: str) -> str:
     return pwd_context.hash(password)
@@ -239,3 +251,30 @@ async def get_polygon_submission(id: int, db: Session = Depends(get_db)):
     if submission is None:
         raise HTTPException(status_code=404, detail="Polygon submission not found")
     return submission
+
+@app.post("/submit_polygon_study_request", response_model=PolygonStudyRequestResponse)
+async def submit_polygon_study_request(
+    submission: PolygonStudyRequestCreate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    new_request = models.PolygonStudyRequest(
+        user_id=current_user.id,
+        polygon=submission.polygon
+    )
+    db.add(new_request)
+    db.commit()
+    db.refresh(new_request)
+    return new_request
+
+@app.get("/polygon_study_requests/", response_model=List[PolygonStudyRequestResponse])
+async def list_polygon_study_requests(db: Session = Depends(get_db)):
+    requests = db.query(models.PolygonStudyRequest).all()
+    return requests
+
+@app.get("/polygon_study_requests/{id}", response_model=PolygonStudyRequestResponse)
+async def get_polygon_study_request(id: int, db: Session = Depends(get_db)):
+    request = db.query(models.PolygonStudyRequest).filter(models.PolygonStudyRequest.id == id).first()
+    if request is None:
+        raise HTTPException(status_code=404, detail="Polygon study request not found")
+    return request

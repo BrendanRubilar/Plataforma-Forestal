@@ -148,6 +148,7 @@ const SearchByMap = ({ region, setRegion }) => {
   const handlePolygonClick = (properties) => {
     setSelectedPolygon(properties);
     console.log(properties)
+   
   };
 
   const ZoomHandler = () => {
