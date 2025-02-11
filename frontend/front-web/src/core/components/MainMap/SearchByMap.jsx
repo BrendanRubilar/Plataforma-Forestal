@@ -175,20 +175,26 @@ const SearchByMap = ({ region, setRegion }) => {
 
     const changeColor = (layer) => {
       let colorIndex = 0;
-      const colors = ['#0000FF', '#3300FF', '#6600FF', '#9900FF', '#CC00FF', '#FF00FF', '#FF00CC', '#FF0099', '#FF0066', '#FF0033', '#FF0000'];
+      const colors = 
+      ['#0000FF', 
+        '#3300FF', 
+        '#6600FF', 
+        '#9900FF', 
+        '#CC00FF', 
+        '#FF00FF', 
+        '#FF00CC', 
+        '#FF0099', 
+        '#FF0066', 
+        '#FF0033', 
+        '#FF0000'];
       const interval = setInterval(() => {
         layer.setStyle({ color: colors[colorIndex] });
-        colorIndex = (colorIndex + 1) % colors.length; // Reset colorIndex when it reaches the end
-      }, 70); // Change color every 500ms
+        colorIndex = (colorIndex + 1) % colors.length;
+      }, 70); 
     };
-  
-    // Start changing color
+    
     changeColor(layer);
-    changeColor(layer);
-
-
   };
-
 
   const handleConfirm = () => {
     if (drawnPolygon) {

@@ -15,7 +15,9 @@ services:
       - ./backend/:/app
 
   db:
-    image: postgres:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
     container_name: postgres-container
     environment:
       POSTGRES_DB: forestdata
@@ -23,6 +25,7 @@ services:
       POSTGRES_PASSWORD: Willy1234
     volumes:
       - postgres_data:/var/lib/postgresql/data
+
 
   frontend:
     build:
