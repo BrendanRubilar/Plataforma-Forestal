@@ -37,9 +37,13 @@ class PolygonSubmission(Base):
     polygon = Column(Text)  # Aquí se almacenará el GeoJSON como cadena
     submitted_at = Column(TIMESTAMP, server_default=func.now())
 
-class PolygonStudyRequest(Base):
-    __tablename__ = "polygon_study_requests"
+...
+class LayerStudyRequest(Base):
+    __tablename__ = "layer_study_requests"
     id = Column(Integer, primary_key=True, index=True)
     user_id = Column(Integer, ForeignKey("users.id"))
-    polygon = Column(Text)  # Se almacena el GeoJSON como cadena
+    layer_id = Column(String)  # Por ejemplo, properties.Id
+    url = Column(String)       # URL del mbtile server
+    x_coord = Column(Numeric)  # Longitud (lng) o X
+    y_coord = Column(Numeric)  # Latitud (lat) o Y
     submitted_at = Column(TIMESTAMP, server_default=func.now())

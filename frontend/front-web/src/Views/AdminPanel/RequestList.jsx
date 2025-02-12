@@ -4,66 +4,105 @@ import RequestCard from '../../core/components/AdminPanel/RequestCard.jsx';
 import "./listview.css";
 
 const RequestList = () => {
-  const [requests, setRequests] = useState([]);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [polygonSubmissions, setPolygonSubmissions] = useState([]);
+  const [studyRequests, setStudyRequests] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
   const navigate = useNavigate();
 
-  const requestsPerPage = 5;
+  // Para paginación puedes agregar estados y lógica por cada lista; aquí se muestra sin paginar ambas.
+  // Si deseas paginación individual, puedes replicar la lógica de currentPage y requestsPerPage.
 
   useEffect(() => {
+    // Cargar polygon submissions
     fetch('http://localhost:8000/polygon_submissions/')
       .then(response => response.json())
-      .then(data => setRequests(data))
+      .then(data => setPolygonSubmissions(data))
       .catch(error => console.error('Error fetching polygon submissions:', error));
   }, []);
 
-  const filteredRequests = requests.filter(request =>
-    request.user_id.toString().includes(searchTerm)
-  );
-
-  const indexOfLastRequest = currentPage * requestsPerPage;
-  const indexOfFirstRequest = indexOfLastRequest - requestsPerPage;
-  const currentRequests = filteredRequests.slice(indexOfFirstRequest, indexOfLastRequest);
+  useEffect(() => {
+    // Cargar study requests usando token en headers
+    const token = localStorage.getItem('token');
+    fetch('http://localhost:8000/layer_study_requests/', {
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      }
+    })
+      .then(response => response.json())
+      .then(data => setStudyRequests(data))
+      .catch(error => console.error('Error fetching study requests:', error));
+  }, []);
 
   const handleSearch = (e) => {
     setSearchTerm(e.target.value);
   };
 
-  const handleNextPage = () => setCurrentPage(prev => prev + 1);
-  const handlePrevPage = () => setCurrentPage(prev => prev - 1);
+  // Filtro sencillo basado en user_id (puedes adaptarlo según tus necesidades)
+  const filteredPolygonSubmissions = polygonSubmissions.filter(request =>
+    request.user_id.toString().includes(searchTerm)
+  );
+  const filteredStudyRequests = studyRequests.filter(request =>
+    request.user_id.toString().includes(searchTerm)
+  );
 
-  const handleCardClick = (id) => {
+  const handlePolygonClick = (id) => {
+    // Navega a la vista de detalle para polygon submissions
     navigate(`/terrain/${id}`);
+  };
+
+  const handleStudyClick = (id) => {
+    // Navega a la vista de detalle para study requests
+    navigate(`/study/${id}`);
   };
 
   return (
     <div className="request-list">
+      <h1>Listado de Solicitudes</h1>
       <input 
         type="text" 
         placeholder="Buscar por usuario..." 
         value={searchTerm}
         onChange={handleSearch}
       />
-      <div className="cards-container">
-        {currentRequests.map(request => (
-          <div key={request.id} onClick={() => handleCardClick(request.id)} style={{cursor: 'pointer'}}>
-            <RequestCard
-              id={request.id}
-              user={request.user_id}
-              type="Consulta terreno"
-            />
-          </div>
-        ))}
-      </div>
-      <div className="pagination">
-        <button onClick={handlePrevPage} disabled={currentPage === 1}>
-          Anterior
-        </button>
-        <button onClick={handleNextPage} disabled={indexOfLastRequest >= filteredRequests.length}>
-          Siguiente
-        </button>
-      </div>
+
+      <section>
+        <h2>Polygon Submissions</h2>
+        <div className="cards-container">
+          {filteredPolygonSubmissions.map(request => (
+            <div 
+              key={request.id} 
+              onClick={() => handlePolygonClick(request.id)}
+              style={{ cursor: 'pointer' }}
+            >
+              <RequestCard
+                id={request.id}
+                user={request.user_id}
+                type="Consulta terreno"
+              />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2>Study Requests</h2>
+        <div className="cards-container">
+          {filteredStudyRequests.map(request => (
+            <div 
+              key={request.id} 
+              onClick={() => handleStudyClick(request.id)}
+              style={{ cursor: 'pointer' }}
+            >
+              <RequestCard
+                id={request.id}
+                user={request.user_id}
+                type="Consulta estudio"
+              />
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 };

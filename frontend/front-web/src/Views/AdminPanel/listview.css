@@ -1,81 +1,115 @@
-.Page-Container{
+/* Contenedor general de página */
+.Page-Container {
     margin: 1%;
     padding-top: 3%;
     min-height: 100vh;
-}
-
-.search-bar {
+  }
+  
+  /* Barra de búsqueda */
+  .search-bar {
     display: flex;
     justify-content: space-between;
     margin-bottom: 20px;
     padding: 10px;
     background-color: #f1f1f1;
     border-radius: 5px;
-}
-
-.search-bar input {
+  }
+  
+  .search-bar input {
     width: 70%;
     padding: 8px;
     border: 1px solid #ccc;
     border-radius: 5px;
-}
-
-.search-bar button {
+  }
+  
+  .search-bar button {
     padding: 8px 16px;
     background-color: #007bff;
     color: white;
     border: none;
     border-radius: 5px;
     cursor: pointer;
-}
-
-.search-bar button:hover {
+  }
+  
+  .search-bar button:hover {
     background-color: #0056b3;
-}
-
-.request-list {
+  }
+  
+  /* Contenedor de solicitudes */
+  .request-list {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-}
-
-.request-card {
-    border: 2px solid;
+    gap: 20px;
     padding: 10px;
+  }
+  
+  /* Tarjeta base para cada solicitud */
+  .request-card {
+    border: 2px solid;
+    padding: 15px;
     border-radius: 5px;
     background-color: #fff;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     transition: transform 0.2s;
-}
-
-.request-card:hover {
+  }
+  
+  .request-card:hover {
     transform: scale(1.02);
-}
-
-.request-card p {
+  }
+  
+  .request-card p {
     margin: 5px 0;
-}
-
-.pagination {
+  }
+  
+  /* Tarjeta para consulta terreno (polygon submissions) */
+  .request-card.terrain {
+    border-color: #007bff; /* Azul */
+  }
+  
+  /* Tarjeta para consulta estudio (study requests) */
+  .request-card.study {
+    border-color: #28a745; /* Verde */
+  }
+  
+  /* Puedes definir un estilo especial para el texto del tipo */
+  .request-card.terrain .card-type {
+    color: #007bff;
+    font-weight: bold;
+  }
+  
+  .request-card.study .card-type {
+    color: #28a745;
+    font-weight: bold;
+  }
+  
+  /* Contenedores de tarjetas en cada sección */
+  .cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  
+  /* Estilos para paginación */
+  .pagination {
     display: flex;
     justify-content: space-between;
     margin-top: 20px;
-}
-
-.pagination button {
+  }
+  
+  .pagination button {
     padding: 8px 16px;
     background-color: #007bff;
     color: white;
     border: none;
     border-radius: 5px;
     cursor: pointer;
-}
-
-.pagination button:disabled {
+  }
+  
+  .pagination button:disabled {
     background-color: #ccc;
     cursor: not-allowed;
-}
-
-.pagination button:hover:not(:disabled) {
+  }
+  
+  .pagination button:hover:not(:disabled) {
     background-color: #0056b3;
-}
+  }

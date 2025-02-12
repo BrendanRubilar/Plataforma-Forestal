@@ -1,15 +1,18 @@
 import React from 'react';
-import "./requestcard.css";
+import "../../../Views/AdminPanel/listview.css";
 
 const RequestCard = ({ id, user, type }) => {
-    const typeColor = type === "Estudio" ? "black" : "orange";
+
+    const cardClass = type === "Consulta estudio" ? "request-card study" : "request-card terrain";
+
+
     return (
-        <div className="request-card" style={{ borderColor: typeColor }}>
-            <p>ID: {id}</p>
-            <p>Usuario: {user}</p>
-            <p>Tipo: <span style={{ color: typeColor }}>{type}</span></p>
+        <div className={cardClass}>
+          <p><strong>ID:</strong> {id}</p>
+          <p><strong>Usuario:</strong> {user}</p>
+          <p className="card-type">{type}</p>
         </div>
-    );
+      );
 };
 
 export default RequestCard;

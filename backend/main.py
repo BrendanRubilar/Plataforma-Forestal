@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from datetime import datetime, timedelta
 from jose import JWTError, jwt
 from passlib.context import CryptContext
+from fastapi import Query
 
 import models
 from models import User, Plantacion
@@ -96,17 +97,23 @@ class PolygonSubmissionResponse(BaseModel):
     class Config:
         orm_mode = True
 
-class PolygonStudyRequestCreate(BaseModel):
-    polygon: str
+class LayerStudyRequestCreate(BaseModel):
+    layer_id: str
+    url: str
+    x_coord: float
+    y_coord: float
 
-class PolygonStudyRequestResponse(BaseModel):
+class LayerStudyRequestResponse(BaseModel):
     id: int
     user_id: int
-    polygon: str
+    layer_id: str
+    url: str
+    x_coord: float
+    y_coord: float
     submitted_at: datetime
-
     class Config:
         orm_mode = True
+
 
 # Funciones de utilidad
 def get_password_hash(password: str) -> str:
@@ -252,29 +259,39 @@ async def get_polygon_submission(id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="Polygon submission not found")
     return submission
 
-@app.post("/submit_polygon_study_request", response_model=PolygonStudyRequestResponse)
-async def submit_polygon_study_request(
-    submission: PolygonStudyRequestCreate,
-    db: Session = Depends(get_db),
+@app.post("/submit_layer_study_request", response_model=LayerStudyRequestResponse)
+async def submit_layer_study_request(
+    request: LayerStudyRequestCreate, 
+    db: Session = Depends(get_db), 
     current_user: User = Depends(get_current_user)
 ):
-    new_request = models.PolygonStudyRequest(
+    new_request = models.LayerStudyRequest(
         user_id=current_user.id,
-        polygon=submission.polygon
+        layer_id=request.layer_id,
+        url=request.url,
+        x_coord=request.x_coord,
+        y_coord=request.y_coord
     )
     db.add(new_request)
     db.commit()
     db.refresh(new_request)
     return new_request
 
-@app.get("/polygon_study_requests/", response_model=List[PolygonStudyRequestResponse])
-async def list_polygon_study_requests(db: Session = Depends(get_db)):
-    requests = db.query(models.PolygonStudyRequest).all()
-    return requests
+@app.get("/layer_study_request/{id}", response_model=LayerStudyRequestResponse)
+async def get_layer_study_request_by_id(
+    id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    study_request = db.query(models.LayerStudyRequest).filter(models.LayerStudyRequest.id == id).first()
+    if study_request is None:
+        raise HTTPException(status_code=404, detail="Layer study request not found")
+    return study_request
 
-@app.get("/polygon_study_requests/{id}", response_model=PolygonStudyRequestResponse)
-async def get_polygon_study_request(id: int, db: Session = Depends(get_db)):
-    request = db.query(models.PolygonStudyRequest).filter(models.PolygonStudyRequest.id == id).first()
-    if request is None:
-        raise HTTPException(status_code=404, detail="Polygon study request not found")
-    return request
+@app.get("/layer_study_requests/", response_model=List[LayerStudyRequestResponse])
+async def list_layer_study_requests(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    study_requests = db.query(models.LayerStudyRequest).all()
+    return study_requests
