@@ -1,7 +1,7 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
 import TerrainRequest from '../../core/components/AdminPanel/TerrainRequest.jsx'; 
-
+import './terrainview.css';
 const TerrainView = () => {
   const { id } = useParams();
 

@@ -143,16 +143,14 @@ const VectorGridLayer = ({ url, onPolygonClick }) => {
         .setContent(popupContent)
         .openOn(map);
       
-      // Evento para "Detalles Técnicos"
       document.getElementById('detailsButton').addEventListener('click', () => {
         handleNavigate(properties.Id);
       });
       
-      // Evento para "Solicitar estudio"
       document.getElementById('studyButton').addEventListener('click', () => {
         const payload = {
           layer_id: properties.Id.toString(),
-          url: url, // La URL pasada al componente
+          url: url,
           x_coord: properties.xCoords,
           y_coord: properties.yCoords,
         };

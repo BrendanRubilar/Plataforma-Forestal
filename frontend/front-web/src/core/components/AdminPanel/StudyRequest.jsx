@@ -54,7 +54,7 @@ const StudyRequest = ({ id }) => {
         zoom={14}
         minZoom={14}
         maxZoom={14}
-        style={{ height: "400px", width: "100%" }}
+        style={{ height: "100vh", width: "100%" }}
       >
         <TileLayer
           url="http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

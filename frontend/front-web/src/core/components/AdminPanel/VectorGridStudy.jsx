@@ -7,13 +7,12 @@ const VectorGridStudy = ({ layer_id, url, coordinate }) => {
   const map = useMap();
 
   useEffect(() => {
-    // Centra el mapa en la coordenada recibida
+
     if (coordinate && coordinate.lat && coordinate.lng) {
-      map.setView([coordinate.lat, coordinate.lng], 12); // Ajusta el zoom según convenga
+      map.setView([coordinate.lat, coordinate.lng], 14); 
       console.log(layer_id);
     }
-
-    // Crea el vectorGrid, incluyendo la función de filtrado en la opción "filter"
+    
     const vectorGrid = L.vectorGrid.protobuf(url, {
       filter: (feature) => {
         return feature.properties &&
@@ -35,7 +34,6 @@ const VectorGridStudy = ({ layer_id, url, coordinate }) => {
 
     });
 
-    // (Opcional) Muestra un popup al hacer clic en la figura filtrada
     vectorGrid.on('click', (e) => {
       const { properties } = e.layer;
       const popupContent = `

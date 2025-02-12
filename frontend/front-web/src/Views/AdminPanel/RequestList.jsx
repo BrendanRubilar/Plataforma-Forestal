@@ -9,11 +9,7 @@ const RequestList = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const navigate = useNavigate();
 
-  // Para paginación puedes agregar estados y lógica por cada lista; aquí se muestra sin paginar ambas.
-  // Si deseas paginación individual, puedes replicar la lógica de currentPage y requestsPerPage.
-
   useEffect(() => {
-    // Cargar polygon submissions
     fetch('http://localhost:8000/polygon_submissions/')
       .then(response => response.json())
       .then(data => setPolygonSubmissions(data))
@@ -21,7 +17,6 @@ const RequestList = () => {
   }, []);
 
   useEffect(() => {
-    // Cargar study requests usando token en headers
     const token = localStorage.getItem('token');
     fetch('http://localhost:8000/layer_study_requests/', {
       headers: {
@@ -38,7 +33,6 @@ const RequestList = () => {
     setSearchTerm(e.target.value);
   };
 
-  // Filtro sencillo basado en user_id (puedes adaptarlo según tus necesidades)
   const filteredPolygonSubmissions = polygonSubmissions.filter(request =>
     request.user_id.toString().includes(searchTerm)
   );
@@ -47,12 +41,10 @@ const RequestList = () => {
   );
 
   const handlePolygonClick = (id) => {
-    // Navega a la vista de detalle para polygon submissions
     navigate(`/terrain/${id}`);
   };
 
   const handleStudyClick = (id) => {
-    // Navega a la vista de detalle para study requests
     navigate(`/study/${id}`);
   };
 
