@@ -222,7 +222,7 @@ const SearchByMap = ({ region, setRegion }) => {
         layer.setStyle({ color: colors[colorIndex] });
         colorIndex = (colorIndex + 1) % colors.length;
       }, 70);
-      setTimeout(() => clearInterval(interval), 700);
+      
     };
   
     changeColor(layer);
