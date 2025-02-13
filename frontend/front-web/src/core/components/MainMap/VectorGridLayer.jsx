@@ -14,7 +14,14 @@ const VectorGridLayer = ({ url, onPolygonClick }) => {
   };
 
   useEffect(() => {
+
+    if (!map.getPane('vectorGridPane')) {
+      map.createPane('vectorGridPane');
+      map.getPane('vectorGridPane').style.zIndex = 650;
+    }
+
     const vectorGrid = L.vectorGrid.protobuf(url, {
+      pane: 'vectorGridPane', 
       vectorTileLayerStyles: {
         Maule: {
           weight: 2,

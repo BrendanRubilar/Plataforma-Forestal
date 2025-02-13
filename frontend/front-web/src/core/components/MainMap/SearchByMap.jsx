@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from 'react';
-import { MapContainer, TileLayer, FeatureGroup, useMapEvents } from 'react-leaflet';
+import { MapContainer, TileLayer, FeatureGroup, useMapEvents,LayersControl} from 'react-leaflet';
 import { EditControl } from 'react-leaflet-draw';
 import VectorGridLayer from './VectorGridLayer';
 import Papa from 'papaparse';
@@ -243,51 +243,61 @@ const SearchByMap = ({ region, setRegion }) => {
       </div>
 
       <MapContainer 
-        center={[-36.8201, -73.0444]} 
-        ref={mapRef} 
-        zoom={14} 
-        minZoom={3} 
-        maxZoom={14} 
-        style={{ height: "100vh", width: "100%" }}>
-
-        <TileLayer
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+    center={[-36.8201, -73.0444]} 
+    ref={mapRef} 
+    zoom={14} 
+    minZoom={3} 
+    maxZoom={14} 
+    style={{ height: "100vh", width: "100%" }}
+  >
+    <LayersControl position="topright">
+      <LayersControl.BaseLayer checked name="Vista ESRI">
+        <TileLayer 
+          url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+          attribution="Tiles © Esri"
         />
-        <CustomZoomControl />
+      </LayersControl.BaseLayer>
+      <LayersControl.BaseLayer name="Vista OpenStreetMap">
+        <TileLayer 
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          attribution="&copy; OpenStreetMap contributors"
+        />
+      </LayersControl.BaseLayer>
+    </LayersControl>
 
-        <ZoomHandler />
-        {zoomLevel === 14 && selectedRegions.map((url) => (
-          <VectorGridLayer 
-          key={url} 
-          url={url} 
-          onPolygonClick={handlePolygonClick} />
-        ))}
-
-        {regions.map((region) => (
-          selectedRegions.includes(region.url) && markers[region.name] && zoomLevel !== 14 && (
-            <MemoizedMarkerClusterGroup key={region.name} markers={markers[region.name]} />
-          )
-        ))}
-
-        <FeatureGroup ref={featureGroupRef}>
-          <EditControl
-            position="topright"
-            onCreated={handleCreated}
-            draw={{
-              rectangle: false,
-              circle: false,
-              circlemarker: false,
-              marker: false,
-              polyline: false,
-              polygon: true,
-            }}
-            edit={{
-              featureGroup: featureGroupRef.current,
-            }}
-          />
-        </FeatureGroup>
-      </MapContainer>
-
+    <CustomZoomControl />
+    <ZoomHandler />
+    {zoomLevel === 14 && selectedRegions.map((url) => (
+      <VectorGridLayer 
+        key={url} 
+        url={url} 
+        onPolygonClick={handlePolygonClick} 
+      />
+    ))}
+    {regions.map((region) => (
+      selectedRegions.includes(region.url) && markers[region.name] && zoomLevel !== 14 && (
+        <MemoizedMarkerClusterGroup key={region.name} markers={markers[region.name]} />
+      )
+    ))}
+    <FeatureGroup ref={featureGroupRef}>
+      <EditControl
+        position="topright"
+        onCreated={handleCreated}
+        draw={{
+          rectangle: false,
+          circle: false,
+          circlemarker: false,
+          marker: false,
+          polyline: false,
+          polygon: true,
+        }}
+        edit={{
+          featureGroup: featureGroupRef.current,
+        }}
+      />
+    </FeatureGroup>
+  </MapContainer>
+  
       <div className="sidebar">
 
         <div className='title-bar'>
