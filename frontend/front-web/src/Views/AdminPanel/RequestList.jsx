@@ -59,7 +59,7 @@ const RequestList = () => {
       />
 
       <section>
-        <h2>Polygon Submissions</h2>
+        <h2>Validación de plantaciones</h2>
         <div className="cards-container">
           {filteredPolygonSubmissions.map(request => (
             <div 
@@ -78,7 +78,7 @@ const RequestList = () => {
       </section>
 
       <section>
-        <h2>Study Requests</h2>
+        <h2>Solicitudes de estudio</h2>
         <div className="cards-container">
           {filteredStudyRequests.map(request => (
             <div 

@@ -40,7 +40,12 @@
 
 .menu-characteristics {
     font-size: 14px;
-    color: #a7a5a5;
+    color: #ffffff;
+}
+
+.menu-buttons-text {
+    font-size: 16px;
+    color: #ffffff;
 }
 
 .menu-buttons {

@@ -7,31 +7,41 @@ const VectorGridStudy = ({ layer_id, url, coordinate }) => {
   const map = useMap();
 
   useEffect(() => {
-
     if (coordinate && coordinate.lat && coordinate.lng) {
-      map.setView([coordinate.lat, coordinate.lng], 14); 
+      map.setView([coordinate.lat, coordinate.lng], 14);
       console.log(layer_id);
     }
-    
+
+    if (!map.getPane('vectorGridPane')) {
+      map.createPane('vectorGridPane');
+      map.getPane('vectorGridPane').style.zIndex = 650;
+    }
+
+    const matchedStyle = {
+      weight: 2,
+      color: 'blue',
+      opacity: 1,
+      stroke: true,
+    };
+
+    const invisibleStyle = {
+      weight: 0,
+      opacity: 0,
+      fillOpacity: 0,
+      interactive: false,
+    };
+
     const vectorGrid = L.vectorGrid.protobuf(url, {
-      filter: (feature) => {
-        return feature.properties &&
-               feature.properties.Id &&
-               feature.properties.Id.toString() === layer_id.toString();
-      },
-      biobiocapa: {
-        default: {
-          weight: 2,
-          color: 'blue',
-          opacity: 1,
-          fillColor: 'blue',
-          fillOpacity: 1,
-          fill: true,
-          stroke: true,
+      pane: 'vectorGridPane', 
+      vectorTileLayerStyles: {
+        biobiocapa: (properties, zoom) => {
+          if (properties.Id && properties.Id.toString() === layer_id.toString()) {
+            return matchedStyle;
+          }
+          return invisibleStyle;
         },
       },
       interactive: true,
-
     });
 
     vectorGrid.on('click', (e) => {
@@ -46,6 +56,14 @@ const VectorGridStudy = ({ layer_id, url, coordinate }) => {
         .setLatLng(e.latlng)
         .setContent(popupContent)
         .openOn(map);
+    });
+
+    vectorGrid.on('mouseover', (e) => {
+      e.layer.setStyle({ color: 'red' });
+    });
+
+    vectorGrid.on('mouseout', (e) => {
+      e.layer.setStyle({ color: 'blue'});
     });
 
     vectorGrid.addTo(map);

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, Popup, LayersControl } from 'react-leaflet';
 import VectorGridStudy from './VectorGridStudy';
 import 'leaflet/dist/leaflet.css';
 
@@ -9,7 +9,6 @@ const StudyRequest = ({ id }) => {
   const token = localStorage.getItem('token');
 
   useEffect(() => {
-    console.log('Ejecutando useEffect, id:', id, 'token:', token);
     if (!id) {
       setLoading(false);
       return;
@@ -27,7 +26,6 @@ const StudyRequest = ({ id }) => {
         return response.json();
       })
       .then(data => {
-        console.log('Data recibida:', data);
         setStudyData(data);
         setLoading(false);
       })
@@ -40,7 +38,6 @@ const StudyRequest = ({ id }) => {
   if (loading) return <div>Cargando...</div>;
   if (!studyData) return <div>No se encontró información para este estudio.</div>;
 
-  // Construye la coordenada a partir de x_coord y y_coord
   const coordinate = {
     lat: studyData.y_coord,
     lng: studyData.x_coord,
@@ -56,11 +53,20 @@ const StudyRequest = ({ id }) => {
         maxZoom={14}
         style={{ height: "100vh", width: "100%" }}
       >
-        <TileLayer
-          url="http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          attribution="&copy; OpenStreetMap contributors"
-        />
-        {/* Marcador simple en la coordenada */}
+        <LayersControl position="topright">
+          <LayersControl.BaseLayer name="OpenStreetMap" checked>
+            <TileLayer
+              url="http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+              attribution="&copy; OpenStreetMap contributors"
+            />
+          </LayersControl.BaseLayer>
+          <LayersControl.BaseLayer name="ESRI World Imagery">
+            <TileLayer
+              url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+              attribution="Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community"
+            />
+          </LayersControl.BaseLayer>
+        </LayersControl>
         <Marker position={[coordinate.lat, coordinate.lng]}>
           <Popup>Ubicación del estudio.</Popup>
         </Marker>
