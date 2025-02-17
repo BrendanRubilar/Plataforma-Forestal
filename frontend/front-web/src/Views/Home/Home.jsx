@@ -1,64 +1,57 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Container, Row, Col, Form } from 'react-bootstrap';
 import './home.css';
 import Footer from '../../core/components/NavBar_Footer/Footer.jsx';
-import { useNavigate } from 'react-router-dom';
 
 const Home = () => {
-    const [index, setIndex] = useState(0);
-    const [searchQuery, setSearchQuery] = useState("");
-
-    const handleSelect = (selectedIndex) => {
-        setIndex(selectedIndex);
-    };
-
-    const handlePrev = () => {
-        setIndex((prevIndex) => (prevIndex - 1 + 3) % 3);
-    };
-
-    const handleNext = () => {
-        setIndex((prevIndex) => (prevIndex + 1) % 3);
-    };
-
-    useEffect(() => {
-        const timer = setInterval(() => {
-            setIndex((prevIndex) => (prevIndex + 1) % 3);
-        }, 5000);
-
-        return () => clearInterval(timer);
-    }, []);
-
-    const navigate = useNavigate();
-
-
-    const handleSearchChange = (e) => {
-        setSearchQuery(e.target.value);
-    };
 
     return (
-        <div className='main'>
-            <Container fluid className="home-container">
-
-                <Row className="my-4">
-                    <Col className="text-center">
-                        <h2>Terrenos Forestales Estratégicos, Un Activo Natural</h2>
-                    </Col>
-                </Row>
-
-                <Row className="my-4">
-                    <Col md={8} className="mx-auto">
-                        
-                            <div className="d-flex">
-
-                                <button type="button" className="search-button map-button" onClick={() => navigate('/search-map')}>Mapa</button>
-        
-
-                            </div>
-                        
-                    </Col>
-                </Row>
-
-            </Container>
+<div className="main">
+            <div className="home-container">
+                <div className="header my-4 text-center">
+                    <h2>Terrenos Forestales Estratégicos, Un Activo Natural</h2>
+                </div>
+      
+                <div className="featured-card-large my-4 mx-auto">
+                    <img
+                        className="feature-image-large"
+                        src="/images/mapa.png"
+                        alt="Funcionalidad Principal"
+                    />
+                    <h2>Búsqueda de plantaciones forestales</h2>
+                    <p>Mapa interactivo con múltiples herramientas.</p>
+                </div>
+             
+                <div className="feature-grid my-4 mx-auto">
+                    <div className="feature-card">
+                        <img
+                            className="feature-image"
+                            src="/images/marcadores.png"
+                            alt="Funcionalidad 1"
+                        />
+                        <h3>Cantidad por zona</h3>
+                        <p>Marcadores en tiempo real de plantaciones por zona.</p>
+                    </div>
+                    <div className="feature-card">
+                        <img
+                            className="feature-image"
+                            src="/images/info.png"
+                            alt="Funcionalidad 2"
+                        />
+                        <h3>Solicitudes</h3>
+                        <p>Solicita documentos técnicos o estudios.</p>
+                    </div>
+                    <div className="feature-card">
+                        <img
+                            className="feature-image"
+                            src="/images/detail.png"
+                            alt="Funcionalidad 3"
+                        />
+                        <h3>Vista a detalle</h3>
+                        <p>Información detallada de plantaciones forestales.</p>
+                    </div>
+                </div>
+            </div>
             <Footer />
         </div>
     );

@@ -339,7 +339,6 @@ const SearchByMap = ({ region, setRegion }) => {
     ))}
         {regions.map((region) => (
           selectedRegions.includes(region.url) && markers[region.name] && zoomLevel !== 14 && (
-            // Se filtran los marcadores según las especies (si no se filtra, se muestran todos)
             <MemoizedMarkerClusterGroup 
               key={region.name} 
               markers={markers[region.name].filter(marker => 

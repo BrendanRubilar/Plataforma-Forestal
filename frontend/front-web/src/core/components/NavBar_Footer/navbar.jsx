@@ -41,7 +41,7 @@ export default function AppNavbar() {
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="me-auto">
-            <Nav.Link href="/">Inicio</Nav.Link>
+            <Nav.Link href="/search-map">Mapa</Nav.Link>
             <Nav.Link href="/admin">Admin Panel</Nav.Link>
 
           </Nav>
