@@ -150,10 +150,18 @@ const VectorGridLayer = ({ url, onPolygonClick }) => {
         .setContent(popupContent)
         .openOn(map);
       
-      document.getElementById('detailsButton').addEventListener('click', () => {
-        handleNavigate(properties.Id);
-      });
-      
+        document.getElementById('detailsButton').addEventListener('click', () => {
+          // Navega a IdInDetail, pasando en state la url y las coordenadas junto al id
+          navigate(`/plantaciones/${properties.Id}`, { 
+            state: { 
+              url: url,
+              polygonId: properties.Id,
+              xCoord: properties.xCoords,
+              yCoord: properties.yCoords 
+            }
+          });
+        });
+        
       document.getElementById('studyButton').addEventListener('click', () => {
         const payload = {
           layer_id: properties.Id.toString(),
