@@ -49,3 +49,4 @@ const MemoizedMarkerClusterGroup = memo(({ markers }) => {
 });
 
 export default MemoizedMarkerClusterGroup;
+

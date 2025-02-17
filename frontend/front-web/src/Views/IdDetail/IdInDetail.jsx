@@ -5,7 +5,6 @@ import "./idindetail.css";
 import VectorGridLayerStudy from "../../core/components/AdminPanel/VectorGridStudy.jsx";
 
 import "leaflet.vectorgrid";
-import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import {
   MapContainer,

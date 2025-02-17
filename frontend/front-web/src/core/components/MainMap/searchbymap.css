@@ -126,3 +126,32 @@
 .confirmation-container button:hover {
   background-color: #2c6a5a;
 }
+
+/* Ajuste para que el filtro de especie aparezca sobre el mapa */
+.species-filter-container {
+  position: absolute;
+  z-index: 1000;
+  top: 80px; /* posición ajustable */
+  right: 20px; /* posición ajustable */
+  background-color: rgba(255, 255, 255, 0.95);
+  padding: 10px;
+  border-radius: 8px;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.species-checkbox-label {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.species-checkbox-label input {
+  margin-right: 10px;
+}
+
+.species-checkbox-label span {
+  font-size: 16px;
+  color: #333;
+}

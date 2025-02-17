@@ -10,6 +10,34 @@ import { useNavigate } from 'react-router-dom';
 import 'leaflet-draw/dist/leaflet.draw.css';
 import './searchbymap.css';
 
+const treeSpeciesOptions = [
+  "Eucalyptus globulus",
+  "Eucalyptus nitens",
+  "Pinus radiata",
+  "Gevuina avellana",
+  "Eucalyptus delegatensis",
+  "Eucalyptus spp.",
+  "Pinus ponderosa",
+  "Pinus muricata",
+  "Pseudotsuga menziesii",
+  "Acacia spp.",
+  "Acacia dealbata",
+  "Quillaja saponaria",
+  "Populus spp.",
+  "Eucalyptus híbrido (nitens-globulus)",
+  "Eucalyptus regnans",
+  "Castanea sativa",
+  "Otras especies",
+  "Pinus spp.",
+  "Eucalyptus viminalis:",
+  "Juglans spp.",
+  "Nothofagus alpina",
+  "Pinus pinaster",
+  "Acacia melanoxylon",
+  "Robinia pseudoacacia",
+  "Quercus spp."
+];
+
 const regionCoordinates = {
   "Arica y Parinacota": [-18.4783, -70.3126],
   "Tarapacá": [-20.2133, -70.1482],
@@ -52,6 +80,8 @@ const SearchByMap = ({ region, setRegion }) => {
   const [zoomLevel, setZoomLevel] = useState(14);
   const [drawnPolygon, setDrawnPolygon] = useState(null);
   const navigate = useNavigate();
+  const [selectedTreeSpecies, setSelectedTreeSpecies] = useState([]); 
+  const [showSpeciesFilter, setShowSpeciesFilter] = useState(false); 
 
   function removeDiacritics(str) {
     return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -143,6 +173,14 @@ const SearchByMap = ({ region, setRegion }) => {
         }
       });
     }
+  };
+
+  const handleTreeSpeciesToggle = (species) => {
+    setSelectedTreeSpecies((prevSelected) =>
+      prevSelected.includes(species)
+        ? prevSelected.filter(s => s !== species)
+        : [...prevSelected, species]
+    );
   };
 
   const handlePolygonClick = (properties) => {
@@ -239,8 +277,31 @@ const SearchByMap = ({ region, setRegion }) => {
           value={region}
           onChange={(e) => setRegion(e.target.value)}
         />
-        <button className='button'>Filtros</button>
+       <button
+          className="button"
+          onClick={() => setShowSpeciesFilter(prev => !prev)}
+        >
+          Filtros
+        </button>
       </div>
+
+      {/* Se muestra el filtro sobre el mapa solo si showSpeciesFilter es true */}
+      {showSpeciesFilter && (
+        <div className="species-filter-container">
+          <h3>Filtrar por especie</h3>
+          {treeSpeciesOptions.map((species) => (
+            <label key={species} className="species-checkbox-label">
+              <input
+                type="checkbox"
+                checked={selectedTreeSpecies.includes(species)}
+                onChange={() => handleTreeSpeciesToggle(species)}
+              />
+              <span>{species}</span>
+            </label>
+          ))}
+        </div>
+      )}
+
 
       <MapContainer 
     center={[-36.8201, -73.0444]} 
@@ -272,13 +333,21 @@ const SearchByMap = ({ region, setRegion }) => {
         key={url} 
         url={url} 
         onPolygonClick={handlePolygonClick} 
+        selectedTreeSpecies={selectedTreeSpecies}
+
       />
     ))}
-    {regions.map((region) => (
-      selectedRegions.includes(region.url) && markers[region.name] && zoomLevel !== 14 && (
-        <MemoizedMarkerClusterGroup key={region.name} markers={markers[region.name]} />
-      )
-    ))}
+        {regions.map((region) => (
+          selectedRegions.includes(region.url) && markers[region.name] && zoomLevel !== 14 && (
+            // Se filtran los marcadores según las especies (si no se filtra, se muestran todos)
+            <MemoizedMarkerClusterGroup 
+              key={region.name} 
+              markers={markers[region.name].filter(marker => 
+                selectedTreeSpecies.length === 0 || selectedTreeSpecies.includes(marker.info)
+              )} 
+            />
+          )
+        ))}
     <FeatureGroup ref={featureGroupRef}>
       <EditControl
         position="topright"
@@ -300,7 +369,7 @@ const SearchByMap = ({ region, setRegion }) => {
   
       <div className="sidebar">
 
-        <div className='title-bar'>
+        <div className='title-bar' onClick={() => navigate('/')} style={{ cursor: 'pointer' }}>
           <img src="/logo.png" alt="Logo" className="logo" />
           <h1>Forest Trading</h1>
         </div>

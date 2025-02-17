@@ -1,137 +1,75 @@
-import { useEffect} from 'react';
-import { useMap } from 'react-leaflet';
-import 'leaflet.vectorgrid';
-import L from 'leaflet';
-import { useNavigate } from 'react-router-dom';
+import { useEffect } from "react";
+import { useMap } from "react-leaflet";
+import "leaflet.vectorgrid";
+import L from "leaflet";
+import { useNavigate } from "react-router-dom";
 
-const VectorGridLayer = ({ url, onPolygonClick }) => {
+const VectorGridLayer = ({ url, onPolygonClick, selectedTreeSpecies }) => {
   const map = useMap();
   const navigate = useNavigate();
-  
 
   const handleNavigate = (id) => {
     navigate(`/plantaciones/${id}`);
   };
 
   useEffect(() => {
-
-    if (!map.getPane('vectorGridPane')) {
-      map.createPane('vectorGridPane');
-      map.getPane('vectorGridPane').style.zIndex = 650;
+    if (!map.getPane("vectorGridPane")) {
+      map.createPane("vectorGridPane");
+      map.getPane("vectorGridPane").style.zIndex = 650;
     }
+    
+    // Definición de estilos base
+    const blueStyle = {
+      weight: 2,
+      color: "blue",
+      opacity: 1,
+      fillColor: "blue",
+      fillOpacity: 1,
+      fill: true,
+      stroke: true,
+    };
+    const blackStyle = {
+      weight: 2,
+      color: "black",
+      opacity: 1,
+      fillColor: "blue",
+      fillOpacity: 1,
+      fill: true,
+      stroke: true,
+    };
+
+    // Función auxiliar que devuelve el estilo invisible si no cumple el filtro
+    const filterStyle = (baseStyle) => (properties, zoom) => {
+      // Si hay especies seleccionadas, solo muestra aquellas que coincidan.
+      if (selectedTreeSpecies && selectedTreeSpecies.length > 0) {
+        if (!selectedTreeSpecies.includes(properties.Especie1)) {
+          return { weight: 0, fillOpacity: 0, opacity: 0, interactive: false };
+        }
+      }
+      return baseStyle;
+    };
 
     const vectorGrid = L.vectorGrid.protobuf(url, {
-      pane: 'vectorGridPane', 
+      pane: "vectorGridPane",
       vectorTileLayerStyles: {
-        Maule: {
-          weight: 2,
-          color: 'blue',
-          opacity: 1,
-          fillColor: 'blue',
-          fillOpacity: 1,
-          fill: true,
-          stroke: true,
-        },
-        Metropolitana: {
-          weight: 2,
-          color: 'blue',
-          opacity: 1,
-          fillColor: 'blue',
-          fillOpacity: 1,
-          fill: true,
-          stroke: true,
-        },
-        LosRios: {
-          weight: 2,
-          color: 'blue',
-          opacity: 1,
-          fillColor: 'blue',
-          fillOpacity: 1,
-          fill: true,
-          stroke: true,
-        },
-        Araucania: {
-          weight: 2,
-          color: 'blue',
-          opacity: 1,
-          fillColor: 'blue',
-          fillOpacity: 1,
-          fill: true,
-          stroke: true,
-        },
-        Aysen: {
-          weight: 2,
-          color: 'blue',
-          opacity: 1,
-          fillColor: 'blue',
-          fillOpacity: 1,
-          fill: true,
-          stroke: true,
-        },
-        biobiocapa: {
-          weight: 2,
-          color: 'black',
-          opacity: 1,
-          fillColor: 'blue',
-          fillOpacity: 1,
-          fill: true,
-          stroke: true,
-        },
-        Coquimbo: {
-          weight: 2,
-          color: 'blue',
-          opacity: 1,
-          fillColor: 'blue',
-          fillOpacity: 1,
-          fill: true,
-          stroke: true,
-        },
-        LosLagos: {
-          weight: 2,
-          color: 'blue',
-          opacity: 1,
-          fillColor: 'blue',
-          fillOpacity: 1,
-          fill: true,
-          stroke: true,
-        },
-        Ñuble: {
-          weight: 2,
-          color: 'blue',
-          opacity: 1,
-          fillColor: 'blue',
-          fillOpacity: 1,
-          fill: true,
-          stroke: true,
-        },
-        Ohiggins: {
-          weight: 2,
-          color: 'blue',
-          opacity: 1,
-          fillColor: 'blue',
-          fillOpacity: 1,
-          fill: true,
-          stroke: true,
-        },
-        Valparaiso: {
-          weight: 2,
-          color: 'blue',
-          opacity: 1,
-          fillColor: 'blue',
-          fillOpacity: 1,
-          fill: true,
-          stroke: true,
-        },
+        Maule: filterStyle(blueStyle),
+        Metropolitana: filterStyle(blueStyle),
+        LosRios: filterStyle(blueStyle),
+        Araucania: filterStyle(blueStyle),
+        Aysen: filterStyle(blueStyle),
+        biobiocapa: filterStyle(blackStyle),
+        Coquimbo: filterStyle(blueStyle),
+        LosLagos: filterStyle(blueStyle),
+        Ñuble: filterStyle(blueStyle),
+        Ohiggins: filterStyle(blueStyle),
+        Valparaiso: filterStyle(blueStyle),
       },
-
       interactive: true,
       clipTiles: false,
       buffer: 256,
-      
-
     });
-    vectorGrid.on('click', (e) => {
-      console.log(e.layer);
+
+    vectorGrid.on("click", (e) => {
       onPolygonClick(e.layer.properties);
       const { properties } = e.layer;
       const popupContent = `
@@ -145,56 +83,58 @@ const VectorGridLayer = ({ url, onPolygonClick }) => {
           <button class="btn btn-primary" id="studyButton">Solicitar estudio</button>
         </div>
       `;
-      L.popup()
-        .setLatLng(e.latlng)
-        .setContent(popupContent)
-        .openOn(map);
-      
-        document.getElementById('detailsButton').addEventListener('click', () => {
-          // Navega a IdInDetail, pasando en state la url y las coordenadas junto al id
-          navigate(`/plantaciones/${properties.Id}`, { 
-            state: { 
-              url: url,
-              polygonId: properties.Id,
-              xCoord: properties.xCoords,
-              yCoord: properties.yCoords 
-            }
-          });
+      L.popup().setLatLng(e.latlng).setContent(popupContent).openOn(map);
+
+      document.getElementById("detailsButton").addEventListener("click", () => {
+        navigate(`/plantaciones/${properties.Id}`, {
+          state: {
+            url: url,
+            polygonId: properties.Id,
+            xCoord: properties.xCoords,
+            yCoord: properties.yCoords,
+          },
         });
-        
-      document.getElementById('studyButton').addEventListener('click', () => {
+      });
+
+      document.getElementById("studyButton").addEventListener("click", () => {
         const payload = {
           layer_id: properties.Id.toString(),
           url: url,
           x_coord: properties.xCoords,
           y_coord: properties.yCoords,
         };
-        
-        const token = localStorage.getItem('token');
-        fetch('http://localhost:8000/submit_layer_study_request', {
-          method: 'POST',
+
+        const token = localStorage.getItem("token");
+        fetch("http://localhost:8000/submit_layer_study_request", {
+          method: "POST",
           headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
           },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
         })
-          .then(response => response.json())
-          .then(data => {
-            console.log('Envío exitoso:', data);
-          })
-          .catch(error => {
-            console.error('Error al enviar la solicitud de estudio:', error);
-          });
+          .then((response) => response.json())
+          .then((data) => console.log("Envío exitoso:", data))
+          .catch((error) => console.error("Error al enviar la solicitud de estudio:", error));
       });
     });
 
-    vectorGrid.on('mouseover', (e) => {
-      e.layer.setStyle({ color: 'red',fillColor: 'red',fillOpacity: 1,fill: true});
+    vectorGrid.on("mouseover", (e) => {
+      e.layer.setStyle({
+        color: "red",
+        fillColor: "red",
+        fillOpacity: 1,
+        fill: true,
+      });
     });
 
-    vectorGrid.on('mouseout', (e) => {
-      e.layer.setStyle({ color: 'black',fillColor: 'blue',fillOpacity: 1,fill: true });
+    vectorGrid.on("mouseout", (e) => {
+      e.layer.setStyle({
+        color: "black",
+        fillColor: "blue",
+        fillOpacity: 1,
+        fill: true,
+      });
     });
 
     vectorGrid.addTo(map);
@@ -202,7 +142,7 @@ const VectorGridLayer = ({ url, onPolygonClick }) => {
     return () => {
       map.removeLayer(vectorGrid);
     };
-  }, [map, url,onPolygonClick]);
+  }, [map, url, onPolygonClick, selectedTreeSpecies]);
 
   return null;
 };
