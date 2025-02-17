@@ -12,9 +12,9 @@ from fastapi import Query
 import models
 from models import User, Plantacion
 from database import engine, SessionLocal
-#import importThings
+import importThings
 
-#importThings.import_csv_to_db('./BioBioMarcadores.csv')
+importThings.import_csv_to_db('./BioBioMarcadores.csv')
 
 # Configuración de la aplicación
 SECRET_KEY = "your_secret_key"

@@ -163,7 +163,7 @@ const SearchByMap = ({ region, setRegion }) => {
   const handleCreated = (e) => {
     const layer = e.layer;
     const geoJson = layer.toGeoJSON();
-    // Usamos una variable local para asegurar que tenemos el GeoJSON correcto
+
     const currentGeoJson = geoJson;
     setDrawnPolygon(currentGeoJson);
   
@@ -176,13 +176,13 @@ const SearchByMap = ({ region, setRegion }) => {
         )
         .openOn(clickedLayer._map);
   
-      // Asignar el evento al botón después de renderizar el popup
+
       setTimeout(() => {
         const button = document.getElementById('detailsButton');
         if (button) {
           button.addEventListener('click', () => {
             const token = localStorage.getItem('token');
-            // Usamos currentGeoJson para asegurarnos de enviar el objeto correcto
+            
             fetch('http://localhost:8000/submit_polygon', {
               method: 'POST',
               headers: {
