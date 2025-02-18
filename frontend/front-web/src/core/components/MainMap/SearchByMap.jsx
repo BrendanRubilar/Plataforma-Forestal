@@ -2,9 +2,8 @@ import { useRef, useState, useEffect } from 'react';
 import { MapContainer, TileLayer, FeatureGroup, useMapEvents,LayersControl} from 'react-leaflet';
 import { EditControl } from 'react-leaflet-draw';
 import VectorGridLayer from './VectorGridLayer';
-import Papa from 'papaparse';
 import { useMap } from 'react-leaflet';
-import MemoizedMarkerClusterGroup from './MemoizedMarkerClusterGroup';
+import MarkerClusterer from './MarkerClusterGroup';
 import { useNavigate } from 'react-router-dom';
 
 import 'leaflet-draw/dist/leaflet.draw.css';
@@ -58,17 +57,17 @@ const regionCoordinates = {
 };
 
 const regions = [
-  { name: 'Araucania', url: 'http://localhost:8080/data/Araucania/{z}/{x}/{y}.pbf', csv: '/AraucaniaMarcadores.csv' },
-  { name: 'Aysen', url: 'http://localhost:8080/data/Aysen/{z}/{x}/{y}.pbf', csv: '/AysenMarcadores.csv' },
-  { name: 'BioBio2', url: 'http://localhost:8080/data/BioBio2/{z}/{x}/{y}.pbf', csv: '/BioBioMarcadores.csv' },
-  { name: 'Coquimbo', url: 'http://localhost:8080/data/Coquimbo/{z}/{x}/{y}.pbf', csv: '/CoquimboMarcadores.csv' },
-  { name: 'LosLagos', url: 'http://localhost:8080/data/LosLagos/{z}/{x}/{y}.pbf', csv: '/LosLagosMarcadores.csv' },
-  { name: 'LosRios', url: 'http://localhost:8080/data/LosRios/{z}/{x}/{y}.pbf', csv: '/LosRiosMarcadores.csv' },
-  { name: 'Maule', url: 'http://localhost:8080/data/Maule/{z}/{x}/{y}.pbf', csv: '/MauleMarcadores.csv' },
-  { name: 'Metropolitana', url: 'http://localhost:8080/data/Metropolitana/{z}/{x}/{y}.pbf', csv: '/MetropolitanaMarcadores.csv' },
-  { name: 'Ñuble', url: 'http://localhost:8080/data/Ñuble/{z}/{x}/{y}.pbf', csv: '/ÑubleMarcadores.csv' },
-  { name: 'Ohiggins', url: 'http://localhost:8080/data/Ohiggins/{z}/{x}/{y}.pbf', csv: '/OhigginsMarcadores.csv' },
-  { name: 'Valparaiso', url: 'http://localhost:8080/data/Valparaiso/{z}/{x}/{y}.pbf', csv: '/ValparaisoMarcadores.csv' },
+  { name: 'Araucania', url: 'http://localhost:8080/data/Araucania/{z}/{x}/{y}.pbf', csv: '/AraucaniaMarcadores.json' },
+  { name: 'Aysen', url: 'http://localhost:8080/data/Aysen/{z}/{x}/{y}.pbf', csv: '/AysenMarcadores.json' },
+  { name: 'BioBio2', url: 'http://localhost:8080/data/BioBio2/{z}/{x}/{y}.pbf', csv: '/marcadores2.json' },
+  { name: 'Coquimbo', url: 'http://localhost:8080/data/Coquimbo/{z}/{x}/{y}.pbf', csv: '/CoquimboMarcadores.json' },
+  { name: 'LosLagos', url: 'http://localhost:8080/data/LosLagos/{z}/{x}/{y}.pbf', csv: '/LosLagosMarcadores.json' },
+  { name: 'LosRios', url: 'http://localhost:8080/data/LosRios/{z}/{x}/{y}.pbf', csv: '/LosRiosMarcadores.json' },
+  { name: 'Maule', url: 'http://localhost:8080/data/Maule/{z}/{x}/{y}.pbf', csv: '/MauleMarcadores.json' },
+  { name: 'Metropolitana', url: 'http://localhost:8080/data/Metropolitana/{z}/{x}/{y}.pbf', csv: '/MetropolitanaMarcadores.json' },
+  { name: 'Ñuble', url: 'http://localhost:8080/data/Ñuble/{z}/{x}/{y}.pbf', csv: '/ÑubleMarcadores.json' },
+  { name: 'Ohiggins', url: 'http://localhost:8080/data/Ohiggins/{z}/{x}/{y}.pbf', csv: '/OhigginsMarcadores.json' },
+  { name: 'Valparaiso', url: 'http://localhost:8080/data/Valparaiso/{z}/{x}/{y}.pbf', csv: '/ValparaisoMarcadores.json' },
 ];
 
 const SearchByMap = ({ region, setRegion }) => {
@@ -124,11 +123,10 @@ const SearchByMap = ({ region, setRegion }) => {
   }, [region]);
 
   const loadMarkers = (region) => {
-    Papa.parse(region.csv, {
-      download: true,
-      header: true,
-      complete: (results) => {
-        const regionMarkers = results.data.map((row) => {
+    fetch(region.csv)
+      .then((response) => response.json())
+      .then((data) => {
+        const regionMarkers = data.map((row) => {
           const lat = parseFloat(row.yCoords);
           const lng = parseFloat(row.xCoords);
           if (!isNaN(lat) && !isNaN(lng)) {
@@ -139,16 +137,15 @@ const SearchByMap = ({ region, setRegion }) => {
             };
           }
           return null;
-        }).filter(marker => marker !== null);
+        }).filter((marker) => marker !== null);
         setMarkers((prevMarkers) => ({
           ...prevMarkers,
           [region.name]: regionMarkers,
         }));
-      },
-      error: (error) => {
-        console.error('Error loading CSV:', error);
-      }
-    });
+      })
+      .catch((error) => {
+        console.error('Error loading JSON:', error);
+      });
   };
 
   const handleRegionToggle = (region) => {
@@ -190,9 +187,15 @@ const SearchByMap = ({ region, setRegion }) => {
   };
 
   const ZoomHandler = () => {
+    const debouncedZoom = useRef(null);
     useMapEvents({
       zoomend: (e) => {
-        setZoomLevel(e.target.getZoom());
+        if (debouncedZoom.current) {
+          clearTimeout(debouncedZoom.current);
+        }
+        debouncedZoom.current = setTimeout(() => {
+          setZoomLevel(e.target.getZoom());
+        }, 200);
       },
     });
     return null;
@@ -337,16 +340,18 @@ const SearchByMap = ({ region, setRegion }) => {
 
       />
     ))}
-        {regions.map((region) => (
-          selectedRegions.includes(region.url) && markers[region.name] && zoomLevel !== 14 && (
-            <MemoizedMarkerClusterGroup 
-              key={region.name} 
-              markers={markers[region.name].filter(marker => 
-                selectedTreeSpecies.length === 0 || selectedTreeSpecies.includes(marker.info)
-              )} 
-            />
-          )
-        ))}
+{regions.map((region) => (
+  selectedRegions.includes(region.url) &&
+  markers[region.name] &&
+  markers[region.name].length > 0 &&
+  zoomLevel !== 14 && (
+    <MarkerClusterer 
+      key={region.name} 
+      markers={markers[region.name]} 
+      selectedTreeSpecies={selectedTreeSpecies} 
+    />
+  )
+))}
     <FeatureGroup ref={featureGroupRef}>
       <EditControl
         position="topright"
