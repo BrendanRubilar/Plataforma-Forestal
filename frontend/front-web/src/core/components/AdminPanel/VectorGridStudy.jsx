@@ -33,6 +33,7 @@ const VectorGridStudy = ({ layer_id, url, coordinate }) => {
 
     const vectorGrid = L.vectorGrid.protobuf(url, {
       pane: 'vectorGridPane', 
+      getFeatureId: (feature) => feature.properties.Id, 
       vectorTileLayerStyles: {
         biobiocapa: (properties, zoom) => {
           if (properties.Id && properties.Id.toString() === layer_id.toString()) {
@@ -58,13 +59,18 @@ const VectorGridStudy = ({ layer_id, url, coordinate }) => {
         .openOn(map);
     });
 
-    vectorGrid.on('mouseover', (e) => {
-      e.layer.setStyle({ color: 'red' });
+    vectorGrid.on("mouseover", (e) => {
+      const featureId = e.layer.properties.Id;
+      vectorGrid.setFeatureStyle(featureId, {
+        color: "red",
+      });
+    });
+    
+    vectorGrid.on("mouseout", (e) => {
+      const featureId = e.layer.properties.Id;
+      vectorGrid.resetFeatureStyle(featureId);
     });
 
-    vectorGrid.on('mouseout', (e) => {
-      e.layer.setStyle({ color: 'blue'});
-    });
 
     vectorGrid.addTo(map);
 
