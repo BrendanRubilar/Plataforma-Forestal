@@ -2,9 +2,11 @@ import { useEffect } from 'react';
 import { useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet.markercluster';
-
 import 'leaflet.markercluster/dist/MarkerCluster.css';
 import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
+import Chart from 'chart.js/auto';
+import ChartDataLabels from 'chartjs-plugin-datalabels';
+Chart.register(ChartDataLabels);
 
 const MarkerClusterer = ({ markers, selectedTreeSpecies }) => {
   const map = useMap();
@@ -12,19 +14,17 @@ const MarkerClusterer = ({ markers, selectedTreeSpecies }) => {
   useEffect(() => {
     const markerCluster = L.markerClusterGroup();
 
-    // Agregamos cada marcador al cluster y asignamos "info" en sus opciones.
     markers
-      .filter((marker) => 
-        selectedTreeSpecies.length === 0 || selectedTreeSpecies.includes(marker.info)
+      .filter(
+        (marker) =>
+          selectedTreeSpecies.length === 0 || selectedTreeSpecies.includes(marker.info)
       )
       .forEach((marker) => {
-        const leafletMarker = L.marker([marker.lat, marker.lng], { info: marker.info })
-          .bindPopup(marker.info);
+        const leafletMarker = L.marker([marker.lat, marker.lng], { info: marker.info }).bindPopup(marker.info);
         markerCluster.addLayer(leafletMarker);
       });
 
-    // Evento: cuando el mouse pase sobre un clúster.
-    markerCluster.on('clustermouseover', function(e) {
+    markerCluster.on('clustermouseover', function (e) {
       const childMarkers = e.layer.getAllChildMarkers();
       const total = childMarkers.length;
       const treeCounts = {};
@@ -37,21 +37,74 @@ const MarkerClusterer = ({ markers, selectedTreeSpecies }) => {
       const childTreePercentages = Object.entries(treeCounts).map(([tree, count]) => ({
         tree,
         percentage: ((count / total) * 100).toFixed(2),
+        count,
       }));
-      const popupContent = childTreePercentages
-        .map(({ tree, percentage }) => `<div>${tree}: ${percentage}%</div>`)
-        .join('');
+      
+      const canvasId = 'donutChart-' + new Date().getTime();
+
+      const popupContent = `<div style="width:300px;height:300px;">
+      <canvas id="${canvasId}" width="300" height="300"></canvas>
+    </div>`;
+
       e.layer.bindPopup(popupContent).openPopup();
+
+      setTimeout(() => {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        new Chart(ctx, {
+          type: 'doughnut',
+          data: {
+            labels: childTreePercentages.map(({ tree }) => tree),
+            datasets: [
+              {
+                data: childTreePercentages.map(({ count }) => count),
+                backgroundColor: [
+                  '#FF6384',
+                  '#36A2EB',
+                  '#FFCE56',
+                  '#4BC0C0',
+                  '#9966FF',
+                  '#FF9F40',
+                ],
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: true,
+                position: 'bottom',
+                labels: {
+                  boxWidth: 12,
+                  font: { size: 12 },
+                },
+              },
+              datalabels: {
+                color: 'white',
+                font: {
+                  weight: 'bold',
+                  size: 12,
+                },
+                formatter: (value, ctx) => {
+                  const percentage = childTreePercentages[ctx.dataIndex].percentage;
+                  return percentage + '%';
+                },
+              },
+            },
+          },
+        });
+      }, 50);
     });
 
-    // Evento: al salir el mouse, cerramos el popup.
-    markerCluster.on('clustermouseout', function(e) {
+    markerCluster.on('clustermouseout', function (e) {
       e.layer.closePopup();
     });
-    
+
     map.addLayer(markerCluster);
 
-    // Limpieza: remover el cluster cuando se desmonta el componente.
     return () => {
       map.removeLayer(markerCluster);
     };
