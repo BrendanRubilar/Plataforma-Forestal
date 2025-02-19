@@ -39,7 +39,7 @@ const MarkerClusterer = ({ markers, selectedTreeSpecies }) => {
         percentage: ((count / total) * 100).toFixed(2),
         count,
       }));
-      
+
       const canvasId = 'donutChart-' + new Date().getTime();
 
       const popupContent = `<div style="width:300px;height:300px;">
@@ -47,18 +47,36 @@ const MarkerClusterer = ({ markers, selectedTreeSpecies }) => {
     </div>`;
 
       e.layer.bindPopup(popupContent).openPopup();
-
       setTimeout(() => {
         const canvas = document.getElementById(canvasId);
         if (!canvas) return;
         const ctx = canvas.getContext('2d');
+      
+        // Seleccionamos el tipo de gráfico según la cantidad de especies
+        const chartType = childTreePercentages.length > 3 ? 'bar' : 'doughnut';
+        
+        // Si es gráfico de barras y hay más de 7 especies, agrupamos las menos representativas en 'Otros'
+        let displayData = childTreePercentages;
+        if (chartType === 'bar' && childTreePercentages.length > 7) {
+          // Ordenamos de mayor a menor
+          const sortedData = [...childTreePercentages].sort((a, b) => b.count - a.count);
+          const topSpecies = sortedData.slice(0, 3);
+          const others = sortedData.slice(3);
+          const othersCount = others.reduce((acc, cur) => acc + cur.count, 0);
+          const othersPercentage = ((othersCount / total) * 100).toFixed(2);
+          displayData = [
+            ...topSpecies,
+            { tree: 'Otros', percentage: othersPercentage, count: othersCount },
+          ];
+        }
+      
         new Chart(ctx, {
-          type: 'doughnut',
+          type: chartType,
           data: {
-            labels: childTreePercentages.map(({ tree }) => tree),
+            labels: displayData.map(({ tree }) => tree),
             datasets: [
               {
-                data: childTreePercentages.map(({ count }) => count),
+                data: displayData.map(({ count }) => count),
                 backgroundColor: [
                   '#FF6384',
                   '#36A2EB',
@@ -66,6 +84,8 @@ const MarkerClusterer = ({ markers, selectedTreeSpecies }) => {
                   '#4BC0C0',
                   '#9966FF',
                   '#FF9F40',
+                 
+                  '#8A89A6',
                 ],
               },
             ],
@@ -83,14 +103,19 @@ const MarkerClusterer = ({ markers, selectedTreeSpecies }) => {
                 },
               },
               datalabels: {
-                color: 'white',
+                color: chartType === 'bar' ? 'black' : 'white',
                 font: {
                   weight: 'bold',
                   size: 12,
                 },
                 formatter: (value, ctx) => {
-                  const percentage = childTreePercentages[ctx.dataIndex].percentage;
+                  const percentage = displayData[ctx.dataIndex].percentage;
                   return percentage + '%';
+                },
+                // Se muestran los porcentajes en gráfico de barras solo si hay 7 o menos especies
+                display: function(ctx) {
+             
+                  return true;
                 },
               },
             },

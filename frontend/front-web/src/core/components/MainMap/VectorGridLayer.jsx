@@ -8,17 +8,12 @@ const VectorGridLayer = ({ url, onPolygonClick, selectedTreeSpecies }) => {
   const map = useMap();
   const navigate = useNavigate();
 
-  const handleNavigate = (id) => {
-    navigate(`/plantaciones/${id}`);
-  };
-
   useEffect(() => {
     if (!map.getPane("vectorGridPane")) {
       map.createPane("vectorGridPane");
       map.getPane("vectorGridPane").style.zIndex = 650;
     }
     
-    // Definición de estilos base
     const blueStyle = {
       weight: 2,
       color: "blue",
@@ -38,9 +33,7 @@ const VectorGridLayer = ({ url, onPolygonClick, selectedTreeSpecies }) => {
       stroke: true,
     };
 
-    // Función auxiliar que devuelve el estilo invisible si no cumple el filtro
     const filterStyle = (baseStyle) => (properties, zoom) => {
-      // Si hay especies seleccionadas, solo muestra aquellas que coincidan.
       if (selectedTreeSpecies && selectedTreeSpecies.length > 0) {
         if (!selectedTreeSpecies.includes(properties.Especie1)) {
           return { weight: 0, fillOpacity: 0, opacity: 0, interactive: false };
@@ -51,6 +44,7 @@ const VectorGridLayer = ({ url, onPolygonClick, selectedTreeSpecies }) => {
 
     const vectorGrid = L.vectorGrid.protobuf(url, {
       pane: "vectorGridPane",
+      getFeatureId: (feature) => feature.properties.Id, 
       vectorTileLayerStyles: {
         Maule: filterStyle(blueStyle),
         Metropolitana: filterStyle(blueStyle),
@@ -120,21 +114,18 @@ const VectorGridLayer = ({ url, onPolygonClick, selectedTreeSpecies }) => {
     });
 
     vectorGrid.on("mouseover", (e) => {
-      e.layer.setStyle({
+      const featureId = e.layer.properties.Id;
+      vectorGrid.setFeatureStyle(featureId, {
         color: "red",
         fillColor: "red",
         fillOpacity: 1,
         fill: true,
       });
     });
-
+    
     vectorGrid.on("mouseout", (e) => {
-      e.layer.setStyle({
-        color: "black",
-        fillColor: "blue",
-        fillOpacity: 1,
-        fill: true,
-      });
+      const featureId = e.layer.properties.Id;
+      vectorGrid.resetFeatureStyle(featureId);
     });
 
     vectorGrid.addTo(map);
