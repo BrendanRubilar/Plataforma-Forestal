@@ -114,6 +114,14 @@ class LayerStudyRequestResponse(BaseModel):
     class Config:
         orm_mode = True
 
+class RequestResponse(BaseModel):
+    id: int
+    user_id: int
+    title: str
+    request_type: str 
+
+    class Config:
+        orm_mode = True
 
 # Funciones de utilidad
 def get_password_hash(password: str) -> str:
@@ -295,3 +303,36 @@ async def list_layer_study_requests(
 ):
     study_requests = db.query(models.LayerStudyRequest).all()
     return study_requests
+
+
+@app.get("/user_requests/", response_model=List[RequestResponse])
+async def get_user_requests(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    polygon_submissions = db.query(models.PolygonSubmission).filter(
+        models.PolygonSubmission.user_id == current_user.id
+    ).all()
+    layer_study_requests = db.query(models.LayerStudyRequest).filter(
+        models.LayerStudyRequest.user_id == current_user.id
+    ).all()
+
+    requests_list = []
+
+    for submission in polygon_submissions:
+        requests_list.append({
+            "id": submission.id,
+            "user_id": submission.user_id,
+            "title": "Consulta terreno",
+            "request_type": "polygon"
+        })
+
+    for study in layer_study_requests:
+        requests_list.append({
+            "id": study.id,
+            "user_id": study.user_id,
+            "title": "Consulta estudio",
+            "request_type": "study"
+        })
+
+    return requests_list

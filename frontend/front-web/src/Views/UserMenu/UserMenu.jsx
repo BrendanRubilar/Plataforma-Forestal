@@ -7,7 +7,7 @@ import Notifications from '../../core/components/UserMenu/Notifications.jsx';
 import Security from '../../core/components/UserMenu/Security.jsx';
 import Sessions from '../../core/components/UserMenu/Sessions.jsx'; 
 import BillPayment from '../../core/components/UserMenu/BillPayment.jsx';
-import PublicationsManager from '../../core/components/UserMenu/PublicationsManager.jsx';
+import PublicationsManager from '../../core/components/UserMenu/RequestManager.jsx';
 import { useNavigate } from 'react-router-dom';
 import "bootstrap-icons/font/bootstrap-icons.css";
 
@@ -58,7 +58,7 @@ const UserMenu = () => {
                 return <Sessions />;
             case 'Pagos y datos bancarios':
                 return <BillPayment />;
-            case 'Publicaciones creadas':
+            case 'Solicitudes creadas':
                 return <PublicationsManager />;
             default:
                 return <p>Selecciona una opción del menú para ver más detalles.</p>;
@@ -88,9 +88,9 @@ const UserMenu = () => {
                         </ul>
                     </div>
                     <div>
-                        <h3>Publicaciones</h3>
+                        <h3>Solicitudes</h3>
                         <ul>
-                            <li onClick={() => setSelectedMenu('Publicaciones creadas')}> <i className="bi bi-file-earmark"></i> Publicaciones creadas</li>
+                            <li onClick={() => setSelectedMenu('Solicitudes creadas')}> <i className="bi bi-file-earmark"></i> Solicitudes creadas</li>
                         </ul>
                     </div>
                 </aside>

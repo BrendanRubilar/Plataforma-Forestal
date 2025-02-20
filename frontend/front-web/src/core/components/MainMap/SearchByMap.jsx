@@ -5,7 +5,7 @@ import VectorGridLayer from './VectorGridLayer';
 import { useMap } from 'react-leaflet';
 import MarkerClusterer from './MarkerClusterGroup';
 import { useNavigate } from 'react-router-dom';
-
+import confetti from 'canvas-confetti';
 import 'leaflet-draw/dist/leaflet.draw.css';
 import './searchbymap.css';
 
@@ -207,7 +207,16 @@ const SearchByMap = ({ region, setRegion }) => {
 
     const currentGeoJson = geoJson;
     setDrawnPolygon(currentGeoJson);
-  
+
+    confetti({
+      particleCount: 150,
+      spread: 100,
+      origin: { y: 0.6 },
+      zIndex: 9999,
+      resize: true,
+      useWorker: false,
+    });
+    
     layer.on('click', (e) => {
       const clickedLayer = e.target;
       L.popup()
