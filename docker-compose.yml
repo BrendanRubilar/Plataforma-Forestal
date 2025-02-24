@@ -54,9 +54,9 @@ services:
     ports:
       - "8001:8001"
     command: >
-      uvicorn titiler.application.main:app --host 0.0.0.0 --port 8001 --workers 1
-    platform: linux/amd64
-    restart: unless-stopped
+      sh -c "uvicorn titiler.application.main:app --host 0.0.0.0 --port 8001 --workers 1 --header Access-Control-Allow-Origin:*"
+      platform: linux/amd64
+      restart: unless-stopped
 
 volumes:
   postgres_data: {}

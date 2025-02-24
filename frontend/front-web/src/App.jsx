@@ -10,7 +10,6 @@ import Register from './Views/UserMenu/Register.jsx';
 import UserMenu from './Views/UserMenu/UserMenu.jsx';
 import PasswordRecoveryPage from './Views/UserMenu/PasswordRecovery.jsx';
 import MapSearch from './Views/MainMap/MapSearch.jsx';
-import SentinelMap from './Views/Sentinel2/SentinelMap.jsx';
 import AdminPanel from './Views/AdminPanel/RequestList.jsx';
 import IdInDetail from './Views/IdDetail/IdInDetail.jsx';
 import TerrainDetail from './Views/AdminPanel/TerrainView.jsx';
@@ -35,7 +34,6 @@ return (
       <Route path="/user-menu" element={<UserMenu />} />
       <Route path="/password-recovery" element={<PasswordRecoveryPage />} />
       <Route path="/search-map" element={<MapSearch />} />
-      <Route path="/sentinel2" element={<SentinelMap />} />
       <Route path="/admin" element={<AdminPanel />} />
       <Route path="/plantaciones/:id" element={<IdInDetail/>} />
       <Route path="/terrain/:id" element={<TerrainDetail/>} />
