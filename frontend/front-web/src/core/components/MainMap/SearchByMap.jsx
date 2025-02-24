@@ -1,13 +1,19 @@
-import { useRef, useState, useEffect } from 'react';
-import { MapContainer, TileLayer, FeatureGroup, useMapEvents,LayersControl} from 'react-leaflet';
-import { EditControl } from 'react-leaflet-draw';
-import VectorGridLayer from './VectorGridLayer';
-import { useMap } from 'react-leaflet';
-import MarkerClusterer from './MarkerClusterGroup';
-import { useNavigate } from 'react-router-dom';
-import confetti from 'canvas-confetti';
-import 'leaflet-draw/dist/leaflet.draw.css';
-import './searchbymap.css';
+import { useRef, useState, useEffect } from "react";
+import {
+  MapContainer,
+  TileLayer,
+  FeatureGroup,
+  useMapEvents,
+  LayersControl,
+} from "react-leaflet";
+import { EditControl } from "react-leaflet-draw";
+import VectorGridLayer from "./VectorGridLayer";
+import { useMap } from "react-leaflet";
+import MarkerClusterer from "./MarkerClusterGroup";
+import { useNavigate } from "react-router-dom";
+import confetti from "canvas-confetti";
+import "leaflet-draw/dist/leaflet.draw.css";
+import "./searchbymap.css";
 
 const treeSpeciesOptions = [
   "Eucalyptus globulus",
@@ -34,40 +40,84 @@ const treeSpeciesOptions = [
   "Pinus pinaster",
   "Acacia melanoxylon",
   "Robinia pseudoacacia",
-  "Quercus spp."
+  "Quercus spp.",
 ];
 
 const regionCoordinates = {
   "Arica y Parinacota": [-18.4783, -70.3126],
-  "Tarapacá": [-20.2133, -70.1482],
-  "Antofagasta": [-23.6500, -70.4000],
-  "Atacama": [-27.3700, -70.3300],
-  "Coquimbo": [-29.9500, -71.3300],
-  "Valparaíso": [-33.0458, -71.6197],
-  "Metropolitana": [-33.4489, -70.6693],
+  Tarapacá: [-20.2133, -70.1482],
+  Antofagasta: [-23.65, -70.4],
+  Atacama: [-27.37, -70.33],
+  Coquimbo: [-29.95, -71.33],
+  Valparaíso: [-33.0458, -71.6197],
+  Metropolitana: [-33.4489, -70.6693],
   "O'Higgins": [-34.1654, -70.7399],
-  "Maule": [-35.4267, -71.6554],
-  "Ñuble": [-36.7226, -72.2400],
-  "Biobío": [-36.8201, -73.0444],
-  "Araucanía": [-38.7359, -72.5904],
+  Maule: [-35.4267, -71.6554],
+  Ñuble: [-36.7226, -72.24],
+  Biobío: [-36.8201, -73.0444],
+  Araucanía: [-38.7359, -72.5904],
   "Los Ríos": [-39.8196, -73.2452],
   "Los Lagos": [-41.4717, -72.9361],
-  "Aysén": [-45.5752, -72.0662],
-  "Magallanes": [-53.1638, -70.9171],
+  Aysén: [-45.5752, -72.0662],
+  Magallanes: [-53.1638, -70.9171],
 };
 
 const regions = [
-  { name: 'Araucania', url: 'http://localhost:8080/data/Araucania/{z}/{x}/{y}.pbf', csv: '/AraucaniaMarcadores.json' },
-  { name: 'Aysen', url: 'http://localhost:8080/data/Aysen/{z}/{x}/{y}.pbf', csv: '/AysenMarcadores.json' },
-  { name: 'BioBio2', url: 'http://localhost:8080/data/BioBio2/{z}/{x}/{y}.pbf', csv: '/marcadores2.json' },
-  { name: 'Coquimbo', url: 'http://localhost:8080/data/Coquimbo/{z}/{x}/{y}.pbf', csv: '/CoquimboMarcadores.json' },
-  { name: 'LosLagos', url: 'http://localhost:8080/data/LosLagos/{z}/{x}/{y}.pbf', csv: '/LosLagosMarcadores.json' },
-  { name: 'LosRios', url: 'http://localhost:8080/data/LosRios/{z}/{x}/{y}.pbf', csv: '/LosRiosMarcadores.json' },
-  { name: 'Maule', url: 'http://localhost:8080/data/Maule/{z}/{x}/{y}.pbf', csv: '/MauleMarcadores.json' },
-  { name: 'Metropolitana', url: 'http://localhost:8080/data/Metropolitana/{z}/{x}/{y}.pbf', csv: '/MetropolitanaMarcadores.json' },
-  { name: 'Ñuble', url: 'http://localhost:8080/data/Ñuble/{z}/{x}/{y}.pbf', csv: '/ÑubleMarcadores.json' },
-  { name: 'Ohiggins', url: 'http://localhost:8080/data/Ohiggins/{z}/{x}/{y}.pbf', csv: '/OhigginsMarcadores.json' },
-  { name: 'Valparaiso', url: 'http://localhost:8080/data/Valparaiso/{z}/{x}/{y}.pbf', csv: '/ValparaisoMarcadores.json' },
+  {
+    name: "Araucania",
+    url: "http://localhost:8080/data/Araucania/{z}/{x}/{y}.pbf",
+    csv: "/AraucaniaMarcadores.json",
+  },
+  {
+    name: "Aysen",
+    url: "http://localhost:8080/data/Aysen/{z}/{x}/{y}.pbf",
+    csv: "/AysenMarcadores.json",
+  },
+  {
+    name: "BioBio2",
+    url: "http://localhost:8080/data/BioBio2/{z}/{x}/{y}.pbf",
+    csv: "/marcadores2.json",
+  },
+  {
+    name: "Coquimbo",
+    url: "http://localhost:8080/data/Coquimbo/{z}/{x}/{y}.pbf",
+    csv: "/CoquimboMarcadores.json",
+  },
+  {
+    name: "LosLagos",
+    url: "http://localhost:8080/data/LosLagos/{z}/{x}/{y}.pbf",
+    csv: "/LosLagosMarcadores.json",
+  },
+  {
+    name: "LosRios",
+    url: "http://localhost:8080/data/LosRios/{z}/{x}/{y}.pbf",
+    csv: "/LosRiosMarcadores.json",
+  },
+  {
+    name: "Maule",
+    url: "http://localhost:8080/data/Maule/{z}/{x}/{y}.pbf",
+    csv: "/MauleMarcadores.json",
+  },
+  {
+    name: "Metropolitana",
+    url: "http://localhost:8080/data/Metropolitana/{z}/{x}/{y}.pbf",
+    csv: "/MetropolitanaMarcadores.json",
+  },
+  {
+    name: "Ñuble",
+    url: "http://localhost:8080/data/Ñuble/{z}/{x}/{y}.pbf",
+    csv: "/ÑubleMarcadores.json",
+  },
+  {
+    name: "Ohiggins",
+    url: "http://localhost:8080/data/Ohiggins/{z}/{x}/{y}.pbf",
+    csv: "/OhigginsMarcadores.json",
+  },
+  {
+    name: "Valparaiso",
+    url: "http://localhost:8080/data/Valparaiso/{z}/{x}/{y}.pbf",
+    csv: "/ValparaisoMarcadores.json",
+  },
 ];
 
 const SearchByMap = ({ region, setRegion }) => {
@@ -79,8 +129,8 @@ const SearchByMap = ({ region, setRegion }) => {
   const [zoomLevel, setZoomLevel] = useState(14);
   const [drawnPolygon, setDrawnPolygon] = useState(null);
   const navigate = useNavigate();
-  const [selectedTreeSpecies, setSelectedTreeSpecies] = useState([]); 
-  const [showSpeciesFilter, setShowSpeciesFilter] = useState(false); 
+  const [selectedTreeSpecies, setSelectedTreeSpecies] = useState([]);
+  const [showSpeciesFilter, setShowSpeciesFilter] = useState(false);
 
   function removeDiacritics(str) {
     return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -91,7 +141,7 @@ const SearchByMap = ({ region, setRegion }) => {
 
     useEffect(() => {
       const zoomControl = L.control.zoom({
-        position: 'bottomright'
+        position: "bottomright",
       });
       map.addControl(zoomControl);
 
@@ -104,9 +154,9 @@ const SearchByMap = ({ region, setRegion }) => {
   }
 
   useEffect(() => {
-    const token = localStorage.getItem('token');
+    const token = localStorage.getItem("token");
     if (!token) {
-      navigate('/login');
+      navigate("/login");
     }
   }, [navigate]);
 
@@ -114,10 +164,14 @@ const SearchByMap = ({ region, setRegion }) => {
     if (mapRef.current) {
       const finalRegion = region || "Biobío";
       const foundKey = Object.keys(regionCoordinates).find((key) =>
-        removeDiacritics(key).toLowerCase().includes(removeDiacritics(finalRegion).toLowerCase())
+        removeDiacritics(key)
+          .toLowerCase()
+          .includes(removeDiacritics(finalRegion).toLowerCase())
       );
       if (foundKey) {
-        mapRef.current.setView(regionCoordinates[foundKey], 7, { animate: true });
+        mapRef.current.setView(regionCoordinates[foundKey], 7, {
+          animate: true,
+        });
       }
     }
   }, [region]);
@@ -126,25 +180,27 @@ const SearchByMap = ({ region, setRegion }) => {
     fetch(region.csv)
       .then((response) => response.json())
       .then((data) => {
-        const regionMarkers = data.map((row) => {
-          const lat = parseFloat(row.yCoords);
-          const lng = parseFloat(row.xCoords);
-          if (!isNaN(lat) && !isNaN(lng)) {
-            return {
-              lat,
-              lng,
-              info: row.Especie1,
-            };
-          }
-          return null;
-        }).filter((marker) => marker !== null);
+        const regionMarkers = data
+          .map((row) => {
+            const lat = parseFloat(row.yCoords);
+            const lng = parseFloat(row.xCoords);
+            if (!isNaN(lat) && !isNaN(lng)) {
+              return {
+                lat,
+                lng,
+                info: row.Especie1,
+              };
+            }
+            return null;
+          })
+          .filter((marker) => marker !== null);
         setMarkers((prevMarkers) => ({
           ...prevMarkers,
           [region.name]: regionMarkers,
         }));
       })
       .catch((error) => {
-        console.error('Error loading JSON:', error);
+        console.error("Error loading JSON:", error);
       });
   };
 
@@ -163,8 +219,8 @@ const SearchByMap = ({ region, setRegion }) => {
     if (selectedRegions.length === regions.length) {
       setSelectedRegions([]);
     } else {
-      setSelectedRegions(regions.map(region => region.url));
-      regions.forEach(region => {
+      setSelectedRegions(regions.map((region) => region.url));
+      regions.forEach((region) => {
         if (!markers[region.name]) {
           loadMarkers(region);
         }
@@ -175,15 +231,14 @@ const SearchByMap = ({ region, setRegion }) => {
   const handleTreeSpeciesToggle = (species) => {
     setSelectedTreeSpecies((prevSelected) =>
       prevSelected.includes(species)
-        ? prevSelected.filter(s => s !== species)
+        ? prevSelected.filter((s) => s !== species)
         : [...prevSelected, species]
     );
   };
 
   const handlePolygonClick = (properties) => {
     setSelectedPolygon(properties);
-    console.log(properties)
-   
+    console.log(properties);
   };
 
   const ZoomHandler = () => {
@@ -216,8 +271,8 @@ const SearchByMap = ({ region, setRegion }) => {
       resize: true,
       useWorker: false,
     });
-    
-    layer.on('click', (e) => {
+
+    layer.on("click", (e) => {
       const clickedLayer = e.target;
       L.popup()
         .setLatLng(e.latlng)
@@ -225,79 +280,74 @@ const SearchByMap = ({ region, setRegion }) => {
           `<button class="btn btn-primary" id="detailsButton">Enviar solicitud</button>`
         )
         .openOn(clickedLayer._map);
-  
 
       setTimeout(() => {
-        const button = document.getElementById('detailsButton');
+        const button = document.getElementById("detailsButton");
         if (button) {
-          button.addEventListener('click', () => {
-            const token = localStorage.getItem('token');
-            
-            fetch('http://localhost:8000/submit_polygon', {
-              method: 'POST',
+          button.addEventListener("click", () => {
+            const token = localStorage.getItem("token");
+
+            fetch("http://localhost:8000/submit_polygon", {
+              method: "POST",
               headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
               },
-              body: JSON.stringify({ polygon: JSON.stringify(currentGeoJson) })
+              body: JSON.stringify({ polygon: JSON.stringify(currentGeoJson) }),
             })
-              .then(response => response.json())
-              .then(data => {
-                console.log('Envío exitoso:', data);
+              .then((response) => response.json())
+              .then((data) => {
+                console.log("Envío exitoso:", data);
               })
-              .catch(error => {
-                console.error('Error al enviar el polígono:', error);
+              .catch((error) => {
+                console.error("Error al enviar el polígono:", error);
               });
           });
         }
       }, 0);
     });
-  
+
     const changeColor = (layer) => {
       let colorIndex = 0;
       const colors = [
-        '#0000FF',
-        '#3300FF',
-        '#6600FF',
-        '#9900FF',
-        '#CC00FF',
-        '#FF00FF',
-        '#FF00CC',
-        '#FF0099',
-        '#FF0066',
-        '#FF0033',
-        '#FF0000'
+        "#0000FF",
+        "#3300FF",
+        "#6600FF",
+        "#9900FF",
+        "#CC00FF",
+        "#FF00FF",
+        "#FF00CC",
+        "#FF0099",
+        "#FF0066",
+        "#FF0033",
+        "#FF0000",
       ];
       const interval = setInterval(() => {
         layer.setStyle({ color: colors[colorIndex] });
         colorIndex = (colorIndex + 1) % colors.length;
       }, 70);
-      
     };
-  
+
     changeColor(layer);
   };
 
-
   return (
     <div className="map-container-2">
-
-      <div className='bar-container'>
+      <div className="bar-container">
         <input
           type="text"
           placeholder="Buscar por región..."
           value={region}
           onChange={(e) => setRegion(e.target.value)}
         />
-       <button
+        <button
           className="button"
-          onClick={() => setShowSpeciesFilter(prev => !prev)}
+          onClick={() => setShowSpeciesFilter((prev) => !prev)}
         >
           Filtros
         </button>
       </div>
 
-      {/* Se muestra el filtro sobre el mapa solo si showSpeciesFilter es true */}
       {showSpeciesFilter && (
         <div className="species-filter-container">
           <h3>Filtrar por especie</h3>
@@ -314,83 +364,87 @@ const SearchByMap = ({ region, setRegion }) => {
         </div>
       )}
 
+      <MapContainer
+        center={[-36.8201, -73.0444]}
+        ref={mapRef}
+        zoom={14}
+        minZoom={3}
+        maxZoom={14}
+        style={{ height: "100vh", width: "100%" }}
+      >
+        <LayersControl position="topright">
+          <LayersControl.BaseLayer checked name="Vista ESRI">
+            <TileLayer
+              url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+              attribution="Tiles © Esri"
+            />
+          </LayersControl.BaseLayer>
+          <LayersControl.BaseLayer name="Vista OpenStreetMap">
+            <TileLayer
+              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+              attribution="&copy; OpenStreetMap contributors"
+            />
+          </LayersControl.BaseLayer>
+        </LayersControl>
 
-      <MapContainer 
-    center={[-36.8201, -73.0444]} 
-    ref={mapRef} 
-    zoom={14} 
-    minZoom={3} 
-    maxZoom={14} 
-    style={{ height: "100vh", width: "100%" }}
-  >
-    <LayersControl position="topright">
-      <LayersControl.BaseLayer checked name="Vista ESRI">
-        <TileLayer 
-          url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
-          attribution="Tiles © Esri"
-        />
-      </LayersControl.BaseLayer>
-      <LayersControl.BaseLayer name="Vista OpenStreetMap">
-        <TileLayer 
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          attribution="&copy; OpenStreetMap contributors"
-        />
-      </LayersControl.BaseLayer>
-    </LayersControl>
+        <CustomZoomControl />
+        <ZoomHandler />
+        {zoomLevel === 14 &&
+          selectedRegions.map((url) => (
+            <VectorGridLayer
+              key={url}
+              url={url}
+              onPolygonClick={handlePolygonClick}
+              selectedTreeSpecies={selectedTreeSpecies}
+            />
+          ))}
+        {regions.map(
+          (region) =>
+            selectedRegions.includes(region.url) &&
+            markers[region.name] &&
+            markers[region.name].length > 0 &&
+            zoomLevel !== 14 && (
+              <MarkerClusterer
+                key={region.name}
+                markers={markers[region.name]}
+                selectedTreeSpecies={selectedTreeSpecies}
+              />
+            )
+        )}
+        <FeatureGroup ref={featureGroupRef}>
+          <EditControl
+            position="topright"
+            onCreated={handleCreated}
+            draw={{
+              rectangle: false,
+              circle: false,
+              circlemarker: false,
+              marker: false,
+              polyline: false,
+              polygon: true,
+            }}
+            edit={{
+              featureGroup: featureGroupRef.current,
+            }}
+          />
+        </FeatureGroup>
+      </MapContainer>
 
-    <CustomZoomControl />
-    <ZoomHandler />
-    {zoomLevel === 14 && selectedRegions.map((url) => (
-      <VectorGridLayer 
-        key={url} 
-        url={url} 
-        onPolygonClick={handlePolygonClick} 
-        selectedTreeSpecies={selectedTreeSpecies}
-
-      />
-    ))}
-{regions.map((region) => (
-  selectedRegions.includes(region.url) &&
-  markers[region.name] &&
-  markers[region.name].length > 0 &&
-  zoomLevel !== 14 && (
-    <MarkerClusterer 
-      key={region.name} 
-      markers={markers[region.name]} 
-      selectedTreeSpecies={selectedTreeSpecies} 
-    />
-  )
-))}
-    <FeatureGroup ref={featureGroupRef}>
-      <EditControl
-        position="topright"
-        onCreated={handleCreated}
-        draw={{
-          rectangle: false,
-          circle: false,
-          circlemarker: false,
-          marker: false,
-          polyline: false,
-          polygon: true,
-        }}
-        edit={{
-          featureGroup: featureGroupRef.current,
-        }}
-      />
-    </FeatureGroup>
-  </MapContainer>
-  
       <div className="sidebar">
-
-        <div className='title-bar' onClick={() => navigate('/')} style={{ cursor: 'pointer' }}>
+        <div
+          className="title-bar"
+          onClick={() => navigate("/")}
+          style={{ cursor: "pointer" }}
+        >
           <img src="/logo.png" alt="Logo" className="logo" />
           <h1>Forest Trading</h1>
         </div>
 
         <div className="region-checkbox-container">
           <button className="" onClick={handleSelectAll}>
-            {selectedRegions.length === regions.length ? 
-            'Desactivar todas las regiones' : 'Activar todas las regiones'}
+            {selectedRegions.length === regions.length
+              ? "Desactivar todas las regiones"
+              : "Activar todas las regiones"}
           </button>
           {regions.map((region) => (
             <label key={region.name} className="region-checkbox-label">
@@ -403,9 +457,7 @@ const SearchByMap = ({ region, setRegion }) => {
             </label>
           ))}
         </div>
-
       </div>
-      
     </div>
   );
 };

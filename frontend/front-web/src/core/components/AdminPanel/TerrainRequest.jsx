@@ -61,6 +61,9 @@ const PolygonMap = ({ polygonId }) => {
 
   if (!polygonSubmission) return <div>Loading...</div>;
   return (
+    <div>
+    <h2>Solicitud de terreno</h2>
+
     <MapContainer
       style={{ height: "100vh", width: "100%" }}
       center={[0, 0]}
@@ -104,6 +107,7 @@ const PolygonMap = ({ polygonId }) => {
       <GeoJSON data={polygonSubmission.polygon} />
       <FitBounds geojson={polygonSubmission.polygon} />
     </MapContainer>
+    </div>
   );
 };
 
