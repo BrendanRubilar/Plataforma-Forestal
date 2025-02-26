@@ -1,5 +1,6 @@
-from sqlalchemy import Boolean, Column, ForeignKey, Integer, String, Numeric, Text, TIMESTAMP, func
+from sqlalchemy import Boolean, Column, ForeignKey, Integer, String, Numeric, Text, TIMESTAMP, func,Float,DateTime
 from database import Base
+from datetime import datetime
 
 class Questions(Base):
     __tablename__ = 'questions'
@@ -44,6 +45,21 @@ class LayerStudyRequest(Base):
     user_id = Column(Integer, ForeignKey("users.id"))
     layer_id = Column(String)  
     url = Column(String)       
-    x_coord = Column(Numeric)  # Longitud (lng) 
-    y_coord = Column(Numeric)  # Latitud (lat) 
+    x_coord = Column(Numeric) 
+    y_coord = Column(Numeric) 
+    estado = Column(String, default="En espera")  
     submitted_at = Column(TIMESTAMP, server_default=func.now())
+
+class AcceptedLayerStudyRequest(Base):
+    __tablename__ = "accepted_layer_study_requests"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"))
+    layer_id = Column(String, index=True)
+    url = Column(String)
+    x_coord = Column(Float)
+    y_coord = Column(Float)
+    submitted_at = Column(DateTime, default=datetime.utcnow)
+    professional_encargado = Column(String)
+    fecha_realizacion_estudio = Column(String)
+    estado = Column(String, default="Estudio certificado")  

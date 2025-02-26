@@ -110,6 +110,7 @@ class LayerStudyRequestResponse(BaseModel):
     url: str
     x_coord: float
     y_coord: float
+    estado: str
     submitted_at: datetime
     class Config:
         orm_mode = True
@@ -122,6 +123,27 @@ class RequestResponse(BaseModel):
 
     class Config:
         orm_mode = True
+
+class AcceptStudyRequest(BaseModel):
+    professional_encargado: str
+    fecha_realizacion_estudio: str
+
+class AcceptedLayerStudyRequestResponse(BaseModel):
+    id: int
+    user_id: int
+    layer_id: str
+    url: str
+    x_coord: float
+    y_coord: float
+    submitted_at: datetime
+    professional_encargado: str
+    fecha_realizacion_estudio: str
+
+    class Config:
+        orm_mode = True
+
+class UpdateStudyRequest(BaseModel):
+    estado: str
 
 # Funciones de utilidad
 def get_password_hash(password: str) -> str:
@@ -296,6 +318,20 @@ async def get_layer_study_request_by_id(
         raise HTTPException(status_code=404, detail="Layer study request not found")
     return study_request
 
+@app.get("/layer_study_request/by_layer/{layer_id}", response_model=LayerStudyRequestResponse)
+async def get_layer_study_request_by_layer(
+    layer_id: str,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    study_request = db.query(models.LayerStudyRequest).filter(
+        models.LayerStudyRequest.layer_id == layer_id,
+        models.LayerStudyRequest.user_id == current_user.id
+    ).first()
+    if study_request is None:
+        raise HTTPException(status_code=404, detail="Layer study request not found")
+    return study_request
+
 @app.get("/layer_study_requests/", response_model=List[LayerStudyRequestResponse])
 async def list_layer_study_requests(
     db: Session = Depends(get_db),
@@ -336,3 +372,91 @@ async def get_user_requests(
         })
 
     return requests_list
+
+
+@app.get("/study_request_exists/{polygon_id}", response_model=dict)
+async def check_study_request_existence(
+    polygon_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    """
+    Verifica si ya existe una solicitud de estudio para el polígono (layer_id)
+    que se pasa por parámetro, filtrando por el usuario autenticado.
+    Retorna {"exists": True} si ya existe y {"exists": False} en caso contrario.
+    """
+    exists = db.query(models.LayerStudyRequest).filter(
+        models.LayerStudyRequest.layer_id == str(polygon_id),
+        models.LayerStudyRequest.user_id == current_user.id
+    ).first() is not None
+
+    return {"exists": exists}
+
+@app.put("/accept_layer_study_request/{id}", response_model=AcceptedLayerStudyRequestResponse)
+async def accept_layer_study_request(
+    id: int,
+    accepted_data: AcceptStudyRequest,  
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+
+    study_request = db.query(models.LayerStudyRequest).filter(
+        models.LayerStudyRequest.id == id,
+        models.LayerStudyRequest.user_id == current_user.id
+    ).first()
+    if study_request is None:
+        raise HTTPException(status_code=404, detail="Layer study request not found")
+    
+    accepted_request = models.AcceptedLayerStudyRequest(
+        user_id=current_user.id,
+        layer_id=study_request.layer_id,
+        url=study_request.url,
+        x_coord=study_request.x_coord,
+        y_coord=study_request.y_coord,
+        professional_encargado=accepted_data.professional_encargado,
+        fecha_realizacion_estudio=accepted_data.fecha_realizacion_estudio,
+        estado="Estudio certificado"
+    )
+    db.add(accepted_request)
+    db.delete(study_request)
+    db.commit()
+    db.refresh(accepted_request)
+    return accepted_request
+
+@app.put("/update_layer_study_request/{id}", response_model=LayerStudyRequestResponse)
+async def update_layer_study_request(
+    id: int,
+    updated_data: UpdateStudyRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    study_request = db.query(models.LayerStudyRequest).filter(
+        models.LayerStudyRequest.id == id,
+        models.LayerStudyRequest.user_id == current_user.id
+    ).first()
+
+    if study_request is None:
+        raise HTTPException(status_code=404, detail="Study request not found")
+    
+    study_request.estado = updated_data.estado
+    db.commit()
+    db.refresh(study_request)
+    return study_request
+
+
+@app.get("/study_done/{polygon_id}", response_model=dict)
+async def study_done(
+    polygon_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    """
+    Verifica si ya se ha aceptado la solicitud de estudio para el polígono (layer_id) dado.
+    Retorna {"done": True} si ya existe un estudio aceptado para ese polígono y {"done": False} en caso contrario.
+    """
+    accepted_study = db.query(models.AcceptedLayerStudyRequest).filter(
+        models.AcceptedLayerStudyRequest.layer_id == str(polygon_id),
+        models.AcceptedLayerStudyRequest.user_id == current_user.id
+    ).first()
+    
+    return {"done": accepted_study is not None}

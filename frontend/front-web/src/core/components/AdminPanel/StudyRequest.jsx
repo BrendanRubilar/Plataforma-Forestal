@@ -15,7 +15,6 @@ const StudyRequest = ({ id }) => {
   const [loading, setLoading] = useState(true);
   const token = localStorage.getItem("token");
 
-  // Variables para Sentinel-2
   const sentinelWMS =
     "https://services.sentinel-hub.com/ogc/wms/59ade36c-076e-46b0-bf1e-12ffe7dd84a8";
   const ndviExpression = "((nir-red)/(nir%2Bred))";

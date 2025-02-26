@@ -13,7 +13,7 @@ const VectorGridLayer = ({ url, onPolygonClick, selectedTreeSpecies }) => {
       map.createPane("vectorGridPane");
       map.getPane("vectorGridPane").style.zIndex = 650;
     }
-    
+
     const blueStyle = {
       weight: 2,
       color: "blue",
@@ -44,7 +44,7 @@ const VectorGridLayer = ({ url, onPolygonClick, selectedTreeSpecies }) => {
 
     const vectorGrid = L.vectorGrid.protobuf(url, {
       pane: "vectorGridPane",
-      getFeatureId: (feature) => feature.properties.Id, 
+      getFeatureId: (feature) => feature.properties.Id,
       vectorTileLayerStyles: {
         Maule: filterStyle(blueStyle),
         Metropolitana: filterStyle(blueStyle),
@@ -62,55 +62,152 @@ const VectorGridLayer = ({ url, onPolygonClick, selectedTreeSpecies }) => {
       clipTiles: false,
       buffer: 256,
     });
-
     vectorGrid.on("click", (e) => {
       onPolygonClick(e.layer.properties);
       const { properties } = e.layer;
-      const popupContent = `
-        <div>
-          <h3>Información de plantación</h3>
-          <p><strong>Especie:</strong> ${properties.Especie1}</p>
-          <p><strong>Año de plantación:</strong> ${properties.Anio_plant}</p>
-          <p><strong>Superficie:</strong> ${properties.Superficie}</p>
-          <p><strong>Comuna:</strong> ${properties.Comuna}</p>
-          <button class="btn btn-primary" id="detailsButton">Detalles Técnicos</button>
-          <button class="btn btn-primary" id="studyButton">Solicitar estudio</button>
-        </div>
-      `;
-      L.popup().setLatLng(e.latlng).setContent(popupContent).openOn(map);
+      const token = localStorage.getItem("token");
 
-      document.getElementById("detailsButton").addEventListener("click", () => {
-        navigate(`/plantaciones/${properties.Id}`, {
-          state: {
-            url: url,
-            polygonId: properties.Id,
-            xCoord: properties.xCoords,
-            yCoord: properties.yCoords,
-          },
-        });
-      });
+      fetch(`http://localhost:8000/study_request_exists/${properties.Id}`, {
+        method: "GET",
+        headers: { Authorization: `Bearer ${token}` },
+      })
+        .then((response) => response.json())
+        .then((result) => {
+          if (result.exists) {
+            fetch(
+              `http://localhost:8000/layer_study_request/by_layer/${properties.Id}`,
+              {
+                method: "GET",
+                headers: { Authorization: `Bearer ${token}` },
+              }
+            )
+              .then((response) => response.json())
+              .then((studyRequest) => {
+                let estadoColor = "black";
+                if (studyRequest.estado === "En espera") {
+                  estadoColor = "red";
+                } else if (studyRequest.estado === "Preparando estudio") {
+                  estadoColor = "orange";
+                } else if (studyRequest.estado === "Realizando estudio") {
+                  estadoColor = "blue";
+                }
+                const popupContent = `
+                  <div>
+                    <h3>Información de plantación</h3>
+                    <p><strong>Especie:</strong> ${properties.Especie1}</p>
+                    <p><strong>Año de plantación:</strong> ${properties.Anio_plant}</p>
+                    <p><strong>Superficie:</strong> ${properties.Superficie}</p>
+                    <p><strong>Comuna:</strong> ${properties.Comuna}</p>
+                    <p><strong>Estado:</strong> <span style="color:${estadoColor};">${studyRequest.estado}</span></p>
+                  </div>
+                `;
+                L.popup()
+                  .setLatLng(e.latlng)
+                  .setContent(popupContent)
+                  .openOn(map);
+              })
+              .catch((error) =>
+                console.error(
+                  "Error al obtener la solicitud de estudio:",
+                  error
+                )
+              );
+          } else {
+            fetch(`http://localhost:8000/study_done/${properties.Id}`, {
+              method: "GET",
+              headers: { Authorization: `Bearer ${token}` },
+            })
+              .then((response) => response.json())
+              .then((studyStatus) => {
+                let popupContent;
+                if (studyStatus.done) {
+                  popupContent = `
+                    <div>
+                      <h3>Información de plantación</h3>
+                      <p><strong>Especie:</strong> ${properties.Especie1}</p>
+                      <p><strong>Año de plantación:</strong> ${properties.Anio_plant}</p>
+                      <p><strong>Superficie:</strong> ${properties.Superficie}</p>
+                      <p><strong>Comuna:</strong> ${properties.Comuna}</p>
+                      <button class="btn btn-primary" id="detailsButton">Detalles Técnicos</button>
+                    </div>
+                  `;
+                  L.popup()
+                    .setLatLng(e.latlng)
+                    .setContent(popupContent)
+                    .openOn(map);
+                  document
+                    .getElementById("detailsButton")
+                    .addEventListener("click", () => {
+                      navigate(`/plantaciones/${properties.Id}`, {
+                        state: {
+                          url: url,
+                          polygonId: properties.Id,
+                          xCoord: properties.xCoords,
+                          yCoord: properties.yCoords,
+                        },
+                      });
+                    });
+                } else {
+                  popupContent = `
+                    <div>
+                      <h3>Información de plantación</h3>
+                      <p><strong>Especie:</strong> ${properties.Especie1}</p>
+                      <p><strong>Año de plantación:</strong> ${properties.Anio_plant}</p>
+                      <p><strong>Superficie:</strong> ${properties.Superficie}</p>
+                      <p><strong>Comuna:</strong> ${properties.Comuna}</p>
+                      <button class="btn btn-primary" id="studyButton">Solicitar estudio</button>
+                    </div>
+                  `;
+                  L.popup()
+                    .setLatLng(e.latlng)
+                    .setContent(popupContent)
+                    .openOn(map);
+                  document
+                    .getElementById("studyButton")
+                    .addEventListener("click", () => {
+                      const payload = {
+                        layer_id: properties.Id.toString(),
+                        url: url,
+                        x_coord: properties.xCoords,
+                        y_coord: properties.yCoords,
+                      };
 
-      document.getElementById("studyButton").addEventListener("click", () => {
-        const payload = {
-          layer_id: properties.Id.toString(),
-          url: url,
-          x_coord: properties.xCoords,
-          y_coord: properties.yCoords,
-        };
-
-        const token = localStorage.getItem("token");
-        fetch("http://localhost:8000/submit_layer_study_request", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify(payload),
+                      fetch(
+                        "http://localhost:8000/submit_layer_study_request",
+                        {
+                          method: "POST",
+                          headers: {
+                            "Content-Type": "application/json",
+                            Authorization: `Bearer ${token}`,
+                          },
+                          body: JSON.stringify(payload),
+                        }
+                      )
+                        .then((response) => response.json())
+                        .then((data) => console.log("Envío exitoso:", data))
+                        .catch((error) =>
+                          console.error(
+                            "Error al enviar la solicitud de estudio:",
+                            error
+                          )
+                        );
+                    });
+                }
+              })
+              .catch((error) =>
+                console.error(
+                  "Error al verificar si el estudio se realizó:",
+                  error
+                )
+              );
+          }
         })
-          .then((response) => response.json())
-          .then((data) => console.log("Envío exitoso:", data))
-          .catch((error) => console.error("Error al enviar la solicitud de estudio:", error));
-      });
+        .catch((error) =>
+          console.error(
+            "Error al verificar la existencia de la solicitud:",
+            error
+          )
+        );
     });
 
     vectorGrid.on("mouseover", (e) => {
@@ -122,7 +219,7 @@ const VectorGridLayer = ({ url, onPolygonClick, selectedTreeSpecies }) => {
         fill: true,
       });
     });
-    
+
     vectorGrid.on("mouseout", (e) => {
       const featureId = e.layer.properties.Id;
       vectorGrid.resetFeatureStyle(featureId);
