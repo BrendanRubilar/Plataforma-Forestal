@@ -62,4 +62,3 @@ class AcceptedLayerStudyRequest(Base):
     submitted_at = Column(DateTime, default=datetime.utcnow)
     professional_encargado = Column(String)
     fecha_realizacion_estudio = Column(String)
-    estado = Column(String, default="Estudio certificado")  

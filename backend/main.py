@@ -12,11 +12,10 @@ from fastapi import Query
 import models
 from models import User, Plantacion
 from database import engine, SessionLocal
+#IMPORTAR INFO DE LOS POLIGONOS
 import importThings
-
 importThings.import_csv_to_db('./BioBioMarcadores.csv')
 
-# Configuración de la aplicación
 SECRET_KEY = "your_secret_key"
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
@@ -24,20 +23,18 @@ ACCESS_TOKEN_EXPIRE_MINUTES = 30
 app = FastAPI()
 models.Base.metadata.create_all(bind=engine)
 
-# Habilitar CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Cambia "*" por "http://localhost:5173" en producción
+    allow_origins=["*"],  
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Configuración de seguridad
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
 
-# Modelos Pydantic
+
 class UserBase(BaseModel):
     username: str
     password: str
@@ -415,7 +412,6 @@ async def accept_layer_study_request(
         y_coord=study_request.y_coord,
         professional_encargado=accepted_data.professional_encargado,
         fecha_realizacion_estudio=accepted_data.fecha_realizacion_estudio,
-        estado="Estudio certificado"
     )
     db.add(accepted_request)
     db.delete(study_request)
@@ -460,3 +456,19 @@ async def study_done(
     ).first()
     
     return {"done": accepted_study is not None}
+
+@app.get("/accepted_layer_study_request/by_layer/{layer_id}", response_model=AcceptedLayerStudyRequestResponse)
+async def get_accepted_layer_study_request_by_layer(
+    layer_id: str,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    accepted_study = db.query(models.AcceptedLayerStudyRequest).filter(
+        models.AcceptedLayerStudyRequest.layer_id == layer_id,
+        models.AcceptedLayerStudyRequest.user_id == current_user.id
+    ).first()
+    
+    if accepted_study is None:
+        raise HTTPException(status_code=404, detail="Accepted layer study request not found")
+    
+    return accepted_study

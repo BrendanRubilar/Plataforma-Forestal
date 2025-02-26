@@ -441,7 +441,7 @@ const SearchByMap = ({ region, setRegion }) => {
         </div>
 
         <div className="region-checkbox-container">
-          <button className="" onClick={handleSelectAll}>
+          <button className="button" onClick={handleSelectAll}>
             {selectedRegions.length === regions.length
               ? "Desactivar todas las regiones"
               : "Activar todas las regiones"}

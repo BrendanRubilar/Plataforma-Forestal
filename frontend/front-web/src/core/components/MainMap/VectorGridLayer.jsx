@@ -98,7 +98,7 @@ const VectorGridLayer = ({ url, onPolygonClick, selectedTreeSpecies }) => {
                     <p><strong>Año de plantación:</strong> ${properties.Anio_plant}</p>
                     <p><strong>Superficie:</strong> ${properties.Superficie}</p>
                     <p><strong>Comuna:</strong> ${properties.Comuna}</p>
-                    <p><strong>Estado:</strong> <span style="color:${estadoColor};">${studyRequest.estado}</span></p>
+                    <p><strong>Estado de estudio:</strong> <span style="color:${estadoColor};">${studyRequest.estado}</span></p>
                   </div>
                 `;
                 L.popup()
@@ -128,6 +128,7 @@ const VectorGridLayer = ({ url, onPolygonClick, selectedTreeSpecies }) => {
                       <p><strong>Año de plantación:</strong> ${properties.Anio_plant}</p>
                       <p><strong>Superficie:</strong> ${properties.Superficie}</p>
                       <p><strong>Comuna:</strong> ${properties.Comuna}</p>
+                      <p><strong>Estado de estudio:</strong> <span style="color:green;"> Certificado</span></p>
                       <button class="btn btn-primary" id="detailsButton">Detalles Técnicos</button>
                     </div>
                   `;

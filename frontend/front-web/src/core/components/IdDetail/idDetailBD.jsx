@@ -24,8 +24,7 @@ const DetailBD = ({ id }) => {
 
   return (
     <div>
-      <p>Especie: {especie1}</p>
-      <p>ID: {idValue}</p>
+      <p><strong>Especie: </strong>{especie1}</p>
     </div>
   );
 };
