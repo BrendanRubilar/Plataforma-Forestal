@@ -5,38 +5,38 @@
     }
   },
   "data": {
-    "Araucania": {
-      "mbtiles": "Araucania.mbtiles"
+    "Araucania2": {
+      "mbtiles": "Araucania2.mbtiles"
     },
-    "Aysen": {
-      "mbtiles": "Aysen.mbtiles"
+    "Aysen2": {
+      "mbtiles": "Aysen2.mbtiles"
     },
-    "BioBio2": {
-      "mbtiles": "BioBio.mbtiles"
+    "BioBio3": {
+      "mbtiles": "Biobio3.mbtiles"
     },
-    "Coquimbo": {
-      "mbtiles": "Coquimbo.mbtiles"
+    "Coquimbo2": {
+      "mbtiles": "Coquimbo2.mbtiles"
     },
-    "LosLagos": {
-      "mbtiles": "LosLagos.mbtiles"
+    "LosLagos2": {
+      "mbtiles": "Loslagos2.mbtiles"
     },
-    "LosRios": {
-      "mbtiles": "LosRios.mbtiles"
+    "LosRios2": {
+      "mbtiles": "Losrios2.mbtiles"
     },
-    "Maule": {
-      "mbtiles": "Maule.mbtiles"
+    "Maule2": {
+      "mbtiles": "Maule2.mbtiles"
     },
-    "Metropolitana": {
-      "mbtiles": "Metropolitana.mbtiles"
+    "Metropolitana2": {
+      "mbtiles": "Metropolitana2.mbtiles"
     },
-    "Ñuble": {
-      "mbtiles": "Ñuble.mbtiles"
+    "Ñuble2": {
+      "mbtiles": "Ñuble2.mbtiles"
     },
-    "Ohiggins": {
-      "mbtiles": "Ohiggins.mbtiles"
+    "Ohiggins2": {
+      "mbtiles": "Ohiggins2.mbtiles"
     },
-    "Valparaiso": {
-      "mbtiles": "Valparaiso.mbtiles"
+    "Valparaiso2": {
+      "mbtiles": "Valparaiso2.mbtiles"
     }
   }
 }
