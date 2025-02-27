@@ -1,0 +1,880 @@
+Region,Especie1,Especie2,Especie3,Anio_plant,Superficie,Comuna,layer,xCoords,yCoords,Id
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,24.600000381469727,Melipilla,metropolitana2022,-71.3938733249745,-33.6455871279063,1Me
+13,Pinus radiata,Sin informaci�n,Sin informaci�n,1993,6.699999809265138,San Jos� de Maipo,metropolitana2022,-70.1615897565698,-33.7520199023591,2Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1994,2.200000047683716,Melipilla,metropolitana2022,-71.3015655770801,-33.7848922368029,3Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1995,1.000000000000000,Melipilla,metropolitana2022,-71.2624470836646,-33.8661095670634,4Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1995,4.699999809265138,Talagante,metropolitana2022,-70.8416976397613,-33.6940009492321,5Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,1.399999976158142,Alhue,metropolitana2022,-71.0372559478609,-34.0397770744953,6Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1996,8.000000000000000,Paine,metropolitana2022,-70.956234344659,-33.8468201106891,7Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1996,14.300000190734863,Paine,metropolitana2022,-70.9460476850509,-33.847793933061,8Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1997,3.099999904632568,Colina,metropolitana2022,-70.6795776059388,-33.0252819684897,9Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1997,2.200000047683716,Colina,metropolitana2022,-70.6816182367159,-32.979985126143,10Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,2.900000095367432,San Pedro,metropolitana2022,-71.6282290397227,-33.9099398231958,11Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1997,1.600000023841858,San Pedro,metropolitana2022,-71.5320460546669,-33.9589344058966,12Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1997,6.000000000000000,Melipilla,metropolitana2022,-71.3583220948528,-33.658131174141,13Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1998,3.099999904632568,Colina,metropolitana2022,-70.6882312199796,-33.0287763923468,14Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1998,0.800000011920929,Alhue,metropolitana2022,-71.1841087172073,-34.0903156375215,15Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2017,1.700000047683716,San Pedro,metropolitana2022,-71.6360184034356,-33.9147460886267,16Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1998,1.000000000000000,Pirque,metropolitana2022,-70.57566726758,-33.7168814948248,17Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1998,3.799999952316284,Pirque,metropolitana2022,-70.5740359569903,-33.7180803579296,18Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1998,3.700000047683716,Pirque,metropolitana2022,-70.5782124781773,-33.7145588024148,19Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,6.500000000000000,San Pedro,metropolitana2022,-71.5389146745726,-33.8072797061106,20Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,1.000000000000000,Melipilla,metropolitana2022,-71.2745896487538,-33.7828520403602,21Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1999,3.599999904632568,Alhue,metropolitana2022,-71.1900029462423,-34.0820512140794,22Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2000,0.800000011920929,Paine,metropolitana2022,-70.8726509955247,-33.8131967367432,23Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2000,2.400000095367432,Paine,metropolitana2022,-70.8754436328489,-33.8120729526553,24Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2000,1.100000023841858,Buin,metropolitana2022,-70.8730769676231,-33.8103028268802,25Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2000,1.899999976158142,Buin,metropolitana2022,-70.8720332248354,-33.808603858199,26Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2000,1.399999976158142,Paine,metropolitana2022,-70.8008641689546,-33.8496001858515,27Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,0.699999988079071,Melipilla,metropolitana2022,-71.3901264960226,-33.6935555549015,28Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2000,14.000000000000000,Curacav�,metropolitana2022,-71.2447258488081,-33.3883887450505,29Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2000,6.500000000000000,Alhue,metropolitana2022,-70.9506376056501,-34.0262770490004,30Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,5.500000000000000,San Pedro,metropolitana2022,-71.5802175281195,-33.9072597521054,31Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2001,0.500000000000000,Melipilla,metropolitana2022,-71.2825898524346,-33.7846831639739,32Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2001,0.400000005960464,Melipilla,metropolitana2022,-71.277546921627,-33.7813783461706,33Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2001,6.099999904632568,Melipilla,metropolitana2022,-71.2800586703736,-33.782001544603,34Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2001,0.800000011920929,Melipilla,metropolitana2022,-71.279524890547,-33.7800932153683,35Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,4.199999809265137,Melipilla,metropolitana2022,-71.2523331196447,-33.8838457240423,36Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2001,2.400000095367432,Paine,metropolitana2022,-70.799607393957,-33.8467256692576,37Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2001,2.700000047683716,Melipilla,metropolitana2022,-71.3778716784984,-33.6304123727252,38Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,2.400000095367432,San Pedro,metropolitana2022,-71.5076899304105,-33.8541519632558,39Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2002,2.799999952316284,Melipilla,metropolitana2022,-71.1616378946354,-33.6996962717513,40Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,13.300000190734863,San Pedro,metropolitana2022,-71.5379582621816,-33.8781229852457,41Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,1.100000023841858,San Pedro,metropolitana2022,-71.5132865863405,-33.8553984276775,42Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2003,1.700000047683716,Melipilla,metropolitana2022,-71.3958693406471,-33.6858013854058,43Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,0.699999988079071,Melipilla,metropolitana2022,-71.3923814738279,-33.6852699619602,44Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2018,2.700000047683716,Melipilla,metropolitana2022,-71.3912121315821,-33.6821262142321,45Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2003,5.300000190734864,Melipilla,metropolitana2022,-71.4090887890287,-33.6988577915019,46Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2003,23.399999618530273,Melipilla,metropolitana2022,-71.3667483931147,-33.6519968233931,47Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2003,1.600000023841858,Melipilla,metropolitana2022,-71.3719724667685,-33.6426637776474,48Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2005,3.799999952316284,Buin,metropolitana2022,-70.8754429580485,-33.8091424018575,49Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2005,3.799999952316284,Melipilla,metropolitana2022,-71.2305800890179,-33.8822895978715,50Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2003,6.099999904632568,Melipilla,metropolitana2022,-71.4021710186299,-33.6995697748115,51Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,1.299999952316284,San Pedro,metropolitana2022,-71.5304228731284,-33.9413751069939,52Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,39.200000762939453,San Pedro,metropolitana2022,-71.5788905498464,-33.8939612465925,53Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2004,2.299999952316284,Melipilla,metropolitana2022,-71.1540969372299,-33.700260522924,54Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2004,1.799999952316284,San Pedro,metropolitana2022,-71.6268777686273,-33.9654807896613,55Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,12.500000000000000,Melipilla,metropolitana2022,-71.1310399169326,-33.7036944955646,56Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,1.500000000000000,San Pedro,metropolitana2022,-71.6304422784947,-33.9426196490953,57Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,2.200000047683716,Isla de Maipo,metropolitana2022,-70.898851645557,-33.7359140642548,58Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,4.000000000000000,San Pedro,metropolitana2022,-71.4963146931334,-33.9876635669521,59Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,7.599999904632568,San Pedro,metropolitana2022,-71.4951158386684,-33.9879809033069,60Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2005,5.500000000000000,San Pedro,metropolitana2022,-71.5759904685658,-33.9357325033398,61Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2006,4.599999904632568,Melipilla,metropolitana2022,-71.2326135792918,-33.8827956027578,62Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2006,5.300000190734864,Melipilla,metropolitana2022,-71.0500825667494,-33.8260275455844,63Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,2.299999952316284,Melipilla,metropolitana2022,-71.1800921804585,-33.7059855686837,64Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,8.699999809265138,Melipilla,metropolitana2022,-71.1744914987001,-33.7040779412776,65Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,4.400000095367432,Melipilla,metropolitana2022,-71.3782059276311,-33.6405412370837,66Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,1.899999976158142,San Pedro,metropolitana2022,-71.6294000643085,-33.9090605211969,67Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2007,3.500000000000000,Melipilla,metropolitana2022,-71.1751332772476,-33.7056892422612,68Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2018,5.300000190734864,Melipilla,metropolitana2022,-71.156367304365,-33.6985993185166,69Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2007,1.600000023841858,San Pedro,metropolitana2022,-71.5360157512449,-33.9552685934886,70Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2007,4.699999809265138,San Pedro,metropolitana2022,-71.5461127694911,-33.9514357685447,71Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,2.000000000000000,San Pedro,metropolitana2022,-71.6291645653528,-33.9066932273487,72Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2007,6.500000000000000,San Pedro,metropolitana2022,-71.4556424015478,-33.7908825166705,73Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2007,0.800000011920929,San Pedro,metropolitana2022,-71.4825749309186,-33.7976161775305,74Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,10.300000190734863,San Pedro,metropolitana2022,-71.6050698720498,-33.9369831123924,75Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,2.900000095367432,Melipilla,metropolitana2022,-71.3192742426479,-33.7770873517456,76Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,5.900000095367432,Melipilla,metropolitana2022,-71.2610624636683,-33.8550728397293,77Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,1.100000023841858,San Pedro,metropolitana2022,-71.4805846640258,-33.798627507497,78Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,1.299999952316284,San Pedro,metropolitana2022,-71.4828413259836,-33.7982773291792,79Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,1.700000047683716,San Pedro,metropolitana2022,-71.5117308517285,-33.8582184453184,80Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,1.200000047683716,San Pedro,metropolitana2022,-71.5084894082073,-33.8575507368117,81Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,8.300000190734863,Melipilla,metropolitana2022,-71.1580637890329,-33.6879901603253,82Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,25.500000000000000,Tiltil,metropolitana2022,-70.8029048538562,-33.062471244101,83Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2007,1.399999976158142,San Pedro,metropolitana2022,-71.6309309696705,-33.9127172181032,84Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,1.600000023841858,San Pedro,metropolitana2022,-71.6283615188654,-33.9118040645855,85Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,2.099999904632568,San Pedro,metropolitana2022,-71.4509183391513,-33.7892129122064,86Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,1.399999976158142,San Pedro,metropolitana2022,-71.6338225912429,-33.9117832138788,87Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,2.400000095367432,Melipilla,metropolitana2022,-71.2906440748094,-33.7882270361146,88Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2007,2.200000047683716,Melipilla,metropolitana2022,-71.1635805125984,-33.6994556344616,89Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2018,1.200000047683716,San Pedro,metropolitana2022,-71.6324068465872,-33.9409456065687,90Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,6.199999809265138,San Pedro,metropolitana2022,-71.6297272253619,-33.9380050899577,91Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,3.099999904632568,Melipilla,metropolitana2022,-71.3854572455679,-33.6404658636467,92Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,5.000000000000000,San Pedro,metropolitana2022,-71.4568091165371,-33.8148714651811,93Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,8.500000000000000,San Pedro,metropolitana2022,-71.5937030747938,-33.9062711496744,94Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,2.799999952316284,San Pedro,metropolitana2022,-71.5690530941074,-33.9008027093905,95Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,6.199999809265138,Tiltil,metropolitana2022,-70.8244690613919,-33.0265478322054,96Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,1.100000023841858,San Pedro,metropolitana2022,-71.6345999142889,-33.9130684127401,97Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,1.600000023841858,San Pedro,metropolitana2022,-71.6487628539873,-33.9317747305294,98Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,25.000000000000000,San Pedro,metropolitana2022,-71.5723988345136,-33.8940949318262,99Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,15.199999809265137,San Pedro,metropolitana2022,-71.4845759514672,-33.9996180022166,100Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,15.699999809265137,San Pedro,metropolitana2022,-71.4865760818264,-33.9933593855673,101Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,1.000000000000000,Melipilla,metropolitana2022,-71.2809317382643,-33.7851002701786,102Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2020,22.000000000000000,San Pedro,metropolitana2022,-71.5170673058405,-33.9916711997829,103Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,5.800000190734864,Tiltil,metropolitana2022,-70.8221065501418,-33.0330769315746,104Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,8.399999618530273,Tiltil,metropolitana2022,-70.8057746540383,-33.0348405766326,105Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,6.599999904632568,Tiltil,metropolitana2022,-70.8273019700835,-33.0300397794024,106Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,10.000000000000000,Tiltil,metropolitana2022,-70.8212166149106,-33.0224760388049,107Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,3.400000095367432,Tiltil,metropolitana2022,-70.7841610551823,-33.0119314503423,108Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,2.000000000000000,Tiltil,metropolitana2022,-70.7833272376116,-33.009498490309,109Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,4.400000095367432,Tiltil,metropolitana2022,-70.7850472719616,-33.0061022025062,110Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,1.399999976158142,Melipilla,metropolitana2022,-71.3881005126992,-33.695609996445,111Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,2.299999952316284,Melipilla,metropolitana2022,-71.3880603983952,-33.6919074281427,112Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,5.599999904632568,Melipilla,metropolitana2022,-71.3830073668848,-33.6937542249277,113Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,0.699999988079071,Melipilla,metropolitana2022,-71.3818532159313,-33.6903573657627,114Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,1.600000023841858,Melipilla,metropolitana2022,-71.3825407018973,-33.6909281581818,115Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,1.500000000000000,Tiltil,metropolitana2022,-70.7976289861188,-33.0208858263583,116Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,4.599999904632568,Tiltil,metropolitana2022,-70.7957510643775,-33.0122913726789,117Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,2.799999952316284,Tiltil,metropolitana2022,-70.7998815053844,-33.0254986299023,118Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,3.400000095367432,Melipilla,metropolitana2022,-71.1594114348127,-33.7015637467618,119Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,3.200000047683716,Isla de Maipo,metropolitana2022,-70.8299814981754,-33.7527277743612,120Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,5.699999809265138,San Pedro,metropolitana2022,-71.5751781046592,-33.9237589684613,121Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,12.300000190734863,San Pedro,metropolitana2022,-71.3889885669908,-34.0259790441817,122Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,2.799999952316284,San Pedro,metropolitana2022,-71.5339365503228,-33.9462448483543,123Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,2.799999952316284,San Pedro,metropolitana2022,-71.5388895151846,-33.9446127573607,124Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,1.100000023841858,Melipilla,metropolitana2022,-71.2613033007894,-33.8626754161107,125Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,6.800000190734864,San Pedro,metropolitana2022,-71.5767700693036,-33.8987480566273,126Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,10.500000000000000,San Pedro,metropolitana2022,-71.5809200807618,-33.8971425847522,127Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,7.199999809265138,San Pedro,metropolitana2022,-71.5689150581675,-33.8963224137104,128Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,21.600000381469727,San Pedro,metropolitana2022,-71.5646232373071,-33.8942184905996,129Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,6.000000000000000,San Pedro,metropolitana2022,-71.5260636814846,-33.9530631926162,130Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,1.700000047683716,Tiltil,metropolitana2022,-70.8209697637088,-33.0315277051057,131Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,2.400000095367432,Tiltil,metropolitana2022,-70.820230226027,-33.0289720592919,132Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2020,2.900000095367432,Paine,metropolitana2022,-70.7959240826815,-33.8516285318435,133Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,1.399999976158142,Paine,metropolitana2022,-70.800390323312,-33.8485574158862,134Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,2.700000047683716,Alhue,metropolitana2022,-71.0072060905722,-34.0277081377651,135Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,10.600000381469727,San Pedro,metropolitana2022,-71.5024073649163,-33.7859334232329,136Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,7.400000095367432,San Pedro,metropolitana2022,-71.5053161358445,-33.7749508489987,137Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,3.299999952316284,Isla de Maipo,metropolitana2022,-70.8960557629838,-33.7375247481294,138Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,12.000000000000000,Tiltil,metropolitana2022,-70.808370579553,-33.0627966367884,139Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,4.199999809265137,Tiltil,metropolitana2022,-70.8093125405178,-33.0588558709343,140Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,1.899999976158142,Tiltil,metropolitana2022,-70.8081879030471,-33.0578072569458,141Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,4.099999904632569,Tiltil,metropolitana2022,-70.8064637480291,-33.0582489152178,142Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,2.799999952316284,Tiltil,metropolitana2022,-70.8049473692798,-33.0578948460911,143Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,3.299999952316284,Tiltil,metropolitana2022,-70.798382357025,-33.0577654005056,144Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,8.300000190734863,Tiltil,metropolitana2022,-70.8025435024323,-33.0578226738774,145Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,2.099999904632568,Tiltil,metropolitana2022,-70.7948178130859,-33.0576377433577,146Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,1.799999952316284,Tiltil,metropolitana2022,-70.80025832773,-33.0573382416605,147Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,5.400000095367432,Tiltil,metropolitana2022,-70.7965140407427,-33.0574973560261,148Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,5.699999809265138,Tiltil,metropolitana2022,-70.7923175037077,-33.0568956001551,149Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,5.300000190734864,Tiltil,metropolitana2022,-70.7890555557094,-33.0564621047373,150Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,3.500000000000000,Tiltil,metropolitana2022,-70.7863968687127,-33.0559167549367,151Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,3.500000000000000,Tiltil,metropolitana2022,-70.7835876012793,-33.0561768380775,152Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,3.500000000000000,Tiltil,metropolitana2022,-70.7809176464518,-33.0550513020739,153Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,3.299999952316284,Melipilla,metropolitana2022,-71.3437347086963,-33.7387650028237,154Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,2.299999952316284,Curacav�,metropolitana2022,-71.2225537175412,-33.2739841732235,155Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,3.000000000000000,Lampa,metropolitana2022,-70.8965390867323,-33.2544888782514,156Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,35.400001525878906,Melipilla,metropolitana2022,-71.3800131490893,-33.6245875895417,157Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,13.800000190734863,San Pedro,metropolitana2022,-71.549625960029,-33.8316521396228,158Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,5.699999809265138,San Pedro,metropolitana2022,-71.5455870541464,-33.827709586157,159Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,1.500000000000000,San Pedro,metropolitana2022,-71.4094286350546,-33.8983628586647,160Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2020,2.299999952316284,San Pedro,metropolitana2022,-71.4112283382364,-33.8972178291578,161Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,2.400000095367432,San Pedro,metropolitana2022,-71.4128261762127,-33.8957489280916,162Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,4.900000095367432,San Pedro,metropolitana2022,-71.4093470421963,-33.8958102038748,163Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,1.600000023841858,San Pedro,metropolitana2022,-71.4114426649249,-33.89482281982,164Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,4.800000190734864,San Pedro,metropolitana2022,-71.4148494251192,-33.8944319805242,165Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,0.699999988079071,San Pedro,metropolitana2022,-71.4132726096471,-33.893808863356,166Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2017,13.600000381469727,Isla de Maipo,metropolitana2022,-70.9275245329471,-33.7636777423355,167Me
+13,Eucalyptus globulus,Pinus radiata,Sin informaci�n,2012,3.799999952316284,Melipilla,metropolitana2022,-71.3912440628426,-33.6407989300924,168Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,0.600000023841858,Curacav�,metropolitana2022,-71.2209742539397,-33.2719876562775,169Me
+13,Quillaja saponaria,Sin informaci�n,Sin informaci�n,2008,90.699996948242188,Pudahuel,metropolitana2022,-70.8912782273818,-33.4674631207023,170Me
+13,Otras especies,Sin informaci�n,Sin informaci�n,2007,29.200000762939453,Tiltil,metropolitana2022,-70.7962728232655,-33.0624572380075,171Me
+13,Otras especies,Sin informaci�n,Sin informaci�n,2007,24.299999237060547,Tiltil,metropolitana2022,-70.7893806053759,-33.0604064485591,172Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,1.299999952316284,San Pedro,metropolitana2022,-71.648640686127,-33.9705397927801,173Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2003,11.500000000000000,San Pedro,metropolitana2022,-71.5285648002487,-33.805120176996,174Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,1.899999976158142,San Pedro,metropolitana2022,-71.5692927879915,-33.9620220111518,175Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,2.500000000000000,San Pedro,metropolitana2022,-71.5680257023375,-33.9598585070464,176Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2002,1.600000023841858,San Pedro,metropolitana2022,-71.577878695163,-33.9784887263428,177Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,3.099999904632568,Melipilla,metropolitana2022,-71.168027551499,-33.6914611564595,178Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,0.800000011920929,Curacav�,metropolitana2022,-71.2213132634348,-33.2759818590587,179Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,0.200000002980232,Curacav�,metropolitana2022,-71.2214106990676,-33.2737710249411,180Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,2.599999904632568,Curacav�,metropolitana2022,-71.2157095963898,-33.2747406948036,181Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,6.900000095367432,Curacav�,metropolitana2022,-71.2134942050761,-33.2729539720477,182Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,2.599999904632568,Curacav�,metropolitana2022,-71.2229653569019,-33.2709964440753,183Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,10.500000000000000,Curacav�,metropolitana2022,-71.2106376622423,-33.272009149398,184Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,22.200000762939453,Curacav�,metropolitana2022,-71.2175536622684,-33.271625686658,185Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2001,29.899999618530273,Colina,metropolitana2022,-70.718567307674,-33.1506080200613,186Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,3.200000047683716,Lampa,metropolitana2022,-70.8982148032936,-33.2534278547409,187Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,15.699999809265137,Curacav�,metropolitana2022,-71.2062349018765,-33.2696990276723,188Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,2.700000047683716,Curacav�,metropolitana2022,-71.2028818635331,-33.266927814769,189Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2001,5.800000190734864,Melipilla,metropolitana2022,-71.401760710778,-33.7108557361131,190Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,1.899999976158142,Melipilla,metropolitana2022,-71.3836626879247,-33.7023157875818,191Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2001,2.299999952316284,Melipilla,metropolitana2022,-71.4097128271824,-33.7014906984624,192Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,3.700000047683716,Melipilla,metropolitana2022,-71.3891877380155,-33.698422235488,193Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,1.000000000000000,Melipilla,metropolitana2022,-71.3911447940886,-33.6979426295065,194Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,9.199999809265137,Melipilla,metropolitana2022,-71.3974894521581,-33.7100135284165,195Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,1.500000000000000,Melipilla,metropolitana2022,-71.3913616602644,-33.7044650676585,196Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,7.199999809265138,Colina,metropolitana2022,-70.6495183720817,-33.1594222982723,197Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2017,53.099998474121094,Colina,metropolitana2022,-70.6592495445047,-33.1580490110738,198Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2017,52.700000762939453,Colina,metropolitana2022,-70.652970438613,-33.1641576472961,199Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2001,2.099999904632568,El Monte,metropolitana2022,-70.9400953781758,-33.6621098182812,200Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,4.199999809265137,San Pedro,metropolitana2022,-71.6848216147582,-33.9508709319527,201Me
+13,Especies nativas,Sin informaci�n,Sin informaci�n,2005,1.600000023841858,Alhue,metropolitana2022,-71.2040936802006,-34.096564418148,202Me
+13,Especies nativas,Sin informaci�n,Sin informaci�n,2005,3.500000000000000,Alhue,metropolitana2022,-71.2014822497504,-34.096717135008,203Me
+13,Especies nativas,Sin informaci�n,Sin informaci�n,2005,5.099999904632568,Alhue,metropolitana2022,-71.1989109688949,-34.0959993420009,204Me
+13,Especies nativas,Sin informaci�n,Sin informaci�n,2005,3.099999904632568,Alhue,metropolitana2022,-71.1979152600328,-34.0933098207103,205Me
+13,Especies nativas,Sin informaci�n,Sin informaci�n,2005,8.300000190734863,Alhue,metropolitana2022,-71.195897369579,-34.0898529240965,206Me
+13,Especies nativas,Sin informaci�n,Sin informaci�n,2005,3.700000047683716,Alhue,metropolitana2022,-71.1971180245537,-34.0953658747052,207Me
+13,Quillaja saponaria,Sin informaci�n,Sin informaci�n,2007,10.500000000000000,Alhue,metropolitana2022,-71.1526517818519,-34.1342433593813,208Me
+13,Quillaja saponaria,Sin informaci�n,Sin informaci�n,2007,1.200000047683716,Alhue,metropolitana2022,-71.1514473186329,-34.1311269554983,209Me
+13,Quillaja saponaria,Sin informaci�n,Sin informaci�n,2008,0.200000002980232,Alhue,metropolitana2022,-71.1573423905354,-34.1354718947841,210Me
+13,Quillaja saponaria,Sin informaci�n,Sin informaci�n,2008,0.500000000000000,Alhue,metropolitana2022,-71.1551377570059,-34.1358583555439,211Me
+13,Quillaja saponaria,Sin informaci�n,Sin informaci�n,2008,4.699999809265138,Alhue,metropolitana2022,-71.1568233852695,-34.1363541899144,212Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,0.699999988079071,San Pedro,metropolitana2022,-71.528874664879,-33.9454462439324,213Me
+13,Quillaja saponaria,Sin informaci�n,Sin informaci�n,2008,2.599999904632568,Alhue,metropolitana2022,-71.1479041202658,-34.131096190993,214Me
+13,Cryptocarya alba,Quillaja saponaria,Peumus boldus,2009,4.500000000000000,Alhue,metropolitana2022,-71.1765244712093,-34.1290026307499,215Me
+13,Cryptocarya alba,Quillaja saponaria,Peumus boldus,2009,4.300000190734864,Alhue,metropolitana2022,-71.1323967442456,-34.1389184006716,216Me
+13,Cryptocarya alba,Quillaja saponaria,Peumus boldus,2009,4.300000190734864,Alhue,metropolitana2022,-71.1608052656947,-34.1350327521278,217Me
+13,Cryptocarya alba,Quillaja saponaria,Peumus boldus,2009,2.200000047683716,Alhue,metropolitana2022,-71.1432974978298,-34.1327032581234,218Me
+13,Cryptocarya alba,Quillaja saponaria,Peumus boldus,2009,25.500000000000000,Alhue,metropolitana2022,-71.1370804796873,-34.1351141419404,219Me
+13,Cryptocarya alba,Quillaja saponaria,Peumus boldus,2009,14.300000190734863,Alhue,metropolitana2022,-71.1717841301188,-34.129061728582,220Me
+13,Cryptocarya alba,Quillaja saponaria,Peumus boldus,2010,6.400000095367432,Alhue,metropolitana2022,-71.0545756028831,-34.1366961319981,221Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,4.300000190734864,Maria Pinto,metropolitana2022,-71.306239041725,-33.4306240128647,222Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,1.399999976158142,San Pedro,metropolitana2022,-71.5256943600678,-33.9441246432468,223Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1998,1.299999952316284,San Pedro,metropolitana2022,-71.5043628631161,-33.8671452146743,224Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,1.399999976158142,San Pedro,metropolitana2022,-71.5117878120945,-33.8763800010232,225Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,2.599999904632568,San Pedro,metropolitana2022,-71.5204259232823,-33.8627719450321,226Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,1.100000023841858,San Pedro,metropolitana2022,-71.5155904405709,-33.8616544560218,227Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,0.500000000000000,San Pedro,metropolitana2022,-71.5159339531731,-33.8608308716818,228Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,5.500000000000000,San Pedro,metropolitana2022,-71.5082644245673,-33.8621622308154,229Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,0.200000002980232,San Pedro,metropolitana2022,-71.5147524902633,-33.8605377534806,230Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,4.400000095367432,San Pedro,metropolitana2022,-71.5135491582421,-33.8579788061828,231Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,3.099999904632568,San Pedro,metropolitana2022,-71.517879504037,-33.8563991692511,232Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,2.900000095367432,San Pedro,metropolitana2022,-71.50894823497,-33.8558959060706,233Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,7.599999904632568,San Pedro,metropolitana2022,-71.5132338302412,-33.8529053332354,234Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,6.900000095367432,San Pedro,metropolitana2022,-71.3689711949983,-34.0230330260011,235Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,1.799999952316284,San Pedro,metropolitana2022,-71.3660835350673,-34.0245017296474,236Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,16.399999618530273,San Pedro,metropolitana2022,-71.3539951367407,-34.0314824441203,237Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,3.799999952316284,San Pedro,metropolitana2022,-71.3671833888079,-34.0294932060519,238Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,2.500000000000000,San Pedro,metropolitana2022,-71.3695228712619,-34.0271137482983,239Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,14.199999809265137,San Pedro,metropolitana2022,-71.3669805783271,-34.0358910051925,240Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,6.500000000000000,San Pedro,metropolitana2022,-71.3692788393,-34.0307231466588,241Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2017,1.100000023841858,San Pedro,metropolitana2022,-71.5080066878123,-33.908074994002,242Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2017,2.599999904632568,San Pedro,metropolitana2022,-71.507631450813,-33.9100182533303,243Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2006,1.299999952316284,San Pedro,metropolitana2022,-71.5803417011263,-33.9582084261279,244Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,3.200000047683716,Melipilla,metropolitana2022,-71.4065403645857,-33.8044038564476,245Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,16.200000762939453,Tiltil,metropolitana2022,-70.7901701461092,-33.0183192338529,246Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,17.600000381469727,Tiltil,metropolitana2022,-70.7858577187465,-33.0163189460385,247Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,9.899999618530273,Tiltil,metropolitana2022,-70.7878799188526,-33.0206157831345,248Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,1.500000000000000,Tiltil,metropolitana2022,-70.7757607273571,-33.041136480852,249Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,5.300000190734864,Tiltil,metropolitana2022,-70.7747538664906,-33.0340349595771,250Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,4.300000190734864,Tiltil,metropolitana2022,-70.7743730007301,-33.0301986922565,251Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,27.100000381469727,Tiltil,metropolitana2022,-70.7747171279565,-33.0266845380314,252Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,5.099999904632568,Tiltil,metropolitana2022,-70.7818741797189,-33.0126714736154,253Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2018,8.699999809265138,Tiltil,metropolitana2022,-70.776350564765,-33.0174469358792,254Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,4.599999904632568,Tiltil,metropolitana2022,-70.7787201950388,-33.0070997135325,255Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,14.899999618530273,Tiltil,metropolitana2022,-70.7770885523702,-33.0040365388842,256Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,7.199999809265138,San Pedro,metropolitana2022,-71.5427515925388,-33.9501070646393,257Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,3.500000000000000,San Pedro,metropolitana2022,-71.4808664331045,-33.8018133783261,258Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,0.800000011920929,San Pedro,metropolitana2022,-71.5736354543411,-34.00590302191,259Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,3.200000047683716,San Pedro,metropolitana2022,-71.4974077497516,-33.8260696792282,260Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,2.599999904632568,San Pedro,metropolitana2022,-71.4981468188508,-33.8266287759844,261Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,2.500000000000000,Lampa,metropolitana2022,-70.8999685416959,-33.2524238955771,262Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,10.000000000000000,San Pedro,metropolitana2022,-71.5014903599952,-33.8239958297681,263Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,1.399999976158142,San Pedro,metropolitana2022,-71.4977879798123,-33.8224304784432,264Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2007,2.400000095367432,San Pedro,metropolitana2022,-71.4795257906214,-33.7981360703423,265Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,8.100000381469728,San Pedro,metropolitana2022,-71.4292762174801,-33.8973485061325,266Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,61.099998474121094,San Pedro,metropolitana2022,-71.424647923172,-33.8724009055808,267Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,14.300000190734863,Pirque,metropolitana2022,-70.5257463271928,-33.6858727358978,268Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,1.600000023841858,San Pedro,metropolitana2022,-71.5451564454254,-33.9195209031633,269Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,2.500000000000000,San Pedro,metropolitana2022,-71.5429284649889,-33.9196310076978,270Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,5.699999809265138,San Pedro,metropolitana2022,-71.5238531876073,-33.9190224060946,271Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2003,5.300000190734864,San Pedro,metropolitana2022,-71.5463709305572,-33.9022534912174,272Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2003,6.900000095367432,San Pedro,metropolitana2022,-71.5408154165699,-33.9008224807459,273Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2003,3.099999904632568,San Pedro,metropolitana2022,-71.5374467144512,-33.902865611089,274Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2005,1.000000000000000,San Pedro,metropolitana2022,-71.5422652819149,-33.9221775274959,275Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2005,3.599999904632568,San Pedro,metropolitana2022,-71.5459925869453,-33.9222635245426,276Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,2.099999904632568,San Pedro,metropolitana2022,-71.5315867136407,-33.9211363289395,277Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2005,2.599999904632568,San Pedro,metropolitana2022,-71.5483154549791,-33.931800673677,278Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,4.199999809265137,San Pedro,metropolitana2022,-71.5433862234709,-33.9057850247516,279Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,6.000000000000000,San Pedro,metropolitana2022,-71.5382666980458,-33.9198423531128,280Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,1.500000000000000,San Pedro,metropolitana2022,-71.5330696017662,-33.9427890485374,281Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,0.300000011920929,San Pedro,metropolitana2022,-71.5334622368056,-33.9412856594329,282Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2017,1.200000047683716,San Pedro,metropolitana2022,-71.5200021408567,-33.7960728123941,283Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2020,0.899999976158142,San Pedro,metropolitana2022,-71.5210996388837,-33.7924485779504,284Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2001,1.200000047683716,Melipilla,metropolitana2022,-71.2554968669672,-33.8087842112828,285Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,17.100000381469727,San Pedro,metropolitana2022,-71.5289579214805,-33.78021777349,286Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,1.500000000000000,San Pedro,metropolitana2022,-71.5104542166857,-33.9119867537911,287Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,4.300000190734864,San Pedro,metropolitana2022,-71.5147698631138,-33.9083923535765,288Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,1.799999952316284,San Jos� de Maipo,metropolitana2022,-70.4919191589665,-33.5806368506626,289Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,5.300000190734864,San Jos� de Maipo,metropolitana2022,-70.4958750903396,-33.5807896616898,290Me
+13,Eucalyptus spp.,Sin informaci�n,Sin informaci�n,1988,1.600000023841858,Paine,metropolitana2022,-70.927529454834,-33.8575621606858,291Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2007,4.199999809265137,San Pedro,metropolitana2022,-71.5912650889871,-33.9254833681171,292Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2007,2.599999904632568,San Pedro,metropolitana2022,-71.6188341587843,-33.9176177034529,293Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2003,3.299999952316284,San Pedro,metropolitana2022,-71.6048523417693,-33.9465314628908,294Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2004,0.500000000000000,San Pedro,metropolitana2022,-71.6263192841049,-33.9673809974375,295Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2004,1.600000023841858,San Pedro,metropolitana2022,-71.6272998434962,-33.963939547807,296Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,2.599999904632568,Melipilla,metropolitana2022,-71.3253332548633,-33.7628991770159,297Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,0.800000011920929,Melipilla,metropolitana2022,-71.3266429846881,-33.7619607816596,298Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2017,4.599999904632568,Melipilla,metropolitana2022,-71.3015946143702,-33.7546189044523,299Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,1.399999976158142,San Pedro,metropolitana2022,-71.6333135442269,-33.909907044366,300Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,1.399999976158142,Melipilla,metropolitana2022,-71.3543088945988,-33.7290602348549,301Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,0.699999988079071,Melipilla,metropolitana2022,-71.358369696792,-33.7313296900311,302Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,1.700000047683716,San Pedro,metropolitana2022,-71.6164530600617,-33.9023459039972,303Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,3.700000047683716,San Pedro,metropolitana2022,-71.6101146013241,-33.9182900349192,304Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,2.900000095367432,San Pedro,metropolitana2022,-71.5276265832714,-33.9913721431351,305Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,1.500000000000000,San Pedro,metropolitana2022,-71.6176950203409,-33.9042066169089,306Me
+13,Cupressus macrocarpa,Sin informaci�n,Sin informaci�n,2022,0.899999976158142,San Pedro,metropolitana2022,-71.6125584799894,-33.9088674567847,307Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,1.500000000000000,San Pedro,metropolitana2022,-71.5677030204972,-33.9486076407461,308Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2004,0.899999976158142,Melipilla,metropolitana2022,-71.3167977181666,-33.7780094909702,309Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2004,1.500000000000000,Melipilla,metropolitana2022,-71.3157472701565,-33.7766592597738,310Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2004,1.700000047683716,Melipilla,metropolitana2022,-71.3160799865417,-33.7748355984275,311Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,4.500000000000000,San Pedro,metropolitana2022,-71.5710171961847,-33.9454514400645,312Me
+13,Acacia caven,Prosopis chilensis,Quillaja saponaria,2004,8.199999809265138,Tiltil,metropolitana2022,-70.8171853957224,-32.9558818556317,313Me
+13,Acacia caven,Prosopis chilensis,Quillaja saponaria,2004,3.599999904632568,Tiltil,metropolitana2022,-70.8165296421464,-32.9590732486006,314Me
+13,Acacia caven,Sin informaci�n,Sin informaci�n,1998,2.900000095367432,Tiltil,metropolitana2022,-70.7826993083035,-32.9518310963229,315Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2006,2.200000047683716,San Pedro,metropolitana2022,-71.4912480140991,-33.8003027645617,316Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,0.600000023841858,San Pedro,metropolitana2022,-71.5254179976159,-33.8133490462886,317Me
+13,Eucalyptus globulus,Pinus radiata,Cupressus spp.,1980,287.299987792968750,Recoleta,metropolitana2022,-70.626016153847,-33.4191143118461,318Me
+13,Acacia caven,Prosopis chilensis,Quillaja saponaria,2004,2.299999952316284,Tiltil,metropolitana2022,-70.8157243969058,-32.9593586487638,319Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2017,2.000000000000000,San Pedro,metropolitana2022,-71.5767460818989,-33.9128878924369,320Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2006,8.600000381469728,San Pedro,metropolitana2022,-71.4849618758372,-33.8003365013344,321Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,3.700000047683716,San Pedro,metropolitana2022,-71.4912982512487,-33.7987593793283,322Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,8.800000190734863,San Pedro,metropolitana2022,-71.488330198841,-33.8005067690172,323Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,3.000000000000000,San Pedro,metropolitana2022,-71.6464849724375,-33.971222331467,324Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2000,10.100000381469727,San Pedro,metropolitana2022,-71.5836568876868,-33.9906937567315,325Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,3.000000000000000,San Pedro,metropolitana2022,-71.5787853578719,-33.9869345552696,326Me
+13,Eucalyptus camaldulensis,Sin informaci�n,Sin informaci�n,2007,9.199999809265137,San Pedro,metropolitana2022,-71.5544058940597,-33.9854164918718,327Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2017,2.099999904632568,San Pedro,metropolitana2022,-71.5065107231662,-33.9101199200962,328Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2017,2.799999952316284,San Pedro,metropolitana2022,-71.5062384562126,-33.908800585266,329Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2001,1.500000000000000,Melipilla,metropolitana2022,-71.4157890185963,-33.7995780252147,330Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2006,3.900000095367432,Melipilla,metropolitana2022,-71.4089010111798,-33.8022135132254,331Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,1.500000000000000,Melipilla,metropolitana2022,-71.367054413582,-33.6434904494633,332Me
+13,Eucalyptus camaldulensis,Sin informaci�n,Sin informaci�n,1995,1.000000000000000,Melipilla,metropolitana2022,-71.3661547291303,-33.6459000328451,333Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2005,4.099999904632569,Melipilla,metropolitana2022,-71.2046880058261,-33.8904619207877,334Me
+13,Eucalyptus camaldulensis,Sin informaci�n,Sin informaci�n,2008,14.300000190734863,Melipilla,metropolitana2022,-71.3642922223014,-33.6464640156205,335Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1996,1.600000023841858,San Pedro,metropolitana2022,-71.4954796260899,-33.8128254161674,336Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2007,1.200000047683716,San Pedro,metropolitana2022,-71.498005324334,-33.7969687966337,337Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,6.699999809265138,San Pedro,metropolitana2022,-71.5026387720817,-33.8180910614265,338Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,2.299999952316284,San Pedro,metropolitana2022,-71.5039475381717,-33.8066352423812,339Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2017,86.400001525878906,San Pedro,metropolitana2022,-71.5005753085907,-33.8125437889217,340Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2005,1.200000047683716,San Pedro,metropolitana2022,-71.4311092213046,-34.0133214237104,341Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2006,1.600000023841858,San Pedro,metropolitana2022,-71.3596112671779,-33.9166301836386,342Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,7.800000190734864,Paine,metropolitana2022,-70.6117973565184,-33.8624457038729,343Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2000,5.000000000000000,Paine,metropolitana2022,-70.6667103401755,-33.754920000323,344Me
+13,Pinus radiata,Sin informaci�n,Sin informaci�n,1993,2.099999904632568,San Jos� de Maipo,metropolitana2022,-70.1633988341593,-33.7524763972819,345Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,1.299999952316284,Talagante,metropolitana2022,-70.8413922467582,-33.6945775762084,346Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1992,10.500000000000000,San Jos� de Maipo,metropolitana2022,-70.4460197249642,-33.570413337455,347Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1996,0.899999976158142,Curacav�,metropolitana2022,-70.9733872940927,-33.4922409024224,348Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,1.200000047683716,Curacav�,metropolitana2022,-70.972616102738,-33.4903570838456,349Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,3.900000095367432,Maria Pinto,metropolitana2022,-71.2510378044481,-33.5053597703244,350Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,5.300000190734864,Maria Pinto,metropolitana2022,-71.3087137515398,-33.4526068425267,351Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,3.799999952316284,Curacav�,metropolitana2022,-71.1177703587348,-33.4036156971837,352Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2018,0.699999988079071,Melipilla,metropolitana2022,-71.3910635541834,-33.6926111895277,353Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1994,0.600000023841858,Melipilla,metropolitana2022,-71.2993854467506,-33.783507139608,354Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1994,0.500000000000000,Melipilla,metropolitana2022,-71.2961983066482,-33.7846562949939,355Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,0.800000011920929,Melipilla,metropolitana2022,-71.2892882217865,-33.7874824078702,356Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2001,0.400000005960464,Talagante,metropolitana2022,-71.0106948562568,-33.7039075091992,357Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,1.299999952316284,Melipilla,metropolitana2022,-71.2646189997561,-33.8460080907469,358Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,4.000000000000000,Melipilla,metropolitana2022,-71.142469761322,-33.6975878966025,359Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,9.500000000000000,San Pedro,metropolitana2022,-71.5366834482833,-33.9412935984406,360Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1997,0.699999988079071,Colina,metropolitana2022,-70.6815067071207,-33.024812822299,361Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,1.700000047683716,Tiltil,metropolitana2022,-70.7833940392038,-33.0063525283112,362Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,1.399999976158142,Tiltil,metropolitana2022,-70.7847399579495,-33.0045740924383,363Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,1.100000023841858,Tiltil,metropolitana2022,-70.7824865095501,-33.0045485688881,364Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,2.900000095367432,Tiltil,metropolitana2022,-70.7813947698511,-33.0052472109993,365Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,1.399999976158142,Tiltil,metropolitana2022,-70.7818366772379,-33.0060373975529,366Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,0.800000011920929,Tiltil,metropolitana2022,-70.7748483135253,-33.0024020790374,367Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,4.500000000000000,Tiltil,metropolitana2022,-70.7796930276724,-33.0020396740324,368Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,5.300000190734864,Tiltil,metropolitana2022,-70.7729375550189,-33.0094437894442,369Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,9.800000190734863,Tiltil,metropolitana2022,-70.7756347134135,-33.0119789365471,370Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,2.099999904632568,Tiltil,metropolitana2022,-70.7763766201215,-33.0099374836404,371Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,0.300000011920929,Tiltil,metropolitana2022,-70.7751112627245,-33.0103513297584,372Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2017,0.800000011920929,El Monte,metropolitana2022,-71.0209027919318,-33.6524741098774,373Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,3.799999952316284,Tiltil,metropolitana2022,-70.7741758143201,-33.0078859052586,374Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,6.699999809265138,Tiltil,metropolitana2022,-70.7707830923418,-33.0077687555438,375Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,1.200000047683716,Tiltil,metropolitana2022,-70.7699675227731,-33.0057329679887,376Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2018,1.500000000000000,Tiltil,metropolitana2022,-70.7763752555727,-33.0137067115959,377Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,0.500000000000000,Tiltil,metropolitana2022,-70.7714136860426,-33.0108555374577,378Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,6.699999809265138,Tiltil,metropolitana2022,-70.7721889366053,-33.0121936619599,379Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,1.100000023841858,Tiltil,metropolitana2022,-70.7809264657997,-33.0112600744989,380Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,0.300000011920929,Tiltil,metropolitana2022,-70.7831285547168,-33.0105628197539,381Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,0.899999976158142,Tiltil,metropolitana2022,-70.781681653073,-33.003737298496,382Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,6.800000190734864,Tiltil,metropolitana2022,-70.7894295036439,-33.0133387120597,383Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,1.200000047683716,Tiltil,metropolitana2022,-70.7882155646126,-33.0149473007704,384Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,9.899999618530273,Tiltil,metropolitana2022,-70.7781998994814,-33.0267871093628,385Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,2.599999904632568,Tiltil,metropolitana2022,-70.7786412176571,-33.0187580383818,386Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,0.899999976158142,Tiltil,metropolitana2022,-70.775916678167,-33.021008885961,387Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,2.599999904632568,Tiltil,metropolitana2022,-70.771242890407,-33.0261475543863,388Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,1.799999952316284,Tiltil,metropolitana2022,-70.7726453924336,-33.0297174915022,389Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,2.700000047683716,San Pedro,metropolitana2022,-71.5262634343274,-33.810173073398,390Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2017,4.000000000000000,Tiltil,metropolitana2022,-70.7730578564467,-33.0328449277505,391Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,1.700000047683716,Tiltil,metropolitana2022,-70.7728340464295,-33.0400164138941,392Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,2.000000000000000,Tiltil,metropolitana2022,-70.7700670508026,-33.0264256929121,393Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2018,3.700000047683716,Tiltil,metropolitana2022,-70.7740177868591,-33.0210889557707,394Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,1.700000047683716,Tiltil,metropolitana2022,-70.7758504863005,-33.0178569907824,395Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,5.199999809265138,Tiltil,metropolitana2022,-70.8112901911874,-33.0586208451967,396Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2020,10.300000190734863,Tiltil,metropolitana2022,-70.7842547328056,-33.0596550570428,397Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,1.899999976158142,Tiltil,metropolitana2022,-70.8128789546157,-33.0306961576082,398Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,5.699999809265138,Tiltil,metropolitana2022,-70.811635834818,-33.0250057632548,399Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,0.600000023841858,Tiltil,metropolitana2022,-70.8167609966535,-33.028160550485,400Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,0.699999988079071,Tiltil,metropolitana2022,-70.8181005778892,-33.0270924842492,401Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,1.600000023841858,Tiltil,metropolitana2022,-70.8190650198542,-33.0316322188954,402Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,4.400000095367432,Puente Alto,metropolitana2022,-70.5223177690899,-33.5689463773449,403Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,1.000000000000000,Talagante,metropolitana2022,-70.841717772936,-33.695457911581,404Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2001,1.899999976158142,Talagante,metropolitana2022,-71.0079227316809,-33.7022544052234,405Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2001,0.300000011920929,Talagante,metropolitana2022,-71.0100706388607,-33.7031262710454,406Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,2.900000095367432,Melipilla,metropolitana2022,-71.1328484108727,-33.7060055293629,407Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,1.200000047683716,Melipilla,metropolitana2022,-71.1410017080926,-33.6976824060411,408Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,6.599999904632568,Alhue,metropolitana2022,-70.9542431483347,-34.0321823301218,409Me
+13,Cryptocarya alba,Quillaja saponaria,Peumus boldus,2010,4.300000190734864,Alhue,metropolitana2022,-71.0569014494499,-34.1372597880292,410Me
+13,Cryptocarya alba,Quillaja saponaria,Peumus boldus,2009,0.400000005960464,Alhue,metropolitana2022,-71.160298655386,-34.1322376811572,411Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,1.500000000000000,Melipilla,metropolitana2022,-71.3845967515794,-33.6381769301462,412Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2006,3.799999952316284,Melipilla,metropolitana2022,-71.3822310323456,-33.6373866959844,413Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2001,1.700000047683716,Melipilla,metropolitana2022,-71.3926497533077,-33.6949483306908,414Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2004,0.800000011920929,Melipilla,metropolitana2022,-71.3143055324102,-33.7781451035717,415Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1994,2.400000095367432,Melipilla,metropolitana2022,-71.3039353007273,-33.7854385214507,416Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1994,0.300000011920929,Melipilla,metropolitana2022,-71.2980789067414,-33.7830452728628,417Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1994,0.200000002980232,Melipilla,metropolitana2022,-71.2974038633872,-33.7846189349196,418Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1995,0.400000005960464,Melipilla,metropolitana2022,-71.297711796949,-33.7865921147467,419Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,0.500000000000000,Melipilla,metropolitana2022,-71.2952747562612,-33.7881848488408,420Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,5.500000000000000,San Pedro,metropolitana2022,-71.5299984169615,-33.8140394136818,421Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,0.899999976158142,Melipilla,metropolitana2022,-71.2965914644151,-33.7870334593029,422Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,2.000000000000000,Melipilla,metropolitana2022,-71.2976298698998,-33.7903824529589,423Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,0.200000002980232,Melipilla,metropolitana2022,-71.2909441259884,-33.7867996932134,424Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,0.300000011920929,Melipilla,metropolitana2022,-71.2903641218219,-33.7863163796251,425Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1998,0.400000005960464,Melipilla,metropolitana2022,-71.275103852746,-33.7825995355177,426Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1998,0.200000002980232,Melipilla,metropolitana2022,-71.2746161694229,-33.7837686442295,427Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2001,0.200000002980232,Melipilla,metropolitana2022,-71.2579543892985,-33.8089028842627,428Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2001,1.200000047683716,Melipilla,metropolitana2022,-71.249310982458,-33.8859872153008,429Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2001,1.000000000000000,Melipilla,metropolitana2022,-71.2478691266797,-33.8868916205066,430Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1995,0.800000011920929,Melipilla,metropolitana2022,-71.2610649405023,-33.868325131437,431Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2001,0.400000005960464,Melipilla,metropolitana2022,-71.4144622889319,-33.7985972299001,432Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,7.500000000000000,San Pedro,metropolitana2022,-71.534618756592,-33.7692992069291,433Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,2.799999952316284,San Pedro,metropolitana2022,-71.5355951418888,-33.7671155887194,434Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,13.500000000000000,San Pedro,metropolitana2022,-71.5323713694328,-33.7738900410344,435Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,10.699999809265137,San Pedro,metropolitana2022,-71.5338208703651,-33.7716640332028,436Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,2.599999904632568,San Pedro,metropolitana2022,-71.5315143665995,-33.8040172323292,437Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,5.400000095367432,San Pedro,metropolitana2022,-71.5348252184531,-33.8060548235404,438Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,1.000000000000000,San Pedro,metropolitana2022,-71.5275300675635,-33.8118184726289,439Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,2.799999952316284,San Pedro,metropolitana2022,-71.5430255902891,-33.8312942852368,440Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,1.100000023841858,San Pedro,metropolitana2022,-71.4102288672691,-33.8988071825145,441Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,1.299999952316284,San Pedro,metropolitana2022,-71.4085005429488,-33.8978099133311,442Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2003,3.799999952316284,San Pedro,metropolitana2022,-71.5670094366192,-33.8994533238286,443Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,0.800000011920929,San Pedro,metropolitana2022,-71.5698930651961,-33.9002094111633,444Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2003,1.399999976158142,San Pedro,metropolitana2022,-71.5381517006729,-33.8998749398066,445Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,1.299999952316284,San Pedro,metropolitana2022,-71.5277645993223,-33.9232437211389,446Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2003,2.799999952316284,San Pedro,metropolitana2022,-71.5254800737305,-33.9215292870409,447Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,0.500000000000000,San Pedro,metropolitana2022,-71.5248831068792,-33.942633904653,448Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,1.200000047683716,San Pedro,metropolitana2022,-71.5668418709591,-33.9480023113498,449Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,1.100000023841858,San Pedro,metropolitana2022,-71.5795099160533,-33.9588374335605,450Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,0.500000000000000,San Pedro,metropolitana2022,-71.5674765259682,-33.95901007138,451Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,13.100000381469727,San Pedro,metropolitana2022,-71.4879685497868,-33.9979105545385,452Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1998,1.700000047683716,Alhue,metropolitana2022,-71.199569964115,-34.0736759966467,453Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2007,0.699999988079071,San Pedro,metropolitana2022,-71.617841616218,-33.900045953148,454Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2007,0.300000011920929,San Pedro,metropolitana2022,-71.618659255316,-33.8994910277245,455Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,1.299999952316284,San Pedro,metropolitana2022,-71.6238482862255,-33.9054164232203,456Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2007,0.600000023841858,San Pedro,metropolitana2022,-71.6296579300678,-33.9074063854734,457Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,0.699999988079071,San Pedro,metropolitana2022,-71.632308643882,-33.9127136184471,458Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,1.299999952316284,San Pedro,metropolitana2022,-71.6477678098794,-33.9312061778397,459Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,1.500000000000000,San Pedro,metropolitana2022,-71.6386339951592,-33.9723626034515,460Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,1.000000000000000,San Pedro,metropolitana2022,-71.6330406887025,-33.9706991912682,461Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,0.600000023841858,San Pedro,metropolitana2022,-71.6491289809202,-33.9694593024728,462Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,2.599999904632568,San Pedro,metropolitana2022,-71.5648164476524,-33.9947291132752,463Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,1.299999952316284,San Pedro,metropolitana2022,-71.5464177951802,-33.954241559264,464Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,2.200000047683716,San Pedro,metropolitana2022,-71.5647874464371,-33.9514091591657,465Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,1.399999976158142,San Pedro,metropolitana2022,-71.535009402269,-33.9659300446195,466Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2005,0.899999976158142,San Pedro,metropolitana2022,-71.5350681806203,-33.96474075341,467Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2003,0.600000023841858,San Pedro,metropolitana2022,-71.5355312102882,-33.9767310105892,468Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,0.100000001490116,San Pedro,metropolitana2022,-71.5339886741097,-33.9349556846199,469Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,1.299999952316284,San Pedro,metropolitana2022,-71.5325675565181,-33.9342449688182,470Me
+13,Quillaja saponaria,Sin informaci�n,Sin informaci�n,2019,4.900000095367432,Isla de Maipo,metropolitana2022,-70.9386435326766,-33.7606391066127,471Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,1.399999976158142,San Pedro,metropolitana2022,-71.6075372873428,-33.89287600992,472Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2002,0.699999988079071,San Pedro,metropolitana2022,-71.5702805694327,-33.9466780898822,473Me
+13,Quillaja saponaria,Sin informaci�n,Sin informaci�n,2007,2.700000047683716,Tiltil,metropolitana2022,-70.7800749261625,-32.962019878319,474Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,7.099999904632568,Tiltil,metropolitana2022,-70.7877484326326,-33.0622933446988,475Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2000,8.500000000000000,Curacav�,metropolitana2022,-71.2488500231276,-33.3899231186188,476Me
+13,Pinus radiata,Sin informaci�n,Sin informaci�n,1993,3.700000047683716,San Jos� de Maipo,metropolitana2022,-70.1617509150441,-33.7543996553319,477Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,0.699999988079071,Paine,metropolitana2022,-70.7963201257522,-33.8528064711264,478Me
+13,Eucalyptus spp.,Sin informaci�n,Sin informaci�n,1988,2.099999904632568,Paine,metropolitana2022,-70.9295557886996,-33.8582100355761,479Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,6.699999809265138,San Pedro,metropolitana2022,-71.5277803727403,-33.7868736505612,480Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,2.299999952316284,San Pedro,metropolitana2022,-71.532166168901,-33.78885332838,481Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,1.500000000000000,San Pedro,metropolitana2022,-71.4109215543111,-33.8964821707399,482Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,0.600000023841858,San Pedro,metropolitana2022,-71.4115583831233,-33.8980653436043,483Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2020,8.399999618530273,San Pedro,metropolitana2022,-71.4239318326513,-33.8649176971776,484Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,6.000000000000000,San Pedro,metropolitana2022,-71.5502010887615,-33.9329505253926,485Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2007,0.800000011920929,Isla de Maipo,metropolitana2022,-70.8855881387113,-33.7144864177826,486Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,1.799999952316284,El Monte,metropolitana2022,-71.0146412850847,-33.7022090645325,487Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1998,2.900000095367432,San Pedro,metropolitana2022,-71.5539043236073,-33.9344737503394,488Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,5.000000000000000,El Monte,metropolitana2022,-71.0258535892509,-33.6535109078293,489Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2000,0.300000011920929,El Monte,metropolitana2022,-71.0157734143009,-33.6978338048787,490Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2000,0.800000011920929,El Monte,metropolitana2022,-71.0112196453339,-33.6960469371363,491Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,0.899999976158142,San Pedro,metropolitana2022,-71.5245215371999,-33.9143019082367,492Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,1.899999976158142,El Monte,metropolitana2022,-71.0075355206653,-33.6938261552482,493Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2018,1.500000000000000,San Pedro,metropolitana2022,-71.595947025236,-33.9864793590126,494Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,1.600000023841858,San Pedro,metropolitana2022,-71.5456771499881,-33.9567867739785,495Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,3.400000095367432,Isla de Maipo,metropolitana2022,-70.8764529695367,-33.7286403853574,496Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,1.100000023841858,San Pedro,metropolitana2022,-71.5784846447366,-33.9575284572751,497Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2002,33.200000762939453,San Pedro,metropolitana2022,-71.5628364613193,-33.8806353759894,498Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,1.200000047683716,San Pedro,metropolitana2022,-71.5471282359663,-33.9553649490541,499Me
+13,Otras especies,Sin informaci�n,Sin informaci�n,2011,1.899999976158142,Tiltil,metropolitana2022,-70.8149101180083,-33.0293138555179,500Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,10.699999809265137,San Pedro,metropolitana2022,-71.5745478679905,-33.9513009505003,501Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2002,4.599999904632568,San Pedro,metropolitana2022,-71.5684207865298,-33.9472064821594,502Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2002,1.299999952316284,Isla de Maipo,metropolitana2022,-70.9001655712286,-33.7179139446568,503Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2018,5.000000000000000,San Pedro,metropolitana2022,-71.4759193167888,-33.8892783893208,504Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2003,3.200000047683716,San Pedro,metropolitana2022,-71.6507453028213,-33.9626681356836,505Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2007,5.300000190734864,Isla de Maipo,metropolitana2022,-70.9534614057581,-33.7245436341658,506Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,1.600000023841858,Isla de Maipo,metropolitana2022,-70.9033427250358,-33.7221873903976,507Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2004,6.900000095367432,Isla de Maipo,metropolitana2022,-70.9097025855222,-33.7219083503536,508Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,2.099999904632568,San Pedro,metropolitana2022,-71.6542547303092,-33.9547201194968,509Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,4.099999904632569,Talagante,metropolitana2022,-70.9234937637272,-33.7149712858437,510Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2021,2.200000047683716,Isla de Maipo,metropolitana2022,-70.9528598732848,-33.7297728030428,511Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2021,1.500000000000000,Isla de Maipo,metropolitana2022,-70.952784208644,-33.7274241863959,512Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,1.100000023841858,San Pedro,metropolitana2022,-71.5584486811093,-33.9668212196158,513Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2020,1.700000047683716,San Pedro,metropolitana2022,-71.6163250579363,-33.8891508289627,514Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,4.199999809265137,Isla de Maipo,metropolitana2022,-70.8894434243797,-33.719323918267,515Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2006,2.099999904632568,San Pedro,metropolitana2022,-71.4894010995004,-33.7922725123019,516Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2006,1.500000000000000,Isla de Maipo,metropolitana2022,-70.9588528697753,-33.7242430700768,517Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2017,6.000000000000000,San Pedro,metropolitana2022,-71.5526198094471,-33.9402725444134,518Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2007,3.400000095367432,San Pedro,metropolitana2022,-71.5686655782467,-33.9426742553435,519Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2018,1.799999952316284,San Pedro,metropolitana2022,-71.5752050190394,-33.9559968309208,520Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,1.500000000000000,San Pedro,metropolitana2022,-71.6456211204052,-33.916164684264,521Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,2.599999904632568,Isla de Maipo,metropolitana2022,-70.8763095361956,-33.7266689456638,522Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,5.900000095367432,San Pedro,metropolitana2022,-71.5638899476562,-33.9469310180728,523Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,5.000000000000000,San Pedro,metropolitana2022,-71.5707354333633,-33.9527381233932,524Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,3.299999952316284,San Pedro,metropolitana2022,-71.6405841137666,-33.9665961790993,525Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,6.000000000000000,San Pedro,metropolitana2022,-71.5503632535311,-33.937231663945,526Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,0.600000023841858,San Pedro,metropolitana2022,-71.6204712767901,-33.9917198157415,527Me
+13,Otras especies,Sin informaci�n,Sin informaci�n,2011,4.199999809265137,Tiltil,metropolitana2022,-70.8170618177006,-33.0263583937423,528Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,2.299999952316284,San Pedro,metropolitana2022,-71.6370967044527,-33.9902621555474,529Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,1.200000047683716,San Pedro,metropolitana2022,-71.6853705674311,-33.9443130594857,530Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,3.299999952316284,San Pedro,metropolitana2022,-71.6799095607256,-33.9438344047211,531Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,7.699999809265138,San Pedro,metropolitana2022,-71.5518207087135,-33.9385679729306,532Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,7.599999904632568,San Pedro,metropolitana2022,-71.5506561150824,-33.9359251781435,533Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,6.199999809265138,San Pedro,metropolitana2022,-71.4145961881209,-33.8983759867432,534Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,1.299999952316284,San Pedro,metropolitana2022,-71.6878470805403,-33.9522608745485,535Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,16.000000000000000,San Pedro,metropolitana2022,-71.6593658873088,-33.9616083734502,536Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2018,2.599999904632568,San Pedro,metropolitana2022,-71.5562655986646,-33.9533252589519,537Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,33.299999237060547,San Pedro,metropolitana2022,-71.5463441742915,-33.9394558955296,538Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,4.300000190734864,San Pedro,metropolitana2022,-71.5954424888065,-33.9903778747246,539Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,19.700000762939453,San Pedro,metropolitana2022,-71.6562653490305,-33.9870151623484,540Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,17.799999237060547,San Pedro,metropolitana2022,-71.5921298800724,-33.9582257812932,541Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2021,2.400000095367432,San Pedro,metropolitana2022,-71.6083912829971,-33.9055193693082,542Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2021,6.800000190734864,San Pedro,metropolitana2022,-71.6105838857908,-33.9050399836776,543Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,17.200000762939453,San Pedro,metropolitana2022,-71.5528233164058,-33.8675696897329,544Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,21.799999237060547,San Pedro,metropolitana2022,-71.5929343255707,-33.9798975325095,545Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,8.800000190734863,Melipilla,metropolitana2022,-71.3629634596532,-33.8451472658623,546Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,13.699999809265137,San Pedro,metropolitana2022,-71.6547311866272,-33.9907164215411,547Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,0.600000023841858,Talagante,metropolitana2022,-70.9993106789152,-33.697210640325,548Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2021,1.000000000000000,San Pedro,metropolitana2022,-71.6388436744132,-33.9094672346999,549Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,6.000000000000000,San Pedro,metropolitana2022,-71.5542710855574,-33.8658216200777,550Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,5.400000095367432,San Pedro,metropolitana2022,-71.6568107853237,-33.9612010815353,551Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,7.099999904632568,San Pedro,metropolitana2022,-71.662372072072,-33.9914521972359,552Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2021,2.700000047683716,San Pedro,metropolitana2022,-71.5723690351731,-33.9549225788672,553Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,10.800000190734863,San Pedro,metropolitana2022,-71.5532173568947,-33.9817440823892,554Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,108.900001525878906,San Pedro,metropolitana2022,-71.5935740272185,-33.9672177324165,555Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2018,6.000000000000000,San Pedro,metropolitana2022,-71.6778369475771,-33.9447211179436,556Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,1.799999952316284,San Pedro,metropolitana2022,-71.5491730471479,-33.9422841057987,557Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,16.500000000000000,San Pedro,metropolitana2022,-71.6549222354813,-33.9609246105201,558Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,1.299999952316284,Talagante,metropolitana2022,-70.9248016603574,-33.7121475215483,559Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,10.100000381469727,San Pedro,metropolitana2022,-71.6401239944629,-33.9716108507847,560Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2021,1.600000023841858,San Pedro,metropolitana2022,-71.6105718391598,-33.8998324310029,561Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2020,2.299999952316284,San Pedro,metropolitana2022,-71.6180819639636,-33.8944589930654,562Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,2.900000095367432,San Pedro,metropolitana2022,-71.5481138294108,-33.9436125603602,563Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,2.500000000000000,San Pedro,metropolitana2022,-71.5139946370006,-33.7908159658285,564Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,42.099998474121094,San Pedro,metropolitana2022,-71.507102923119,-33.7809906529104,565Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,4.000000000000000,San Pedro,metropolitana2022,-71.5482863770734,-33.9461198105044,566Me
+13,Eucalyptus camaldulensis,Sin informaci�n,Sin informaci�n,2002,25.899999618530273,San Pedro,metropolitana2022,-71.5639635766642,-33.9879811390153,567Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2007,4.900000095367432,San Pedro,metropolitana2022,-71.5718395540727,-33.9471034375957,568Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,16.000000000000000,San Pedro,metropolitana2022,-71.6287215999676,-33.9755628925232,569Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2020,3.700000047683716,San Pedro,metropolitana2022,-71.51163691945,-33.8405074119186,570Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,3.599999904632568,San Pedro,metropolitana2022,-71.5653703913989,-33.9540063628655,571Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,3.200000047683716,San Pedro,metropolitana2022,-71.5774604896931,-33.9572188756651,572Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,2.799999952316284,San Pedro,metropolitana2022,-71.5514231729205,-33.9793072387076,573Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,5.300000190734864,San Pedro,metropolitana2022,-71.5494889866699,-33.973433548105,574Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2004,2.000000000000000,San Pedro,metropolitana2022,-71.5687582217498,-33.9415790232971,575Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,18.100000381469727,San Pedro,metropolitana2022,-71.5487823022735,-33.9773066904806,576Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2007,4.300000190734864,San Pedro,metropolitana2022,-71.5312611522812,-33.8611588799388,577Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2007,11.899999618530273,San Pedro,metropolitana2022,-71.5342322963331,-33.8617319571586,578Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,78.300003051757812,San Pedro,metropolitana2022,-71.519241257367,-33.8717928570801,579Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2018,3.200000047683716,San Pedro,metropolitana2022,-71.5955247059811,-33.9553953176358,580Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,2.500000000000000,San Pedro,metropolitana2022,-71.5575669100915,-33.967269793901,581Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,16.100000381469727,San Pedro,metropolitana2022,-71.5293884461432,-33.8504927794573,582Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,78.800003051757812,San Pedro,metropolitana2022,-71.5060011462005,-33.8724065825146,583Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,122.099998474121094,San Pedro,metropolitana2022,-71.5312431199405,-33.8743871696658,584Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,3.900000095367432,San Pedro,metropolitana2022,-71.5270642618495,-33.8482373823831,585Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,26.100000381469727,San Pedro,metropolitana2022,-71.4225838334429,-33.8789653492878,586Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,79.900001525878906,San Pedro,metropolitana2022,-71.4131148341056,-33.8756615963991,587Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,30.299999237060547,San Pedro,metropolitana2022,-71.4176655152221,-33.875295242448,588Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,3.400000095367432,San Pedro,metropolitana2022,-71.521307626626,-33.9149326826507,589Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,1.799999952316284,San Pedro,metropolitana2022,-71.5384027975211,-33.9136797578809,590Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2005,1.399999976158142,San Pedro,metropolitana2022,-71.5363605421158,-33.911899002478,591Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,2.200000047683716,San Pedro,metropolitana2022,-71.5463266546248,-33.9105242842957,592Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,7.800000190734864,San Pedro,metropolitana2022,-71.5549222776102,-33.9123060913003,593Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,2.400000095367432,San Pedro,metropolitana2022,-71.5477024643574,-33.9130849190665,594Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,2.700000047683716,San Pedro,metropolitana2022,-71.5690981543875,-33.940503813143,595Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,6.699999809265138,San Pedro,metropolitana2022,-71.5424410124672,-33.9121749918367,596Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,14.500000000000000,San Pedro,metropolitana2022,-71.54331389357,-33.9313961454911,597Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,2.599999904632568,San Pedro,metropolitana2022,-71.5361436060396,-33.9271391735377,598Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,1.100000023841858,San Pedro,metropolitana2022,-71.5501592405469,-33.9255457133166,599Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,8.500000000000000,San Pedro,metropolitana2022,-71.5467680437955,-33.9269709275879,600Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,1.500000000000000,San Pedro,metropolitana2022,-71.5253496861869,-33.8284598764414,601Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,15.399999618530273,San Pedro,metropolitana2022,-71.5431878530826,-33.9269040405407,602Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,5.599999904632568,San Pedro,metropolitana2022,-71.5392463687742,-33.9254560208366,603Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,17.100000381469727,San Pedro,metropolitana2022,-71.5331486779667,-33.924305970223,604Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,6.900000095367432,San Pedro,metropolitana2022,-71.5583297163298,-33.9156849712978,605Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,5.900000095367432,San Pedro,metropolitana2022,-71.5204773003614,-33.8366091766454,606Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,9.199999809265137,San Pedro,metropolitana2022,-71.5531291597616,-33.9153160988626,607Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,10.800000190734863,San Pedro,metropolitana2022,-71.5370562531761,-33.917137815429,608Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,16.100000381469727,San Pedro,metropolitana2022,-71.5303252572859,-33.9170718368585,609Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,1.399999976158142,San Pedro,metropolitana2022,-71.5489625211046,-33.9118285673767,610Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,5.099999904632568,San Pedro,metropolitana2022,-71.5386053386316,-33.9155022020381,611Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2018,3.500000000000000,San Pedro,metropolitana2022,-71.5509266994053,-33.9572052432829,612Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,3.299999952316284,San Pedro,metropolitana2022,-71.5572971579824,-33.962847538021,613Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,14.800000190734863,San Pedro,metropolitana2022,-71.5309940240049,-33.7784523619147,614Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2020,2.299999952316284,San Pedro,metropolitana2022,-71.5218262066082,-33.7855209265235,615Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,2.200000047683716,San Pedro,metropolitana2022,-71.4710756349778,-33.8767939735481,616Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,2.200000047683716,San Pedro,metropolitana2022,-71.4710375151457,-33.872749630295,617Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2000,0.899999976158142,Talagante,metropolitana2022,-70.9402110439726,-33.7097312581017,618Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,2.500000000000000,Talagante,metropolitana2022,-70.9423688179524,-33.7125969087148,619Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,0.400000005960464,Talagante,metropolitana2022,-70.9388624495122,-33.7103118430299,620Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,6.300000190734864,Talagante,metropolitana2022,-70.939123238477,-33.71198811316,621Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,4.000000000000000,Talagante,metropolitana2022,-70.9410586461004,-33.7108906934147,622Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2004,0.600000023841858,San Pedro,metropolitana2022,-71.6235426014055,-33.9759340072791,623Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,1.899999976158142,Isla de Maipo,metropolitana2022,-70.958614225698,-33.7212003262075,624Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,8.899999618530273,San Pedro,metropolitana2022,-71.5184313936692,-33.8314269030553,625Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,3.400000095367432,San Pedro,metropolitana2022,-71.5902826987289,-33.9736354920149,626Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,0.200000002980232,San Pedro,metropolitana2022,-71.5695186213531,-33.9689472356508,627Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2007,4.099999904632569,San Pedro,metropolitana2022,-71.5696829611888,-33.9488194605973,628Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,5.400000095367432,San Pedro,metropolitana2022,-71.5748487463606,-33.9483338483312,629Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2021,6.400000095367432,San Pedro,metropolitana2022,-71.6131627258727,-33.8993297840833,630Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2021,2.099999904632568,San Pedro,metropolitana2022,-71.615686485923,-33.8980079520053,631Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,4.900000095367432,Talagante,metropolitana2022,-70.9944294215251,-33.6929044867229,632Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,1.399999976158142,Talagante,metropolitana2022,-70.9975208618114,-33.6970674393713,633Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2021,0.300000011920929,San Pedro,metropolitana2022,-71.6224605570305,-33.8923674019633,634Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,5.000000000000000,San Pedro,metropolitana2022,-71.6276740744143,-33.9715800648586,635Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,2.000000000000000,San Pedro,metropolitana2022,-71.6239700254727,-33.9732854684496,636Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,3.700000047683716,San Pedro,metropolitana2022,-71.6363725223948,-33.9641966043394,637Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2004,1.399999976158142,San Pedro,metropolitana2022,-71.6377045458958,-33.9621218210448,638Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,2.900000095367432,San Pedro,metropolitana2022,-71.6394173567626,-33.9600700507688,639Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2004,0.500000000000000,San Pedro,metropolitana2022,-71.6279560154486,-33.9694077384823,640Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2004,1.200000047683716,San Pedro,metropolitana2022,-71.629632370822,-33.9690731651996,641Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,0.200000002980232,San Pedro,metropolitana2022,-71.6323982815954,-33.9682831405906,642Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,0.300000011920929,San Pedro,metropolitana2022,-71.6329738300322,-33.9669935758796,643Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2020,0.800000011920929,San Pedro,metropolitana2022,-71.614335826674,-33.8903728767077,644Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2007,3.099999904632568,San Pedro,metropolitana2022,-71.5723625005552,-33.949614173059,645Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,2.700000047683716,San Pedro,metropolitana2022,-71.6607494694912,-33.9375443677254,646Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2021,2.799999952316284,San Pedro,metropolitana2022,-71.6803824843194,-33.9344056994795,647Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,5.300000190734864,San Pedro,metropolitana2022,-71.5711005664114,-33.9436708765984,648Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,10.199999809265137,San Pedro,metropolitana2022,-71.5624805982084,-33.89027515805,649Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,0.300000011920929,San Pedro,metropolitana2022,-71.6275027896547,-33.904435602409,650Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,0.600000023841858,San Pedro,metropolitana2022,-71.6275443393321,-33.9049157185721,651Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2021,2.099999904632568,San Pedro,metropolitana2022,-71.6186219001069,-33.9094294100383,652Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2021,2.299999952316284,San Pedro,metropolitana2022,-71.6187357900293,-33.9079551086643,653Me
+13,Cupressus macrocarpa,Sin informaci�n,Sin informaci�n,1960,2.500000000000000,San Pedro,metropolitana2022,-71.6137451620914,-33.9099657158657,654Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,7.800000190734864,San Pedro,metropolitana2022,-71.5510234511052,-33.9342475213159,655Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,3.299999952316284,San Pedro,metropolitana2022,-71.5672258887362,-33.9496756917143,656Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,3.700000047683716,San Pedro,metropolitana2022,-71.6630392155572,-33.9629035944505,657Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1999,0.899999976158142,San Pedro,metropolitana2022,-71.567621389757,-33.9411856576449,658Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2006,2.400000095367432,San Pedro,metropolitana2022,-71.4941952919586,-33.7940220400154,659Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,17.399999618530273,San Pedro,metropolitana2022,-71.4901682145057,-33.7963627700729,660Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,8.699999809265138,San Pedro,metropolitana2022,-71.4946827087495,-33.7907890596436,661Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,5.599999904632568,San Pedro,metropolitana2022,-71.6217021762266,-33.9896992109563,662Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,7.300000190734864,San Pedro,metropolitana2022,-71.6171461093234,-33.9861026376164,663Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,8.300000190734863,San Pedro,metropolitana2022,-71.6278442581252,-33.9865291217679,664Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,1.899999976158142,San Pedro,metropolitana2022,-71.6333679742298,-33.9865978383099,665Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,107.500000000000000,San Pedro,metropolitana2022,-71.5069987992191,-33.7923673760865,666Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,7.400000095367432,San Pedro,metropolitana2022,-71.6197545393583,-33.985612138145,667Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2007,8.899999618530273,San Pedro,metropolitana2022,-71.6422577046725,-33.9814255024693,668Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,2.299999952316284,San Pedro,metropolitana2022,-71.644990231144,-33.9778588626316,669Me
+13,Pinus radiata,Sin informaci�n,Sin informaci�n,1992,4.000000000000000,San Pedro,metropolitana2022,-71.590058615282,-33.9914365508707,670Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2018,3.099999904632568,San Pedro,metropolitana2022,-71.5906208147055,-33.9829212772262,671Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2018,16.600000381469727,San Pedro,metropolitana2022,-71.5780210512385,-33.9898025381123,672Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2018,5.800000190734864,San Pedro,metropolitana2022,-71.5785948012059,-33.9881721117592,673Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,17.799999237060547,San Pedro,metropolitana2022,-71.5674112541033,-33.9930235303103,674Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2018,6.199999809265138,San Pedro,metropolitana2022,-71.5545806327281,-33.9889027271122,675Me
+13,Eucalyptus camaldulensis,Sin informaci�n,Sin informaci�n,2010,3.400000095367432,San Pedro,metropolitana2022,-71.5750135216114,-33.9939153055773,676Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2020,3.299999952316284,San Pedro,metropolitana2022,-71.4184689163816,-33.9071194896155,677Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2006,0.699999988079071,Curacav�,metropolitana2022,-70.9804751655988,-33.5154172222424,678Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,18.399999618530273,San Pedro,metropolitana2022,-71.5628827370778,-33.9920374391535,679Me
+13,Eucalyptus camaldulensis,Sin informaci�n,Sin informaci�n,2010,28.899999618530273,San Pedro,metropolitana2022,-71.5702980575671,-33.9940263685694,680Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,7.199999809265138,San Pedro,metropolitana2022,-71.494021732561,-33.8026759123236,681Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,4.300000190734864,San Pedro,metropolitana2022,-71.4969741583015,-33.8003086819597,682Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2005,1.500000000000000,El Monte,metropolitana2022,-71.0217669115365,-33.7030228946125,683Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,0.899999976158142,El Monte,metropolitana2022,-71.0207821963254,-33.7057544441386,684Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,1.399999976158142,San Pedro,metropolitana2022,-71.4191301432098,-33.9017981433248,685Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1997,2.299999952316284,Curacav�,metropolitana2022,-70.9833446788166,-33.5189734956438,686Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,3.099999904632568,Maria Pinto,metropolitana2022,-71.0657707036353,-33.4877082878971,687Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2018,3.500000000000000,San Pedro,metropolitana2022,-71.5527742208969,-33.9487591471088,688Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,4.500000000000000,San Pedro,metropolitana2022,-71.5650657720547,-33.91461994083,689Me
+13,Otras especies,Sin informaci�n,Sin informaci�n,2012,3.099999904632568,Tiltil,metropolitana2022,-70.825013413202,-33.0319643685096,690Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,1.299999952316284,Isla de Maipo,metropolitana2022,-70.9156001302207,-33.721721950044,691Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2001,0.300000011920929,El Monte,metropolitana2022,-71.0136112007282,-33.698614548404,692Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2001,0.100000001490116,El Monte,metropolitana2022,-71.014572140915,-33.6984863915212,693Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,0.600000023841858,Talagante,metropolitana2022,-70.9987441292347,-33.6987348627805,694Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,0.500000000000000,El Monte,metropolitana2022,-71.0110775944369,-33.6976936431105,695Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,0.300000011920929,El Monte,metropolitana2022,-71.0112584368623,-33.6986412368916,696Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2000,1.100000023841858,El Monte,metropolitana2022,-71.0217853791628,-33.7075686621133,697Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,8.500000000000000,San Pedro,metropolitana2022,-71.5366797907295,-33.7880955806096,698Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,11.899999618530273,San Pedro,metropolitana2022,-71.5160720502097,-33.8338604904356,699Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,2.799999952316284,San Pedro,metropolitana2022,-71.523003486697,-33.8325045241291,700Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2005,1.500000000000000,San Pedro,metropolitana2022,-71.5142520488414,-33.8359796821301,701Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,7.699999809265138,San Pedro,metropolitana2022,-71.5137172450603,-33.8368296104806,702Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,6.800000190734864,San Pedro,metropolitana2022,-71.5098047156743,-33.8454414032175,703Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2005,4.199999809265137,San Pedro,metropolitana2022,-71.5109051889034,-33.8433171632643,704Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,3.099999904632568,San Pedro,metropolitana2022,-71.5347012160553,-33.9149839846236,705Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,1.399999976158142,San Pedro,metropolitana2022,-71.5333863140237,-33.9105619826328,706Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,1.200000047683716,San Pedro,metropolitana2022,-71.5503030724223,-33.9166171384829,707Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,0.600000023841858,San Pedro,metropolitana2022,-71.5277036657919,-33.9113955337996,708Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,3.400000095367432,San Pedro,metropolitana2022,-71.5278957028254,-33.9099899790906,709Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2002,5.900000095367432,San Pedro,metropolitana2022,-71.5707298857098,-33.9511236999679,710Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,0.899999976158142,San Pedro,metropolitana2022,-71.5611056568408,-33.9462903875223,711Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2021,2.099999904632568,San Pedro,metropolitana2022,-71.6176964518693,-33.8975313847363,712Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2021,0.699999988079071,San Pedro,metropolitana2022,-71.6213174123858,-33.9078915813399,713Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,3.900000095367432,San Pedro,metropolitana2022,-71.6333474564528,-33.9723761921544,714Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,2.599999904632568,San Pedro,metropolitana2022,-71.6354994963823,-33.9754373160414,715Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2018,0.899999976158142,San Pedro,metropolitana2022,-71.5971916751854,-33.9554934486279,716Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2017,0.699999988079071,San Pedro,metropolitana2022,-71.573342457034,-33.9675486942578,717Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,0.500000000000000,San Pedro,metropolitana2022,-71.5726689482304,-33.969452732426,718Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,1.000000000000000,San Pedro,metropolitana2022,-71.5686835525089,-33.9704821234877,719Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,2.900000095367432,San Pedro,metropolitana2022,-71.5807411908189,-33.9879765460237,720Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,3.799999952316284,San Pedro,metropolitana2022,-71.5817031886512,-33.9926453664866,721Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,6.599999904632568,San Pedro,metropolitana2022,-71.5650749774354,-33.9910303693758,722Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,3.000000000000000,San Pedro,metropolitana2022,-71.5648850538255,-33.9502841976319,723Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,5.699999809265138,San Pedro,metropolitana2022,-71.5792434381659,-33.87998075622,724Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,3.900000095367432,San Pedro,metropolitana2022,-71.5753611319601,-33.8890658560663,725Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,22.899999618530273,San Pedro,metropolitana2022,-71.5253829202955,-33.7813927240034,726Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2004,2.000000000000000,San Pedro,metropolitana2022,-71.6344118961722,-33.9652107586625,727Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,4.699999809265138,San Pedro,metropolitana2022,-71.6506787714195,-33.9901672554225,728Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2020,0.500000000000000,San Pedro,metropolitana2022,-71.6187672559611,-33.890176020246,729Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,0.400000005960464,San Pedro,metropolitana2022,-71.5728234682197,-33.9538279199755,730Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,1.600000023841858,San Pedro,metropolitana2022,-71.5468307901503,-33.9348771378106,731Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,0.899999976158142,San Pedro,metropolitana2022,-71.5251032890749,-33.9128803895019,732Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2018,0.300000011920929,San Pedro,metropolitana2022,-71.5720627883167,-33.9664643641504,733Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,3.700000047683716,San Pedro,metropolitana2022,-71.5457201705427,-33.913930539408,734Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,0.800000011920929,San Pedro,metropolitana2022,-71.5388547165855,-33.9111008105162,735Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,0.699999988079071,San Pedro,metropolitana2022,-71.5483224707071,-33.9104606024125,736Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,4.300000190734864,San Pedro,metropolitana2022,-71.5478750056006,-33.9159817431089,737Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,1.399999976158142,San Pedro,metropolitana2022,-71.5495728415043,-33.9134619644585,738Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,0.500000000000000,San Pedro,metropolitana2022,-71.5575331179879,-33.9143550997173,739Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,4.599999904632568,San Pedro,metropolitana2022,-71.5569068586269,-33.9136310110908,740Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,0.800000011920929,San Pedro,metropolitana2022,-71.5137825790307,-33.8405784044829,741Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2005,4.000000000000000,San Pedro,metropolitana2022,-71.5126865920298,-33.8383503992609,742Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2005,1.200000047683716,San Pedro,metropolitana2022,-71.511089944498,-33.8391541905273,743Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2020,2.900000095367432,San Pedro,metropolitana2022,-71.5173880244527,-33.8373376088464,744Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,2.099999904632568,San Pedro,metropolitana2022,-71.5177680023816,-33.8362547012419,745Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,4.599999904632568,San Pedro,metropolitana2022,-71.5188830688748,-33.8342961983785,746Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,3.900000095367432,San Pedro,metropolitana2022,-71.5167941266522,-33.8293997957976,747Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,0.699999988079071,San Pedro,metropolitana2022,-71.522986714193,-33.8312800081464,748Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,0.899999976158142,San Pedro,metropolitana2022,-71.5217395016814,-33.8294960374399,749Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,0.500000000000000,San Pedro,metropolitana2022,-71.5249814451126,-33.8293117210651,750Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,1.399999976158142,San Pedro,metropolitana2022,-71.5250676881845,-33.7885972477917,751Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,5.500000000000000,San Pedro,metropolitana2022,-71.5384706960518,-33.7840958998995,752Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2020,0.699999988079071,San Pedro,metropolitana2022,-71.5362791823588,-33.7875722609154,753Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2020,0.200000002980232,San Pedro,metropolitana2022,-71.5394915126735,-33.7823332898986,754Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,1.399999976158142,San Pedro,metropolitana2022,-71.5352726105829,-33.783755776967,755Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2020,0.899999976158142,San Pedro,metropolitana2022,-71.5316933014372,-33.7784527391614,756Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,1.700000047683716,San Pedro,metropolitana2022,-71.5159673976552,-33.7843791993132,757Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,1.000000000000000,San Pedro,metropolitana2022,-71.5166110891016,-33.7828889760273,758Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2021,1.500000000000000,San Pedro,metropolitana2022,-71.6091412230439,-33.9070483767916,759Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,1.500000000000000,San Pedro,metropolitana2022,-71.6784081800229,-33.9417064341495,760Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,1.399999976158142,San Pedro,metropolitana2022,-71.6867340934837,-33.9447977566719,761Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,0.300000011920929,San Pedro,metropolitana2022,-71.6865656199878,-33.9436270247001,762Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,1.299999952316284,San Pedro,metropolitana2022,-71.6563088295273,-33.9582554327271,763Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2003,0.800000011920929,San Pedro,metropolitana2022,-71.5699255997555,-33.967824256856,764Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2002,0.899999976158142,San Pedro,metropolitana2022,-71.5738255545242,-33.9493180176245,765Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,13.399999618530273,San Pedro,metropolitana2022,-71.65797593325,-33.9570200959182,766Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,2.099999904632568,San Pedro,metropolitana2022,-71.6598814797401,-33.9582760555532,767Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,2.400000095367432,San Pedro,metropolitana2022,-71.6358334535882,-33.9726310908611,768Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,2.299999952316284,San Pedro,metropolitana2022,-71.6380777838061,-33.973296479235,769Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2007,1.500000000000000,San Pedro,metropolitana2022,-71.6446578512001,-33.9807285046937,770Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,2.299999952316284,San Pedro,metropolitana2022,-71.6434713465665,-33.9758018093381,771Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,4.900000095367432,San Pedro,metropolitana2022,-71.6634856560413,-33.9859111301632,772Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,1.700000047683716,San Pedro,metropolitana2022,-71.6630425146032,-33.993846304878,773Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,0.699999988079071,San Pedro,metropolitana2022,-71.6620784383931,-33.9934797494384,774Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,1.000000000000000,San Pedro,metropolitana2022,-71.6491301078676,-33.9914442043213,775Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,0.699999988079071,San Pedro,metropolitana2022,-71.6351137204223,-33.9889811061692,776Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,0.699999988079071,San Pedro,metropolitana2022,-71.6390512026685,-33.9907836992237,777Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,1.799999952316284,San Pedro,metropolitana2022,-71.6392685208311,-33.9918881816162,778Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,1.200000047683716,San Pedro,metropolitana2022,-71.6322439852154,-33.9901332261819,779Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2007,0.200000002980232,San Pedro,metropolitana2022,-71.5712954614939,-33.9486983922001,780Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,2.000000000000000,San Pedro,metropolitana2022,-71.6211119403159,-33.9935567390461,781Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,2.599999904632568,San Pedro,metropolitana2022,-71.6252942049643,-33.9772235932023,782Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,0.600000023841858,San Pedro,metropolitana2022,-71.6312626150505,-33.9758323347868,783Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2004,1.899999976158142,San Pedro,metropolitana2022,-71.6260716757286,-33.9709249798889,784Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2004,0.500000000000000,San Pedro,metropolitana2022,-71.6302287552983,-33.9708358337749,785Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2004,1.500000000000000,San Pedro,metropolitana2022,-71.622981720148,-33.9746574920182,786Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,0.400000005960464,San Pedro,metropolitana2022,-71.6337864036536,-33.9663098028033,787Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,0.600000023841858,San Pedro,metropolitana2022,-71.5581614203709,-33.9646272181325,788Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,4.099999904632569,San Pedro,metropolitana2022,-71.5519045430685,-33.9752581362069,789Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,4.199999809265137,San Pedro,metropolitana2022,-71.5509155517851,-33.9762001876197,790Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,0.200000002980232,San Pedro,metropolitana2022,-71.5686167146335,-33.9683910320344,791Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,0.200000002980232,San Pedro,metropolitana2022,-71.5698610371551,-33.9688603135646,792Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2002,1.899999976158142,San Pedro,metropolitana2022,-71.5689734835035,-33.944775763286,793Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,0.699999988079071,San Pedro,metropolitana2022,-71.5730649398262,-33.9453857678935,794Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,0.800000011920929,San Pedro,metropolitana2022,-71.5736783413841,-33.9473785666095,795Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,1.700000047683716,San Pedro,metropolitana2022,-71.5746931593074,-33.9461809399073,796Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,0.699999988079071,San Pedro,metropolitana2022,-71.5654983972177,-33.9447571734073,797Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,0.200000002980232,San Pedro,metropolitana2022,-71.5642617442334,-33.9450572038883,798Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,0.200000002980232,San Pedro,metropolitana2022,-71.5541047832025,-33.9522304573356,799Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2021,1.000000000000000,San Pedro,metropolitana2022,-71.5512990506713,-33.9528448790591,800Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2021,0.100000001490116,San Pedro,metropolitana2022,-71.5519369730927,-33.9515745468499,801Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2021,0.100000001490116,San Pedro,metropolitana2022,-71.5509337152122,-33.952007292837,802Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2008,0.400000005960464,San Pedro,metropolitana2022,-71.5520185845336,-33.9560984797726,803Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2017,0.500000000000000,San Pedro,metropolitana2022,-71.5502158807667,-33.9553635210913,804Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,0.800000011920929,San Pedro,metropolitana2022,-71.5479645294347,-33.9566815421122,805Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,0.500000000000000,San Pedro,metropolitana2022,-71.5478651293725,-33.9554717157676,806Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2021,1.700000047683716,San Pedro,metropolitana2022,-71.5114736055193,-33.8389529487395,807Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,2.000000000000000,San Pedro,metropolitana2022,-71.5158423124014,-33.8407725403734,808Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,2.400000095367432,San Pedro,metropolitana2022,-71.5163821487059,-33.8384523574188,809Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,30.700000762939453,San Pedro,metropolitana2022,-71.4194906923444,-33.8777936721157,810Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,0.300000011920929,San Pedro,metropolitana2022,-71.415162978274,-33.8965402848415,811Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,2.099999904632568,San Pedro,metropolitana2022,-71.416589067723,-33.8980762799271,812Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,1.200000047683716,San Pedro,metropolitana2022,-71.4206415756962,-33.9023827138723,813Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,0.300000011920929,San Pedro,metropolitana2022,-71.4730522441758,-33.8746117031359,814Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,2.799999952316284,San Pedro,metropolitana2022,-71.4712908757161,-33.8744374580996,815Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,2.799999952316284,Melipilla,metropolitana2022,-71.3600637492762,-33.8441596674397,816Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,0.500000000000000,Isla de Maipo,metropolitana2022,-70.8782242444831,-33.7279210002265,817Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1998,0.600000023841858,Isla de Maipo,metropolitana2022,-70.8750925397279,-33.7277043377496,818Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,0.600000023841858,Isla de Maipo,metropolitana2022,-70.8733801859651,-33.727439919621,819Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,0.500000000000000,Isla de Maipo,metropolitana2022,-70.8860385857873,-33.7157057992296,820Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2017,0.300000011920929,Isla de Maipo,metropolitana2022,-70.8868223165691,-33.7141059920209,821Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2002,0.500000000000000,Isla de Maipo,metropolitana2022,-70.8991719198961,-33.717112743762,822Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,6.599999904632568,Isla de Maipo,metropolitana2022,-70.9054319499992,-33.7229022000595,823Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,0.699999988079071,Isla de Maipo,metropolitana2022,-70.9024251826881,-33.7214845614993,824Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,1.399999976158142,Isla de Maipo,metropolitana2022,-70.9585970787151,-33.7223547951002,825Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2004,1.299999952316284,Talagante,metropolitana2022,-70.9196409295721,-33.7136931448893,826Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,0.500000000000000,Talagante,metropolitana2022,-70.9995562443086,-33.6962246313374,827Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2014,1.000000000000000,Talagante,metropolitana2022,-71.0011565556308,-33.6971960642144,828Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2016,0.300000011920929,Talagante,metropolitana2022,-71.0011834213381,-33.6966192802347,829Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,0.300000011920929,Talagante,metropolitana2022,-71.0005552916469,-33.696603015486,830Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,0.400000005960464,Talagante,metropolitana2022,-70.9995750071619,-33.6966522785548,831Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,0.300000011920929,Talagante,metropolitana2022,-71.001370938114,-33.6979347523725,832Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,0.699999988079071,Talagante,metropolitana2022,-71.0001950322897,-33.6984751914481,833Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2009,0.200000002980232,Talagante,metropolitana2022,-70.9988730891286,-33.6980087222076,834Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2000,0.200000002980232,El Monte,metropolitana2022,-71.0165799302133,-33.6980977919911,835Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,0.100000001490116,El Monte,metropolitana2022,-71.0162189103765,-33.698160946891,836Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,0.100000001490116,El Monte,metropolitana2022,-71.0159755742914,-33.6986924677866,837Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2005,0.899999976158142,El Monte,metropolitana2022,-71.0206862626802,-33.7031632458123,838Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2006,0.699999988079071,Curacav�,metropolitana2022,-70.9813130902271,-33.5173232660127,839Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2006,0.800000011920929,Curacav�,metropolitana2022,-70.9815825903137,-33.5147343374058,840Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,1997,1.899999976158142,Curacav�,metropolitana2022,-70.9791255242591,-33.5164604476228,841Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,1.500000000000000,San Pedro,metropolitana2022,-71.6434187831791,-33.9905294582936,842Me
+13,Cupressus macrocarpa,Sin informaci�n,Sin informaci�n,2022,1.000000000000000,San Pedro,metropolitana2022,-71.6147963492266,-33.9098279759543,843Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,0.300000011920929,San Pedro,metropolitana2022,-71.6383803035989,-33.9729116293555,844Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,0.400000005960464,Buin,metropolitana2022,-70.8727976346275,-33.8076719637777,845Me
+13,Eucalyptus spp.,Sin informaci�n,Sin informaci�n,1988,0.899999976158142,Paine,metropolitana2022,-70.9253990358793,-33.8564624985435,846Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,2.599999904632568,Curacav�,metropolitana2022,-71.2125482978123,-33.2709432682061,847Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,0.899999976158142,Curacav�,metropolitana2022,-71.2138622903685,-33.2700026655014,848Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,0.800000011920929,Curacav�,metropolitana2022,-71.2213072266373,-33.2702835747774,849Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,0.600000023841858,Curacav�,metropolitana2022,-70.9730605001784,-33.4914810617153,850Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,0.500000000000000,Curacav�,metropolitana2022,-70.9806966820542,-33.5159247632042,851Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,0.500000000000000,Talagante,metropolitana2022,-71.0000730053272,-33.6973537295389,852Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,0.500000000000000,Talagante,metropolitana2022,-70.9215275546832,-33.7137517481197,853Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,2.099999904632568,Isla de Maipo,metropolitana2022,-70.9067743890195,-33.7217568224828,854Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,0.899999976158142,Isla de Maipo,metropolitana2022,-70.910875394815,-33.7215297812657,855Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,0.699999988079071,Isla de Maipo,metropolitana2022,-70.9034557898952,-33.7216408848722,856Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,0.600000023841858,Isla de Maipo,metropolitana2022,-70.8310194767866,-33.7523272009945,857Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,0.300000011920929,Isla de Maipo,metropolitana2022,-70.8307291190419,-33.7531365436148,858Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2006,3.900000095367432,Melipilla,metropolitana2022,-71.174185905309,-33.7025434598427,859Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2006,2.599999904632568,Melipilla,metropolitana2022,-71.176579071563,-33.7048425756612,860Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2003,0.800000011920929,Melipilla,metropolitana2022,-71.142132476634,-33.6984905393651,861Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,0.899999976158142,Melipilla,metropolitana2022,-71.1406632743433,-33.6965673182487,862Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2013,1.399999976158142,San Pedro,metropolitana2022,-71.5389153161745,-33.9189322713149,863Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,1.500000000000000,San Pedro,metropolitana2022,-71.5675322037487,-33.9434044002276,864Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2002,1.899999976158142,San Pedro,metropolitana2022,-71.5669452946463,-33.9456324329739,865Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,2.900000095367432,San Pedro,metropolitana2022,-71.5660384084967,-33.9469870840521,866Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,2.500000000000000,San Pedro,metropolitana2022,-71.5556947169878,-33.9880528933715,867Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2018,0.400000005960464,San Pedro,metropolitana2022,-71.5568012830097,-33.9881756325947,868Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2007,0.800000011920929,San Pedro,metropolitana2022,-71.644706707946,-33.978986108097,869Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,0.899999976158142,San Pedro,metropolitana2022,-71.6539554806047,-33.9550022984228,870Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,3.900000095367432,San Pedro,metropolitana2022,-71.6543107442648,-33.9168980172052,871Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2015,7.199999809265138,San Pedro,metropolitana2022,-71.6582675320325,-33.9150712109378,872Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,0.699999988079071,San Pedro,metropolitana2022,-71.5215460164307,-33.8350700103541,873Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2012,2.400000095367432,San Pedro,metropolitana2022,-71.5229032749832,-33.8343509037477,874Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2022,0.200000002980232,San Pedro,metropolitana2022,-71.5477431830193,-33.9444798708477,875Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2007,114.599998474121094,San Pedro,metropolitana2022,-71.5288246242645,-33.8660187444672,876Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2019,8.500000000000000,San Pedro,metropolitana2022,-71.5131148890166,-33.8415486880948,877Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2011,75.800003051757812,San Pedro,metropolitana2022,-71.5466357008284,-33.8703770526878,878Me
+13,Eucalyptus globulus,Sin informaci�n,Sin informaci�n,2010,5.000000000000000,San Pedro,metropolitana2022,-71.5709246826278,-33.941528341363,879Me

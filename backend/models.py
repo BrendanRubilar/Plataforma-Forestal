@@ -27,7 +27,7 @@ class User(Base):
 class Plantacion(Base):
     __tablename__ = "plantaciones"
 
-    id = Column(Integer, primary_key=True, index=True)
+    id = Column(String, primary_key=True, index=True)
     especie = Column(String, index=True)
 
 class PolygonSubmission(Base):

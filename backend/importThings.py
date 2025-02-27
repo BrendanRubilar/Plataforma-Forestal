@@ -26,6 +26,3 @@ def import_csv_to_db(file_path: str):
         print(f"Error al importar datos: {e}")
     finally:
         db.close()
-
-# Llamar a la función para importar datos
-import_csv_to_db('./BioBioMarcadores.csv')

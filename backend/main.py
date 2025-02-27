@@ -14,7 +14,18 @@ from models import User, Plantacion
 from database import engine, SessionLocal
 #IMPORTAR INFO DE LOS POLIGONOS
 import importThings
-importThings.import_csv_to_db('./BioBioMarcadores.csv')
+#importThings.import_csv_to_db('./Biobio.csv')
+#importThings.import_csv_to_db('./Araucania.csv')
+#importThings.import_csv_to_db('./Aysen.csv')
+#importThings.import_csv_to_db('./Coquimbo.csv')
+#importThings.import_csv_to_db('./Loslagos.csv')
+#importThings.import_csv_to_db('./Losrios.csv')
+#importThings.import_csv_to_db('./Maule.csv')
+#importThings.import_csv_to_db('./Metropolitana.csv')
+#importThings.import_csv_to_db('./Ñuble.csv')
+#importThings.import_csv_to_db('./Ohiggins.csv')
+#importThings.import_csv_to_db('./Valparaiso.csv')
+
 
 SECRET_KEY = "your_secret_key"
 ALGORITHM = "HS256"
@@ -77,7 +88,7 @@ class PlantacionCreate(PlantacionBase):
     pass
 
 class PlantacionResponse(PlantacionBase):
-    id: int
+    id: str
 
     class Config:
         orm_mode = True
@@ -253,7 +264,7 @@ async def read_plantaciones(skip: int = 0, limit: int = 10, db: Session = Depend
     return plantaciones
 
 @app.get("/plantaciones/{id}", response_model=PlantacionResponse)
-async def read_plantacion(id: int, db: Session = Depends(get_db)):
+async def read_plantacion(id: str, db: Session = Depends(get_db)):
     plantacion = db.query(Plantacion).filter(Plantacion.id == id).first()
     if plantacion is None:
         raise HTTPException(status_code=404, detail="Plantación no encontrada")
@@ -373,7 +384,7 @@ async def get_user_requests(
 
 @app.get("/study_request_exists/{polygon_id}", response_model=dict)
 async def check_study_request_existence(
-    polygon_id: int,
+    polygon_id: str,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
@@ -442,7 +453,7 @@ async def update_layer_study_request(
 
 @app.get("/study_done/{polygon_id}", response_model=dict)
 async def study_done(
-    polygon_id: int,
+    polygon_id: str,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
