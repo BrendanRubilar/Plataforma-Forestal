@@ -92,7 +92,7 @@ const MarkerClusterer = ({ markers, selectedTreeSpecies }) => {
             maintainAspectRatio: false,
             plugins: {
               legend: {
-                display: true,
+                display: chartType === 'bar' ? false : true,
                 position: 'bottom',
                 labels: {
                   boxWidth: 12,

@@ -317,7 +317,7 @@ async def submit_layer_study_request(
 
 @app.get("/layer_study_request/{id}", response_model=LayerStudyRequestResponse)
 async def get_layer_study_request_by_id(
-    id: int,
+    id: str,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
