@@ -2,7 +2,7 @@
 
 Sistema de Información Geográfica (SIG) web orientado a la visualización, consulta y gestión de información de predios forestales en Chile. Integra datos forestales del [Instituto Forestal (INFOR)](https://www.infor.cl/), herramientas de análisis geoespacial e imágenes satelitales para facilitar la consulta de información territorial y la gestión de estudios técnicos en terreno.
 
-**[🌐 Explorar demo online](https://unidaddatascience.github.io/prototipo-plataforma-forestal/)**
+**[🌐 Explorar demo online](https://brendanrubilar.github.io/Plataforma-Forestal/)**
 
 La demo permite explorar las principales funcionalidades de la plataforma directamente desde el navegador, sin necesidad de instalar dependencias ni levantar servicios backend.
 
@@ -165,7 +165,7 @@ Incluye:
 - Capas vectoriales y marcadores preparados como archivos estáticos.
 - Inicio de sesión automático para facilitar la navegación.
 
-**[Abrir plataforma demo](https://unidaddatascience.github.io/prototipo-plataforma-forestal/)**
+**[Abrir plataforma demo](https://brendanrubilar.github.io/Plataforma-Forestal/)**
 
 Para conocer los detalles de implementación, ejecución y publicación de esta versión, consulta el [README de la demo](DEMO/README.md).
 
