@@ -1,0 +1,25 @@
+.carousel-indicators {
+    position: absolute;
+    bottom: 10px;  /* Ajusta la posición de los indicadores hacia la parte inferior */
+    z-index: 10;  /* Asegura que los botones de indicadores estén encima de otras capas */
+}
+
+.carousel-indicators button {
+    background-color: #f9f9f9;  /* Botones en color negro */
+    border: none;
+    opacity: 0.7;  /* Hace que los botones sean semi-transparentes */
+
+}
+
+.carousel-indicators .active {
+    opacity: 1;  /* Cuando están activos, los botones son completamente opacos */
+
+}
+
+.carousel-inner .carousel-item img {
+    width: 80%;            /* Mantiene el ancho completo */
+    height: 200px;          /* Ajusta la altura deseada (cámbiala según tu diseño) */
+    object-fit: cover;      /* Asegura que la imagen se recorte proporcionalmente para encajar */
+    object-position: center; /* Centra la imagen en caso de recorte */
+}
+

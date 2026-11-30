@@ -9,7 +9,7 @@ const Footer = () => {
         <Row>
           <Col md={4}>
             <h5>Contacto</h5>
-            <p>foresttrading@cdia.cl</p>
+            <p>Plataforma forestal - proyecto demostrativo</p>
             <p>+569 2313121</p>
 
           </Col>

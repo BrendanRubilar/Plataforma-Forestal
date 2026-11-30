@@ -1,0 +1,11 @@
+.main-page {
+    min-height: 100vh;
+    background-color: red;
+}
+
+.map-container {
+    width: 100%; 
+    min-height: 100vh;
+    background-color: aqua;
+}
+ 

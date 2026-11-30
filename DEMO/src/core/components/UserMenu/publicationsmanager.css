@@ -1,0 +1,58 @@
+.publications-manager {
+    padding: 20px;
+    background-color: #f9f9f9;
+}
+
+.publications-manager h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.publications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.publication-item {
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: #fff;
+}
+
+.publication-item h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #3178d4;
+}
+
+.publication-item p {
+    font-size: 14px;
+    margin: 5px 0;
+    color: #666;
+}
+
+.clickable-title {
+    cursor: pointer;
+    color: blue;
+    text-decoration: underline;
+}
+
+.clickable-title:hover {
+    color: darkblue;
+}
+
+.delete-button {
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.delete-button:hover {
+    background-color: darkred;
+}

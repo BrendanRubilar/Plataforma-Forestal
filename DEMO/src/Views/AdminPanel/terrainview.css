@@ -1,0 +1,65 @@
+.main-containerTerrain {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+.left-menu {
+    margin-top: 2.5%;
+    width: 40%;
+    height: 100%;
+    background-color: #333;
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.map-section {
+    width: 60%;
+    height: 100%;
+}
+
+.menu-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.menu-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+
+.menu-message {
+    font-size: 16px;
+    color: #ffffff;
+}
+
+.menu-characteristics {
+    font-size: 14px;
+    color: #ffffff;
+}
+
+.menu-buttons-text {
+    font-size: 16px;
+    color: #ffffff;
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.menu-buttons button {
+    padding: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.menu-status{
+    color: #b19f00;
+}

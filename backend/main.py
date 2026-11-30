@@ -14,17 +14,17 @@ from models import User, Plantacion
 from database import engine, SessionLocal
 #IMPORTAR INFO DE LOS POLIGONOS
 import importThings
-#importThings.import_csv_to_db('./Biobio.csv')
-#importThings.import_csv_to_db('./Araucania.csv')
-#importThings.import_csv_to_db('./Aysen.csv')
-#importThings.import_csv_to_db('./Coquimbo.csv')
-#importThings.import_csv_to_db('./Loslagos.csv')
-#importThings.import_csv_to_db('./Losrios.csv')
-#importThings.import_csv_to_db('./Maule.csv')
-#importThings.import_csv_to_db('./Metropolitana.csv')
-#importThings.import_csv_to_db('./Ñuble.csv')
-#importThings.import_csv_to_db('./Ohiggins.csv')
-#importThings.import_csv_to_db('./Valparaiso.csv')
+importThings.import_csv_to_db('./Biobio.csv')
+importThings.import_csv_to_db('./Araucania.csv')
+importThings.import_csv_to_db('./Aysen.csv')
+importThings.import_csv_to_db('./Coquimbo.csv')
+importThings.import_csv_to_db('./Loslagos.csv')
+importThings.import_csv_to_db('./Losrios.csv')
+importThings.import_csv_to_db('./Maule.csv')
+importThings.import_csv_to_db('./Metropolitana.csv')
+importThings.import_csv_to_db('./Ñuble.csv')
+importThings.import_csv_to_db('./Ohiggins.csv')
+importThings.import_csv_to_db('./Valparaiso.csv')
 
 
 SECRET_KEY = "your_secret_key"
