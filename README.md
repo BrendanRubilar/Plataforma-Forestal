@@ -6,7 +6,8 @@ Sistema de Información Geográfica (SIG) web orientado a la visualización, con
 
 La demo permite explorar las principales funcionalidades de la plataforma directamente desde el navegador, sin necesidad de instalar dependencias ni levantar servicios backend.
 
-<img width="3840" height="1084" alt="image" src="https://github.com/user-attachments/assets/1d0506fc-56bc-40a0-99f6-afdebb555791" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/1730e363-252e-4506-bfd1-e7dcf441b212" />
+
 
 
 ## Características principales
@@ -37,7 +38,8 @@ La demo permite explorar las principales funcionalidades de la plataforma direct
 - Programación de fechas para la realización de estudios.
 - Seguimiento del estado de las solicitudes desde la plataforma del cliente.
 
-  <img width="3840" height="1084" alt="image" src="https://github.com/user-attachments/assets/1f57d9a7-6cdf-44f3-a62d-117148e8ddac" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/a9298b40-cc16-4d62-a01b-eef7bf50bc10" />
+
 
 
 ## Procesamiento de datos geoespaciales
